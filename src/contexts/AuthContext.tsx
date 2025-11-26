@@ -1,0 +1,71 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+interface AuthContextType {
+  accessToken: string | null;
+  refreshToken: string | null;
+  isAuthenticated: boolean;
+  needsQuestionnaire: boolean;
+  login: (access: string, refresh: string, needsQues: boolean) => void;
+  logout: () => void;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [refreshToken, setRefreshToken] = useState<string | null>(null);
+  const [needsQuestionnaire, setNeedsQuestionnaire] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem('access_token');
+    const refresh = localStorage.getItem('refresh_token');
+    const needsQues = localStorage.getItem('needs_questionnaire') === 'true';
+    
+    if (token && refresh) {
+      setAccessToken(token);
+      setRefreshToken(refresh);
+      setNeedsQuestionnaire(needsQues);
+    }
+  }, []);
+
+  const login = (access: string, refresh: string, needsQues: boolean) => {
+    localStorage.setItem('access_token', access);
+    localStorage.setItem('refresh_token', refresh);
+    localStorage.setItem('needs_questionnaire', needsQues.toString());
+    setAccessToken(access);
+    setRefreshToken(refresh);
+    setNeedsQuestionnaire(needsQues);
+  };
+
+  const logout = () => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    localStorage.removeItem('needs_questionnaire');
+    setAccessToken(null);
+    setRefreshToken(null);
+    setNeedsQuestionnaire(false);
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{
+        accessToken,
+        refreshToken,
+        isAuthenticated: !!accessToken,
+        needsQuestionnaire,
+        login,
+        logout,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within AuthProvider');
+  }
+  return context;
+};
