@@ -45,10 +45,13 @@ const Questionnaire = () => {
 
       if (currentCategoryIndex < questionnaireCategories.length - 1) {
         setCurrentCategoryIndex(prev => prev + 1);
+        toast({ title: 'Progress saved', description: `Category ${currentCategoryIndex + 1} of ${questionnaireCategories.length} completed` });
       } else {
+        toast({ title: 'Calculating your score...', description: 'Please wait while we analyze your profile' });
         await calculateUHFSScore(accessToken);
         localStorage.setItem('needs_questionnaire', 'false');
-        navigate('/dashboard');
+        toast({ title: 'Profile complete!', description: 'Redirecting to your dashboard...' });
+        setTimeout(() => navigate('/dashboard'), 1000);
       }
     } catch (error) {
       toast({ title: 'Error', description: 'Failed to save answers', variant: 'destructive' });
