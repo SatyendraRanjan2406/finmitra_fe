@@ -71,6 +71,7 @@ const Questionnaire = () => {
             value={answers[question.id] || ''}
             onChange={(e) => handleAnswerChange(question.id, e.target.value)}
             placeholder={`Enter ${question.label.toLowerCase()}`}
+            className="h-11 sm:h-10 text-base"
           />
         );
       
@@ -83,18 +84,19 @@ const Questionnaire = () => {
             min={question.min}
             max={question.max}
             placeholder={`Enter ${question.label.toLowerCase()}`}
+            className="h-11 sm:h-10 text-base"
           />
         );
       
       case 'dropdown':
         return (
           <Select value={answers[question.id]} onValueChange={(val) => handleAnswerChange(question.id, val)}>
-            <SelectTrigger>
+            <SelectTrigger className="h-11 sm:h-10 text-base">
               <SelectValue placeholder={`Select ${question.label.toLowerCase()}`} />
             </SelectTrigger>
             <SelectContent>
               {question.options?.map((opt) => (
-                <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                <SelectItem key={opt} value={opt} className="text-base">{opt}</SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -102,12 +104,12 @@ const Questionnaire = () => {
       
       case 'boolean':
         return (
-          <div className="flex gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <Button
               type="button"
               variant={answers[question.id] === true ? 'default' : 'outline'}
               onClick={() => handleAnswerChange(question.id, true)}
-              className="flex-1"
+              className="h-12 text-base"
             >
               Yes
             </Button>
@@ -115,7 +117,7 @@ const Questionnaire = () => {
               type="button"
               variant={answers[question.id] === false ? 'default' : 'outline'}
               onClick={() => handleAnswerChange(question.id, false)}
-              className="flex-1"
+              className="h-12 text-base"
             >
               No
             </Button>
@@ -124,26 +126,28 @@ const Questionnaire = () => {
       
       case 'slider':
         return (
-          <div className="space-y-4">
+          <div className="space-y-4 pt-2">
             <Slider
               value={[answers[question.id] || question.min || 0]}
               onValueChange={(val) => handleAnswerChange(question.id, val[0])}
               min={question.min}
               max={question.max}
               step={question.step}
+              className="touch-none"
             />
-            <div className="text-sm text-muted-foreground text-center">
-              {answers[question.id] || question.min || 0}
+            <div className="text-base sm:text-sm font-medium text-center bg-muted rounded-lg py-2">
+              ₹{(answers[question.id] || question.min || 0).toLocaleString('en-IN')}
             </div>
           </div>
         );
       
       case 'multi-select':
         return (
-          <div className="space-y-2">
+          <div className="space-y-3">
             {question.options?.map((opt) => (
-              <div key={opt} className="flex items-center space-x-2">
+              <div key={opt} className="flex items-center space-x-3 p-3 rounded-lg border">
                 <Checkbox
+                  id={`${question.id}-${opt}`}
                   checked={(answers[question.id] || []).includes(opt)}
                   onCheckedChange={(checked) => {
                     const current = answers[question.id] || [];
@@ -153,8 +157,11 @@ const Questionnaire = () => {
                       handleAnswerChange(question.id, current.filter((v: string) => v !== opt));
                     }
                   }}
+                  className="h-5 w-5"
                 />
-                <Label>{opt}</Label>
+                <Label htmlFor={`${question.id}-${opt}`} className="text-base flex-1 cursor-pointer">
+                  {opt}
+                </Label>
               </div>
             ))}
           </div>
@@ -166,42 +173,48 @@ const Questionnaire = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4">
-      <div className="mx-auto max-w-2xl space-y-6 py-8">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold">Complete Your Profile</h1>
-          <p className="text-muted-foreground">Step {currentCategoryIndex + 1} of {questionnaireCategories.length}</p>
-          <Progress value={progress} className="h-2" />
+    <div className="min-h-screen bg-background p-4 sm:p-6">
+      <div className="mx-auto max-w-2xl space-y-4 sm:space-y-6 py-4 sm:py-8">
+        <div className="space-y-3">
+          <h1 className="text-2xl sm:text-3xl font-bold">Complete Your Profile</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">
+            Step {currentCategoryIndex + 1} of {questionnaireCategories.length}
+          </p>
+          <Progress value={progress} className="h-2 sm:h-3" />
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>{currentCategory}</CardTitle>
-            <CardDescription>Please answer all questions in this section</CardDescription>
+          <CardHeader className="px-4 sm:px-6">
+            <CardTitle className="text-xl sm:text-2xl">{currentCategory}</CardTitle>
+            <CardDescription className="text-sm sm:text-base">
+              Please answer all questions in this section
+            </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-6 px-4 sm:px-6">
             {categoryQuestions.map((question) => (
-              <div key={question.id} className="space-y-2">
-                <Label htmlFor={question.id}>{question.label}</Label>
+              <div key={question.id} className="space-y-3">
+                <Label htmlFor={question.id} className="text-sm sm:text-base font-medium">
+                  {question.label}
+                </Label>
                 {renderQuestion(question)}
               </div>
             ))}
           </CardContent>
         </Card>
 
-        <div className="flex gap-4">
+        <div className="flex gap-3 sm:gap-4 sticky bottom-4 sm:static">
           <Button
             variant="outline"
             onClick={handleBack}
             disabled={currentCategoryIndex === 0 || loading}
-            className="flex-1"
+            className="flex-1 h-12 text-base"
           >
             Back
           </Button>
           <Button
             onClick={handleNext}
             disabled={loading}
-            className="flex-1"
+            className="flex-1 h-12 text-base"
           >
             {loading ? 'Saving...' : currentCategoryIndex === questionnaireCategories.length - 1 ? 'Complete' : 'Next'}
           </Button>
