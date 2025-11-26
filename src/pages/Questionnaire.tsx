@@ -1,0 +1,214 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { questionnaireQuestions, questionnaireCategories } from '@/types/questionnaire';
+import { saveQuestionnaireAnswer, calculateUHFSScore } from '@/lib/api';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Slider } from '@/components/ui/slider';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { useToast } from '@/hooks/use-toast';
+
+const Questionnaire = () => {
+  const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, any>>({});
+  const [loading, setLoading] = useState(false);
+  const { accessToken } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const currentCategory = questionnaireCategories[currentCategoryIndex];
+  const categoryQuestions = questionnaireQuestions.filter(q => q.category === currentCategory);
+  const progress = ((currentCategoryIndex + 1) / questionnaireCategories.length) * 100;
+
+  const handleAnswerChange = (questionId: string, value: any) => {
+    setAnswers(prev => ({ ...prev, [questionId]: value }));
+  };
+
+  const handleNext = async () => {
+    if (!accessToken) return;
+
+    setLoading(true);
+    try {
+      const categoryAnswers = categoryQuestions.reduce((acc, q) => {
+        if (answers[q.id] !== undefined) {
+          acc[q.field] = answers[q.id];
+        }
+        return acc;
+      }, {} as Record<string, any>);
+
+      await saveQuestionnaireAnswer(accessToken, categoryAnswers);
+
+      if (currentCategoryIndex < questionnaireCategories.length - 1) {
+        setCurrentCategoryIndex(prev => prev + 1);
+      } else {
+        await calculateUHFSScore(accessToken);
+        localStorage.setItem('needs_questionnaire', 'false');
+        navigate('/dashboard');
+      }
+    } catch (error) {
+      toast({ title: 'Error', description: 'Failed to save answers', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleBack = () => {
+    if (currentCategoryIndex > 0) {
+      setCurrentCategoryIndex(prev => prev - 1);
+    }
+  };
+
+  const renderQuestion = (question: typeof questionnaireQuestions[0]) => {
+    switch (question.type) {
+      case 'text':
+        return (
+          <Input
+            value={answers[question.id] || ''}
+            onChange={(e) => handleAnswerChange(question.id, e.target.value)}
+            placeholder={`Enter ${question.label.toLowerCase()}`}
+          />
+        );
+      
+      case 'number':
+        return (
+          <Input
+            type="number"
+            value={answers[question.id] || ''}
+            onChange={(e) => handleAnswerChange(question.id, Number(e.target.value))}
+            min={question.min}
+            max={question.max}
+            placeholder={`Enter ${question.label.toLowerCase()}`}
+          />
+        );
+      
+      case 'dropdown':
+        return (
+          <Select value={answers[question.id]} onValueChange={(val) => handleAnswerChange(question.id, val)}>
+            <SelectTrigger>
+              <SelectValue placeholder={`Select ${question.label.toLowerCase()}`} />
+            </SelectTrigger>
+            <SelectContent>
+              {question.options?.map((opt) => (
+                <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        );
+      
+      case 'boolean':
+        return (
+          <div className="flex gap-4">
+            <Button
+              type="button"
+              variant={answers[question.id] === true ? 'default' : 'outline'}
+              onClick={() => handleAnswerChange(question.id, true)}
+              className="flex-1"
+            >
+              Yes
+            </Button>
+            <Button
+              type="button"
+              variant={answers[question.id] === false ? 'default' : 'outline'}
+              onClick={() => handleAnswerChange(question.id, false)}
+              className="flex-1"
+            >
+              No
+            </Button>
+          </div>
+        );
+      
+      case 'slider':
+        return (
+          <div className="space-y-4">
+            <Slider
+              value={[answers[question.id] || question.min || 0]}
+              onValueChange={(val) => handleAnswerChange(question.id, val[0])}
+              min={question.min}
+              max={question.max}
+              step={question.step}
+            />
+            <div className="text-sm text-muted-foreground text-center">
+              {answers[question.id] || question.min || 0}
+            </div>
+          </div>
+        );
+      
+      case 'multi-select':
+        return (
+          <div className="space-y-2">
+            {question.options?.map((opt) => (
+              <div key={opt} className="flex items-center space-x-2">
+                <Checkbox
+                  checked={(answers[question.id] || []).includes(opt)}
+                  onCheckedChange={(checked) => {
+                    const current = answers[question.id] || [];
+                    if (checked) {
+                      handleAnswerChange(question.id, [...current, opt]);
+                    } else {
+                      handleAnswerChange(question.id, current.filter((v: string) => v !== opt));
+                    }
+                  }}
+                />
+                <Label>{opt}</Label>
+              </div>
+            ))}
+          </div>
+        );
+      
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background p-4">
+      <div className="mx-auto max-w-2xl space-y-6 py-8">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold">Complete Your Profile</h1>
+          <p className="text-muted-foreground">Step {currentCategoryIndex + 1} of {questionnaireCategories.length}</p>
+          <Progress value={progress} className="h-2" />
+        </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{currentCategory}</CardTitle>
+            <CardDescription>Please answer all questions in this section</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {categoryQuestions.map((question) => (
+              <div key={question.id} className="space-y-2">
+                <Label htmlFor={question.id}>{question.label}</Label>
+                {renderQuestion(question)}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        <div className="flex gap-4">
+          <Button
+            variant="outline"
+            onClick={handleBack}
+            disabled={currentCategoryIndex === 0 || loading}
+            className="flex-1"
+          >
+            Back
+          </Button>
+          <Button
+            onClick={handleNext}
+            disabled={loading}
+            className="flex-1"
+          >
+            {loading ? 'Saving...' : currentCategoryIndex === questionnaireCategories.length - 1 ? 'Complete' : 'Next'}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Questionnaire;
