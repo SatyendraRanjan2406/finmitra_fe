@@ -67,93 +67,109 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background p-4">
-      <div className="mx-auto max-w-6xl space-y-6 py-8">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Dashboard</h1>
-          <Button variant="outline" onClick={logout}>Logout</Button>
+    <div className="min-h-screen bg-background">
+      <div className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="flex items-center justify-between p-4">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Dashboard</h1>
+          <Button variant="outline" onClick={logout} className="h-9 sm:h-10">Logout</Button>
         </div>
+      </div>
 
+      <div className="mx-auto max-w-6xl space-y-4 sm:space-y-6 p-4 sm:p-6 pb-8">
         {uhfsData && (
           <>
             <Card className="border-primary">
-              <CardHeader>
-                <CardTitle className="text-4xl">UHFS Score: {uhfsData.uhfs_score}</CardTitle>
-                <CardDescription>
+              <CardHeader className="pb-3 sm:pb-6">
+                <CardTitle className="text-2xl sm:text-3xl md:text-4xl">
+                  UHFS Score: {uhfsData.uhfs_score}
+                </CardTitle>
+                <CardDescription className="pt-2">
                   <Badge className={getRiskColor(uhfsData.overall_risk)}>
                     {uhfsData.overall_risk} Risk
                   </Badge>
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid gap-4 md:grid-cols-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
                   <div className="space-y-2">
-                    <div className="text-sm font-medium">Income (I)</div>
-                    <Progress value={uhfsData.components.I * 100} />
-                    <Badge variant="outline" className="text-xs">{uhfsData.domain_risk.income}</Badge>
+                    <div className="text-xs sm:text-sm font-medium">Income (I)</div>
+                    <Progress value={uhfsData.components.I * 100} className="h-2" />
+                    <Badge variant="outline" className="text-xs w-full justify-center">
+                      {uhfsData.domain_risk.income}
+                    </Badge>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-sm font-medium">Financial (F)</div>
-                    <Progress value={uhfsData.components.F * 100} />
-                    <Badge variant="outline" className="text-xs">{uhfsData.domain_risk.financial_behavior}</Badge>
+                    <div className="text-xs sm:text-sm font-medium">Financial (F)</div>
+                    <Progress value={uhfsData.components.F * 100} className="h-2" />
+                    <Badge variant="outline" className="text-xs w-full justify-center">
+                      {uhfsData.domain_risk.financial_behavior}
+                    </Badge>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-sm font-medium">Reliability (R)</div>
-                    <Progress value={uhfsData.components.R * 100} />
-                    <Badge variant="outline" className="text-xs">{uhfsData.domain_risk.reliability}</Badge>
+                    <div className="text-xs sm:text-sm font-medium">Reliability (R)</div>
+                    <Progress value={uhfsData.components.R * 100} className="h-2" />
+                    <Badge variant="outline" className="text-xs w-full justify-center">
+                      {uhfsData.domain_risk.reliability}
+                    </Badge>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-sm font-medium">Protection (P)</div>
-                    <Progress value={uhfsData.components.P * 100} />
-                    <Badge variant="outline" className="text-xs">{uhfsData.domain_risk.protection}</Badge>
+                    <div className="text-xs sm:text-sm font-medium">Protection (P)</div>
+                    <Progress value={uhfsData.components.P * 100} className="h-2" />
+                    <Badge variant="outline" className="text-xs w-full justify-center">
+                      {uhfsData.domain_risk.protection}
+                    </Badge>
                   </div>
-                  <div className="space-y-2">
-                    <div className="text-sm font-medium">Literacy (L)</div>
-                    <Progress value={uhfsData.components.L * 100} />
-                    <Badge variant="outline" className="text-xs">{uhfsData.domain_risk.literacy}</Badge>
+                  <div className="space-y-2 col-span-2 sm:col-span-1">
+                    <div className="text-xs sm:text-sm font-medium">Literacy (L)</div>
+                    <Progress value={uhfsData.components.L * 100} className="h-2" />
+                    <Badge variant="outline" className="text-xs w-full justify-center">
+                      {uhfsData.domain_risk.literacy}
+                    </Badge>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             <div>
-              <h2 className="mb-4 text-2xl font-semibold">Recommended Products</h2>
-              <div className="grid gap-4 md:grid-cols-3">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Micro Savings</CardTitle>
-                    <CardDescription>Build your emergency fund</CardDescription>
+              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold">Recommended Products</h2>
+              <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+                <Card className="hover:shadow-lg transition-shadow">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg sm:text-xl">Micro Savings</CardTitle>
+                    <CardDescription className="text-sm">Build your emergency fund</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button className="w-full">Explore</Button>
+                    <Button className="w-full h-11">Explore</Button>
                   </CardContent>
                 </Card>
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Micro Loan</CardTitle>
-                    <CardDescription>Quick access to credit</CardDescription>
+                <Card className="hover:shadow-lg transition-shadow">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg sm:text-xl">Micro Loan</CardTitle>
+                    <CardDescription className="text-sm">Quick access to credit</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button className="w-full">Apply Now</Button>
+                    <Button className="w-full h-11">Apply Now</Button>
                   </CardContent>
                 </Card>
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Health Insurance</CardTitle>
-                    <CardDescription>Protect yourself and family</CardDescription>
+                <Card className="hover:shadow-lg transition-shadow sm:col-span-2 md:col-span-1">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg sm:text-xl">Health Insurance</CardTitle>
+                    <CardDescription className="text-sm">Protect yourself and family</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button className="w-full">Get Covered</Button>
+                    <Button className="w-full h-11">Get Covered</Button>
                   </CardContent>
                 </Card>
               </div>
             </div>
 
             <div>
-              <h2 className="mb-4 text-2xl font-semibold">My Products</h2>
+              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold">My Products</h2>
               <Card>
-                <CardContent className="p-6">
-                  <p className="text-center text-muted-foreground">No products purchased yet</p>
+                <CardContent className="p-8 sm:p-12">
+                  <p className="text-center text-sm sm:text-base text-muted-foreground">
+                    No products purchased yet
+                  </p>
                 </CardContent>
               </Card>
             </div>

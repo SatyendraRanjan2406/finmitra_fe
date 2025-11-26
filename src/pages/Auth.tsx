@@ -53,47 +53,49 @@ const Auth = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
       <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-2xl">Welcome to Fintech App</CardTitle>
-          <CardDescription>Sign in with your phone number</CardDescription>
+        <CardHeader className="space-y-2 px-4 py-6 sm:px-6">
+          <CardTitle className="text-2xl sm:text-3xl">Welcome to Fintech App</CardTitle>
+          <CardDescription className="text-base">Sign in with your phone number</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-4 sm:px-6">
           {!otpSent ? (
             <form onSubmit={handleSendOTP} className="space-y-4">
-              <div>
+              <div className="space-y-2">
                 <Input
                   type="tel"
                   placeholder="+919876543210"
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   required
+                  className="h-12 text-base"
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" className="w-full h-12 text-base" disabled={loading}>
                 {loading ? 'Sending...' : 'Send OTP'}
               </Button>
             </form>
           ) : (
             <form onSubmit={handleVerifyOTP} className="space-y-4">
-              <div>
+              <div className="space-y-2">
                 <Input
                   type="text"
-                  placeholder="Enter OTP"
+                  placeholder="Enter 6-digit OTP"
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value)}
                   required
                   maxLength={6}
+                  className="h-12 text-base text-center tracking-widest"
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" className="w-full h-12 text-base" disabled={loading}>
                 {loading ? 'Verifying...' : 'Verify OTP'}
               </Button>
               <Button
                 type="button"
                 variant="outline"
-                className="w-full"
+                className="w-full h-12 text-base"
                 onClick={() => setOtpSent(false)}
               >
                 Change Phone Number
