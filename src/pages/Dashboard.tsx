@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
+import { BottomNav } from '@/components/BottomNav';
 
 interface UHFSData {
   uhfs_score: number;
@@ -67,7 +68,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20">
       <div className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="flex items-center justify-between p-4">
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Dashboard</h1>
@@ -75,7 +76,7 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl space-y-4 sm:space-y-6 p-4 sm:p-6 pb-8">
+      <div className="mx-auto max-w-6xl space-y-4 sm:space-y-6 p-4 sm:p-6">
         {uhfsData && (
           <>
             <Card className="border-primary">
@@ -176,6 +177,8 @@ const Dashboard = () => {
           </>
         )}
       </div>
+
+      <BottomNav />
     </div>
   );
 };
