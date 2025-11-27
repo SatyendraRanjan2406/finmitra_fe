@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { FirstTimeLanguagePopup } from "./components/FirstTimeLanguagePopup";
+import { Header } from "./components/Header";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Questionnaire from "./pages/Questionnaire";
@@ -40,6 +41,7 @@ const App = () => (
         <LanguageProvider>
           <AuthProvider>
             <FirstTimeLanguagePopup />
+            <Header />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />

@@ -196,7 +196,7 @@ const Questionnaire = () => {
 
         <Card>
           <CardHeader className="px-4 sm:px-6">
-            <CardTitle className="text-xl sm:text-2xl">{currentCategory}</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl">{t(`questionnaire.categories.${currentCategoryIndex}`)}</CardTitle>
             <CardDescription className="text-sm sm:text-base">
               {t('questionnaire.answerAll')}
             </CardDescription>
