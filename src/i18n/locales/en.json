@@ -50,14 +50,14 @@
     "enterValue": "Enter",
     "selectValue": "Select",
     "categories": {
-      "personal": "Personal & Demographic",
-      "income": "Income & Employment",
-      "banking": "Banking & Financial Access",
-      "credit": "Credit & Liabilities",
-      "savings": "Savings & Insurance",
-      "expenses": "Expenses & Obligations",
-      "behavioral": "Behavioral / Psychometric",
-      "government": "Government & Scheme Eligibility"
+      "0": "Personal & Demographic",
+      "1": "Income & Employment",
+      "2": "Banking & Financial Access",
+      "3": "Credit & Liabilities",
+      "4": "Savings & Insurance",
+      "5": "Expenses & Obligations",
+      "6": "Behavioral / Psychometric",
+      "7": "Government & Scheme Eligibility"
     },
     "fields": {
       "fullName": "Full Name",
