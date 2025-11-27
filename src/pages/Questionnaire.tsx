@@ -75,7 +75,7 @@ const Questionnaire = () => {
           <Input
             value={answers[question.id] || ''}
             onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-            placeholder={`${t('questionnaire.enterValue')} ${question.label.toLowerCase()}`}
+            placeholder={t('questionnaire.enterValue')}
             className="h-11 sm:h-10 text-base"
           />
         );
@@ -88,7 +88,7 @@ const Questionnaire = () => {
             onChange={(e) => handleAnswerChange(question.id, Number(e.target.value))}
             min={question.min}
             max={question.max}
-            placeholder={`${t('questionnaire.enterValue')} ${question.label.toLowerCase()}`}
+            placeholder={t('questionnaire.enterValue')}
             className="h-11 sm:h-10 text-base"
           />
         );
@@ -97,7 +97,7 @@ const Questionnaire = () => {
         return (
           <Select value={answers[question.id]} onValueChange={(val) => handleAnswerChange(question.id, val)}>
             <SelectTrigger className="h-11 sm:h-10 text-base">
-              <SelectValue placeholder={`${t('questionnaire.selectValue')} ${question.label.toLowerCase()}`} />
+              <SelectValue placeholder={t('questionnaire.selectValue')} />
             </SelectTrigger>
             <SelectContent>
               {question.options?.map((opt) => {
