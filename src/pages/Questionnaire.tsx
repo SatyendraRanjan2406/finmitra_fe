@@ -100,9 +100,11 @@ const Questionnaire = () => {
               <SelectValue placeholder={`${t('questionnaire.selectValue')} ${question.label.toLowerCase()}`} />
             </SelectTrigger>
             <SelectContent>
-              {question.options?.map((opt) => (
-                <SelectItem key={opt} value={opt} className="text-base">{opt}</SelectItem>
-              ))}
+              {question.options?.map((opt) => {
+                const optionKey = opt.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const translatedOpt = t(`questionnaire.options.${optionKey}`, opt);
+                return <SelectItem key={opt} value={opt} className="text-base">{translatedOpt}</SelectItem>;
+              })}
             </SelectContent>
           </Select>
         );
@@ -149,26 +151,30 @@ const Questionnaire = () => {
       case 'multi-select':
         return (
           <div className="space-y-3">
-            {question.options?.map((opt) => (
-              <div key={opt} className="flex items-center space-x-3 p-3 rounded-lg border">
-                <Checkbox
-                  id={`${question.id}-${opt}`}
-                  checked={(answers[question.id] || []).includes(opt)}
-                  onCheckedChange={(checked) => {
-                    const current = answers[question.id] || [];
-                    if (checked) {
-                      handleAnswerChange(question.id, [...current, opt]);
-                    } else {
-                      handleAnswerChange(question.id, current.filter((v: string) => v !== opt));
-                    }
-                  }}
-                  className="h-5 w-5"
-                />
-                <Label htmlFor={`${question.id}-${opt}`} className="text-base flex-1 cursor-pointer">
-                  {opt}
-                </Label>
-              </div>
-            ))}
+            {question.options?.map((opt) => {
+              const optionKey = opt.toLowerCase().replace(/[^a-z0-9]/g, '');
+              const translatedOpt = t(`questionnaire.options.${optionKey}`, opt);
+              return (
+                <div key={opt} className="flex items-center space-x-3 p-3 rounded-lg border">
+                  <Checkbox
+                    id={`${question.id}-${opt}`}
+                    checked={(answers[question.id] || []).includes(opt)}
+                    onCheckedChange={(checked) => {
+                      const current = answers[question.id] || [];
+                      if (checked) {
+                        handleAnswerChange(question.id, [...current, opt]);
+                      } else {
+                        handleAnswerChange(question.id, current.filter((v: string) => v !== opt));
+                      }
+                    }}
+                    className="h-5 w-5"
+                  />
+                  <Label htmlFor={`${question.id}-${opt}`} className="text-base flex-1 cursor-pointer">
+                    {translatedOpt}
+                  </Label>
+                </div>
+              );
+            })}
           </div>
         );
       
@@ -196,14 +202,19 @@ const Questionnaire = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 px-4 sm:px-6">
-            {categoryQuestions.map((question) => (
-              <div key={question.id} className="space-y-3">
-                <Label htmlFor={question.id} className="text-sm sm:text-base font-medium">
-                  {question.label}
-                </Label>
-                {renderQuestion(question)}
-              </div>
-            ))}
+            {categoryQuestions.map((question) => {
+              const fieldKey = question.id.replace(/_/g, '');
+              const fieldKey2 = fieldKey.charAt(0).toLowerCase() + fieldKey.slice(1).replace(/[A-Z]/g, m => m);
+              const translatedLabel = t(`questionnaire.fields.${fieldKey2}`, question.label);
+              return (
+                <div key={question.id} className="space-y-3">
+                  <Label htmlFor={question.id} className="text-sm sm:text-base font-medium">
+                    {translatedLabel}
+                  </Label>
+                  {renderQuestion(question)}
+                </div>
+              );
+            })}
           </CardContent>
         </Card>
 
