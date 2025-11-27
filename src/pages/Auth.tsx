@@ -63,7 +63,7 @@ const Auth = () => {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-2 px-4 py-6 sm:px-6">
           <CardTitle className="text-2xl sm:text-3xl">{t('auth.welcomeBack')}</CardTitle>
-          <CardDescription className="text-base">{t('auth.signIn')}</CardDescription>
+          <CardDescription className="text-base">{t('auth.signInDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="px-4 sm:px-6">
           {!otpSent ? (
@@ -71,7 +71,7 @@ const Auth = () => {
               <div className="space-y-2">
                 <Input
                   type="tel"
-                  placeholder="+919876543210"
+                  placeholder={t('auth.enterPhone')}
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   required
@@ -79,7 +79,7 @@ const Auth = () => {
                 />
               </div>
               <Button type="submit" className="w-full h-12 text-base" disabled={loading}>
-                {loading ? 'Sending...' : 'Send OTP'}
+                {loading ? t('auth.sending') : t('auth.sendOTP')}
               </Button>
             </form>
           ) : (
@@ -87,7 +87,7 @@ const Auth = () => {
               <div className="space-y-2">
                 <Input
                   type="text"
-                  placeholder="Enter 6-digit OTP"
+                  placeholder={t('auth.enterOTP')}
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value)}
                   required
@@ -96,7 +96,7 @@ const Auth = () => {
                 />
               </div>
               <Button type="submit" className="w-full h-12 text-base" disabled={loading}>
-                {loading ? 'Verifying...' : 'Verify OTP'}
+                {loading ? t('auth.verifying') : t('auth.verifyOTP')}
               </Button>
               <Button
                 type="button"
@@ -104,7 +104,7 @@ const Auth = () => {
                 className="w-full h-12 text-base"
                 onClick={() => setOtpSent(false)}
               >
-                Change Phone Number
+                {t('auth.changePhone')}
               </Button>
             </form>
           )}

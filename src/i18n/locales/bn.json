@@ -8,7 +8,14 @@
     "financialHealth": "আর্থিক স্বাস্থ্য",
     "aiCompanion": "এআই সঙ্গী",
     "recommendations": "সুপারিশসমূহ",
-    "selectLanguage": "আপনার ভাষা নির্বাচন করুন"
+    "selectLanguage": "আপনার ভাষা নির্বাচন করুন",
+    "back": "পিছনে",
+    "next": "পরবর্তী",
+    "complete": "সম্পূর্ণ করুন",
+    "saving": "সংরক্ষণ করা হচ্ছে...",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "logout": "লগ আউট"
   },
   "landing": {
     "title": "গিগ ওয়ার্কারদের জন্য ফিনটেক",
@@ -26,23 +33,44 @@
   },
   "auth": {
     "welcomeBack": "আবার স্বাগতম",
-    "createAccount": "অ্যাকাউন্ট তৈরি করুন",
-    "email": "ইমেইল",
-    "password": "পাসওয়ার্ড",
-    "signIn": "সাইন ইন করুন",
-    "signUp": "সাইন আপ করুন",
-    "noAccount": "অ্যাকাউন্ট নেই?",
-    "haveAccount": "ইতিমধ্যে অ্যাকাউন্ট আছে?"
+    "signInDescription": "আপনার ফোন নম্বর দিয়ে সাইন ইন করুন",
+    "sendOTP": "OTP পাঠান",
+    "verifyOTP": "OTP যাচাই করুন",
+    "sending": "পাঠানো হচ্ছে...",
+    "verifying": "যাচাই করা হচ্ছে...",
+    "changePhone": "ফোন নম্বর পরিবর্তন করুন",
+    "enterOTP": "৬ সংখ্যার OTP লিখুন",
+    "enterPhone": "+919876543210"
+  },
+  "questionnaire": {
+    "title": "আপনার প্রোফাইল সম্পূর্ণ করুন",
+    "step": "ধাপ",
+    "of": "এর",
+    "answerAll": "দয়া করে এই বিভাগের সমস্ত প্রশ্নের উত্তর দিন",
+    "enterValue": "লিখুন",
+    "selectValue": "নির্বাচন করুন"
   },
   "dashboard": {
     "welcome": "স্বাগতম",
     "uhfsScore": "আপনার UHFS স্কোর",
-    "workingTogether": "একসাথে কাজ করা",
-    "quickActions": "দ্রুত পদক্ষেপ",
-    "viewInsights": "আর্থিক অন্তর্দৃষ্টি দেখুন",
-    "exploreProducts": "পণ্য অন্বেষণ করুন",
-    "startLearning": "শেখা শুরু করুন",
-    "protectIncome": "আপনার আয় রক্ষা করুন",
-    "recentActivity": "সাম্প্রতিক কার্যকলাপ"
+    "risk": "ঝুঁকি",
+    "loading": "আপনার ড্যাশবোর্ড লোড হচ্ছে...",
+    "recommendedProducts": "প্রস্তাবিত পণ্য",
+    "myProducts": "আমার পণ্য",
+    "noProducts": "এখনো কোনো পণ্য কেনা হয়নি",
+    "microSavings": "মাইক্রো সেভিংস",
+    "microSavingsDesc": "আপনার জরুরি তহবিল তৈরি করুন",
+    "microLoan": "মাইক্রো লোন",
+    "microLoanDesc": "ঋণে দ্রুত অ্যাক্সেস",
+    "healthInsurance": "স্বাস্থ্য বীমা",
+    "healthInsuranceDesc": "নিজেকে এবং পরিবারকে রক্ষা করুন",
+    "explore": "অন্বেষণ করুন",
+    "applyNow": "এখন আবেদন করুন",
+    "getCovered": "কভার পান",
+    "income": "আয়",
+    "financial": "আর্থিক",
+    "reliability": "নির্ভরযোগ্যতা",
+    "protection": "সুরক্ষা",
+    "literacy": "সাক্ষরতা"
   }
 }

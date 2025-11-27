@@ -8,7 +8,14 @@
     "financialHealth": "आर्थिक आरोग्य",
     "aiCompanion": "AI साथी",
     "recommendations": "शिफारसी",
-    "selectLanguage": "तुमची भाषा निवडा"
+    "selectLanguage": "तुमची भाषा निवडा",
+    "back": "मागे",
+    "next": "पुढे",
+    "complete": "पूर्ण करा",
+    "saving": "जतन करत आहे...",
+    "yes": "होय",
+    "no": "नाही",
+    "logout": "लॉग आउट"
   },
   "landing": {
     "title": "गिग वर्कर्ससाठी फिनटेक",
@@ -26,23 +33,44 @@
   },
   "auth": {
     "welcomeBack": "परत स्वागत आहे",
-    "createAccount": "खाते तयार करा",
-    "email": "ईमेल",
-    "password": "पासवर्ड",
-    "signIn": "साइन इन करा",
-    "signUp": "साइन अप करा",
-    "noAccount": "खाते नाही?",
-    "haveAccount": "आधीच खाते आहे?"
+    "signInDescription": "तुमच्या फोन नंबरसह साइन इन करा",
+    "sendOTP": "OTP पाठवा",
+    "verifyOTP": "OTP सत्यापित करा",
+    "sending": "पाठवत आहे...",
+    "verifying": "सत्यापित करत आहे...",
+    "changePhone": "फोन नंबर बदला",
+    "enterOTP": "6 अंकी OTP प्रविष्ट करा",
+    "enterPhone": "+919876543210"
+  },
+  "questionnaire": {
+    "title": "तुमचे प्रोफाइल पूर्ण करा",
+    "step": "पायरी",
+    "of": "चा",
+    "answerAll": "कृपया या विभागातील सर्व प्रश्नांची उत्तरे द्या",
+    "enterValue": "प्रविष्ट करा",
+    "selectValue": "निवडा"
   },
   "dashboard": {
     "welcome": "स्वागत आहे",
     "uhfsScore": "तुमचा UHFS स्कोअर",
-    "workingTogether": "एकत्र काम करणे",
-    "quickActions": "जलद क्रिया",
-    "viewInsights": "आर्थिक अंतर्दृष्टी पहा",
-    "exploreProducts": "उत्पादनांचा शोध घ्या",
-    "startLearning": "शिकणे सुरू करा",
-    "protectIncome": "तुमचे उत्पन्न संरक्षित करा",
-    "recentActivity": "अलीकडील क्रियाकलाप"
+    "risk": "जोखीम",
+    "loading": "तुमचे डॅशबोर्ड लोड होत आहे...",
+    "recommendedProducts": "शिफारस केलेली उत्पादने",
+    "myProducts": "माझी उत्पादने",
+    "noProducts": "अजून कोणतीही उत्पादने खरेदी केलेली नाहीत",
+    "microSavings": "मायक्रो बचत",
+    "microSavingsDesc": "तुमचा आणीबाणी निधी तयार करा",
+    "microLoan": "मायक्रो लोन",
+    "microLoanDesc": "कर्जाचा जलद प्रवेश",
+    "healthInsurance": "आरोग्य विमा",
+    "healthInsuranceDesc": "स्वतःचे आणि कुटुंबाचे संरक्षण करा",
+    "explore": "शोध घ्या",
+    "applyNow": "आता अर्ज करा",
+    "getCovered": "कव्हर मिळवा",
+    "income": "उत्पन्न",
+    "financial": "आर्थिक",
+    "reliability": "विश्वासार्हता",
+    "protection": "संरक्षण",
+    "literacy": "साक्षरता"
   }
 }

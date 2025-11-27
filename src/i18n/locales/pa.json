@@ -8,7 +8,14 @@
     "financialHealth": "ਵਿੱਤੀ ਸਿਹਤ",
     "aiCompanion": "AI ਸਾਥੀ",
     "recommendations": "ਸਿਫਾਰਸ਼ਾਂ",
-    "selectLanguage": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ"
+    "selectLanguage": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ",
+    "back": "ਪਿੱਛੇ",
+    "next": "ਅਗਲਾ",
+    "complete": "ਪੂਰਾ ਕਰੋ",
+    "saving": "ਸੁਰੱਖਿਅਤ ਹੋ ਰਿਹਾ ਹੈ...",
+    "yes": "ਹਾਂ",
+    "no": "ਨਹੀਂ",
+    "logout": "ਲੌਗ ਆਊਟ"
   },
   "landing": {
     "title": "ਗਿਗ ਵਰਕਰਾਂ ਲਈ ਫਿਨਟੈਕ",
@@ -26,23 +33,44 @@
   },
   "auth": {
     "welcomeBack": "ਵਾਪਸੀ 'ਤੇ ਸੁਆਗਤ ਹੈ",
-    "createAccount": "ਖਾਤਾ ਬਣਾਓ",
-    "email": "ਈਮੇਲ",
-    "password": "ਪਾਸਵਰਡ",
-    "signIn": "ਸਾਈਨ ਇਨ ਕਰੋ",
-    "signUp": "ਸਾਈਨ ਅੱਪ ਕਰੋ",
-    "noAccount": "ਖਾਤਾ ਨਹੀਂ ਹੈ?",
-    "haveAccount": "ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ?"
+    "signInDescription": "ਆਪਣੇ ਫੋਨ ਨੰਬਰ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ",
+    "sendOTP": "OTP ਭੇਜੋ",
+    "verifyOTP": "OTP ਤਸਦੀਕ ਕਰੋ",
+    "sending": "ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ...",
+    "verifying": "ਤਸਦੀਕ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
+    "changePhone": "ਫੋਨ ਨੰਬਰ ਬਦਲੋ",
+    "enterOTP": "6 ਅੰਕਾਂ ਦਾ OTP ਦਾਖਲ ਕਰੋ",
+    "enterPhone": "+919876543210"
+  },
+  "questionnaire": {
+    "title": "ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਪੂਰੀ ਕਰੋ",
+    "step": "ਕਦਮ",
+    "of": "ਦਾ",
+    "answerAll": "ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਭਾਗ ਦੇ ਸਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ",
+    "enterValue": "ਦਾਖਲ ਕਰੋ",
+    "selectValue": "ਚੁਣੋ"
   },
   "dashboard": {
     "welcome": "ਸੁਆਗਤ ਹੈ",
     "uhfsScore": "ਤੁਹਾਡਾ UHFS ਸਕੋਰ",
-    "workingTogether": "ਮਿਲ ਕੇ ਕੰਮ ਕਰਨਾ",
-    "quickActions": "ਤੇਜ਼ ਕਾਰਵਾਈਆਂ",
-    "viewInsights": "ਵਿੱਤੀ ਸੂਝਾਂ ਦੇਖੋ",
-    "exploreProducts": "ਉਤਪਾਦਾਂ ਦੀ ਪੜਚੋਲ ਕਰੋ",
-    "startLearning": "ਸਿੱਖਣਾ ਸ਼ੁਰੂ ਕਰੋ",
-    "protectIncome": "ਆਪਣੀ ਆਮਦਨ ਦੀ ਰੱਖਿਆ ਕਰੋ",
-    "recentActivity": "ਹਾਲੀਆ ਗਤੀਵਿਧੀ"
+    "risk": "ਜੋਖਮ",
+    "loading": "ਤੁਹਾਡਾ ਡੈਸ਼ਬੋਰਡ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...",
+    "recommendedProducts": "ਸਿਫਾਰਸ਼ ਕੀਤੇ ਉਤਪਾਦ",
+    "myProducts": "ਮੇਰੇ ਉਤਪਾਦ",
+    "noProducts": "ਅਜੇ ਤੱਕ ਕੋਈ ਉਤਪਾਦ ਨਹੀਂ ਖਰੀਦਿਆ",
+    "microSavings": "ਮਾਈਕ੍ਰੋ ਬੱਚਤ",
+    "microSavingsDesc": "ਆਪਣਾ ਐਮਰਜੈਂਸੀ ਫੰਡ ਬਣਾਓ",
+    "microLoan": "ਮਾਈਕ੍ਰੋ ਲੋਨ",
+    "microLoanDesc": "ਕਰਜ਼ੇ ਤੱਕ ਤੇਜ਼ ਪਹੁੰਚ",
+    "healthInsurance": "ਸਿਹਤ ਬੀਮਾ",
+    "healthInsuranceDesc": "ਆਪਣੀ ਅਤੇ ਪਰਿਵਾਰ ਦੀ ਰੱਖਿਆ ਕਰੋ",
+    "explore": "ਪੜਚੋਲ ਕਰੋ",
+    "applyNow": "ਹੁਣੇ ਅਰਜ਼ੀ ਦਿਓ",
+    "getCovered": "ਕਵਰ ਪ੍ਰਾਪਤ ਕਰੋ",
+    "income": "ਆਮਦਨ",
+    "financial": "ਵਿੱਤੀ",
+    "reliability": "ਭਰੋਸੇਯੋਗਤਾ",
+    "protection": "ਸੁਰੱਖਿਆ",
+    "literacy": "ਸਾਖਰਤਾ"
   }
 }

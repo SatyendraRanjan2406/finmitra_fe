@@ -8,7 +8,14 @@
     "financialHealth": "નાણાકીય આરોગ્ય",
     "aiCompanion": "AI સાથી",
     "recommendations": "ભલામણો",
-    "selectLanguage": "તમારી ભાષા પસંદ કરો"
+    "selectLanguage": "તમારી ભાષા પસંદ કરો",
+    "back": "પાછળ",
+    "next": "આગળ",
+    "complete": "પૂર્ણ કરો",
+    "saving": "સાચવી રહ્યા છીએ...",
+    "yes": "હા",
+    "no": "ના",
+    "logout": "લૉગ આઉટ"
   },
   "landing": {
     "title": "ગિગ વર્કર્સ માટે ફિનટેક",
@@ -26,23 +33,44 @@
   },
   "auth": {
     "welcomeBack": "પાછા સ્વાગત છે",
-    "createAccount": "ખાતું બનાવો",
-    "email": "ઈમેલ",
-    "password": "પાસવર્ડ",
-    "signIn": "સાઇન ઇન કરો",
-    "signUp": "સાઇન અપ કરો",
-    "noAccount": "ખાતું નથી?",
-    "haveAccount": "પહેલેથી ખાતું છે?"
+    "signInDescription": "તમારા ફોન નંબર સાથે સાઇન ઇન કરો",
+    "sendOTP": "OTP મોકલો",
+    "verifyOTP": "OTP ચકાસો",
+    "sending": "મોકલી રહ્યા છીએ...",
+    "verifying": "ચકાસી રહ્યા છીએ...",
+    "changePhone": "ફોન નંબર બદલો",
+    "enterOTP": "6 અંકનો OTP દાખલ કરો",
+    "enterPhone": "+919876543210"
+  },
+  "questionnaire": {
+    "title": "તમારી પ્રોફાઇલ પૂર્ણ કરો",
+    "step": "પગલું",
+    "of": "ના",
+    "answerAll": "કૃપા કરીને આ વિભાગના બધા પ્રશ્નોના જવાબ આપો",
+    "enterValue": "દાખલ કરો",
+    "selectValue": "પસંદ કરો"
   },
   "dashboard": {
     "welcome": "સ્વાગત છે",
     "uhfsScore": "તમારો UHFS સ્કોર",
-    "workingTogether": "સાથે મળીને કામ કરવું",
-    "quickActions": "ઝડપી ક્રિયાઓ",
-    "viewInsights": "નાણાકીય આંતરદૃષ્ટિ જુઓ",
-    "exploreProducts": "ઉત્પાદનોની શોધ કરો",
-    "startLearning": "શીખવાનું શરૂ કરો",
-    "protectIncome": "તમારી આવકનું રક્ષણ કરો",
-    "recentActivity": "તાજેતરની પ્રવૃત્તિ"
+    "risk": "જોખમ",
+    "loading": "તમારું ડૅશબોર્ડ લોડ થઈ રહ્યું છે...",
+    "recommendedProducts": "ભલામણ કરેલ ઉત્પાદનો",
+    "myProducts": "મારા ઉત્પાદનો",
+    "noProducts": "હજુ સુધી કોઈ ઉત્પાદનો ખરીદ્યા નથી",
+    "microSavings": "માઇક્રો બચત",
+    "microSavingsDesc": "તમારું ઇમર્જન્સી ફંડ બનાવો",
+    "microLoan": "માઇક્રો લોન",
+    "microLoanDesc": "ધિરાણની ઝડપી ઍક્સેસ",
+    "healthInsurance": "આરોગ્ય વીમો",
+    "healthInsuranceDesc": "તમારું અને પરિવારનું રક્ષણ કરો",
+    "explore": "અન્વેષણ કરો",
+    "applyNow": "હમણાં અરજી કરો",
+    "getCovered": "કવર મેળવો",
+    "income": "આવક",
+    "financial": "નાણાકીય",
+    "reliability": "વિશ્વસનીયતા",
+    "protection": "રક્ષણ",
+    "literacy": "સાક્ષરતા"
   }
 }
