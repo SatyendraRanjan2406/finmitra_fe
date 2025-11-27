@@ -45,7 +45,7 @@ const Dashboard = () => {
         const data = await getUHFSScore(accessToken);
         setUhfsData(data);
       } catch (error) {
-        toast({ title: 'Error', description: 'Failed to load dashboard data', variant: 'destructive' });
+        toast({ title: t('dashboard.error'), description: t('dashboard.loadError'), variant: 'destructive' });
       } finally {
         setLoading(false);
       }
@@ -77,7 +77,7 @@ const Dashboard = () => {
       <div className="relative h-32 sm:h-40 md:h-48 overflow-hidden">
         <img 
           src={heroImage} 
-          alt="Gig workers community" 
+          alt={t('dashboard.heroAlt')} 
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
