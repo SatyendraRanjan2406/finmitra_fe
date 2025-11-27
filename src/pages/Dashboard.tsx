@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { BottomNav } from '@/components/BottomNav';
+import { Wallet, TrendingUp, Shield, BookOpen, Bike } from 'lucide-react';
+import heroImage from '@/assets/gig-workers-hero.jpg';
 
 interface UHFSData {
   uhfs_score: number;
@@ -69,9 +71,21 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background pb-20">
+      <div className="relative h-32 sm:h-40 md:h-48 overflow-hidden">
+        <img 
+          src={heroImage} 
+          alt="Gig workers community" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+      </div>
+
       <div className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="flex items-center justify-between p-4">
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Dashboard</h1>
+          <div className="flex items-center gap-2">
+            <Bike className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Dashboard</h1>
+          </div>
           <Button variant="outline" onClick={logout} className="h-9 sm:h-10">Logout</Button>
         </div>
       </div>
@@ -81,7 +95,8 @@ const Dashboard = () => {
           <>
             <Card className="border-primary">
               <CardHeader className="pb-3 sm:pb-6">
-                <CardTitle className="text-2xl sm:text-3xl md:text-4xl">
+                <CardTitle className="text-2xl sm:text-3xl md:text-4xl flex items-center gap-2">
+                  <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
                   UHFS Score: {uhfsData.uhfs_score}
                 </CardTitle>
                 <CardDescription className="pt-2">
@@ -132,11 +147,17 @@ const Dashboard = () => {
             </Card>
 
             <div>
-              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold">Recommended Products</h2>
+              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold flex items-center gap-2">
+                <Wallet className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+                Recommended Products
+              </h2>
               <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
                 <Card className="hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-lg sm:text-xl">Micro Savings</CardTitle>
+                    <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
+                      <Wallet className="h-5 w-5 text-primary" />
+                      Micro Savings
+                    </CardTitle>
                     <CardDescription className="text-sm">Build your emergency fund</CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -145,7 +166,10 @@ const Dashboard = () => {
                 </Card>
                 <Card className="hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-lg sm:text-xl">Micro Loan</CardTitle>
+                    <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-primary" />
+                      Micro Loan
+                    </CardTitle>
                     <CardDescription className="text-sm">Quick access to credit</CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -154,7 +178,10 @@ const Dashboard = () => {
                 </Card>
                 <Card className="hover:shadow-lg transition-shadow sm:col-span-2 md:col-span-1">
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-lg sm:text-xl">Health Insurance</CardTitle>
+                    <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-primary" />
+                      Health Insurance
+                    </CardTitle>
                     <CardDescription className="text-sm">Protect yourself and family</CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -165,7 +192,10 @@ const Dashboard = () => {
             </div>
 
             <div>
-              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold">My Products</h2>
+              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold flex items-center gap-2">
+                <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+                My Products
+              </h2>
               <Card>
                 <CardContent className="p-8 sm:p-12">
                   <p className="text-center text-sm sm:text-base text-muted-foreground">
