@@ -233,9 +233,9 @@ const Questionnaire = () => {
           </CardHeader>
           <CardContent className="space-y-6 px-4 sm:px-6">
             {categoryQuestions.map((question) => {
-              const fieldKey = question.id.replace(/_/g, '');
-              const fieldKey2 = fieldKey.charAt(0).toLowerCase() + fieldKey.slice(1).replace(/[A-Z]/g, m => m);
-              const translatedLabel = t(`questionnaire.fields.${fieldKey2}`, question.label);
+              // Convert snake_case to camelCase for translation key
+              const fieldKey = question.id.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
+              const translatedLabel = t(`questionnaire.fields.${fieldKey}`, question.label);
               return (
                 <div key={question.id} className="space-y-3">
                   <Label htmlFor={question.id} className="text-sm sm:text-base font-medium">
