@@ -1,15 +1,18 @@
 import { Home, BarChart3, MessageSquare, CreditCard } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { cn } from '@/lib/utils';
-
-const navItems = [
-  { path: '/dashboard', label: 'Home', icon: Home },
-  { path: '/financial-health', label: 'Financial Health', icon: BarChart3, badge: '65' },
-  { path: '/ai-companion', label: 'AI Companion', icon: MessageSquare, badge: 'New' },
-  { path: '/recommendations', label: 'Recommendations', icon: CreditCard, badge: '3' },
-];
+import { useTranslation } from 'react-i18next';
 
 export const BottomNav = () => {
+  const { t } = useTranslation();
+  
+  const navItems = [
+    { path: '/dashboard', label: t('common.home'), icon: Home },
+    { path: '/financial-health', label: t('common.financialHealth'), icon: BarChart3, badge: '65' },
+    { path: '/ai-companion', label: t('common.aiCompanion'), icon: MessageSquare, badge: 'New' },
+    { path: '/recommendations', label: t('common.recommendations'), icon: CreditCard, badge: '3' },
+  ];
+
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="grid grid-cols-4 h-16 sm:h-20">

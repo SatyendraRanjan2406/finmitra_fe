@@ -1,0 +1,48 @@
+{
+  "common": {
+    "getStarted": "शुरू करें",
+    "continue": "जारी रखें",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "home": "होम",
+    "financialHealth": "वित्तीय स्वास्थ्य",
+    "aiCompanion": "एआई साथी",
+    "recommendations": "सिफारिशें",
+    "selectLanguage": "अपनी भाषा चुनें"
+  },
+  "landing": {
+    "title": "गिग वर्कर्स के लिए फिनटेक",
+    "subtitle": "भारत के गिग इकॉनमी वर्कर्स को सुलभ वित्तीय उपकरण, व्यक्तिगत सिफारिशें और शैक्षिक संसाधनों के साथ सशक्त बनाना।",
+    "features": {
+      "healthScore": "वित्तीय स्वास्थ्य स्कोर",
+      "healthScoreDesc": "अपने अनोखे वित्तीय कल्याण स्कोर को ट्रैक करें",
+      "products": "स्मार्ट उत्पाद",
+      "productsDesc": "आपके लिए तैयार वित्तीय उत्पादों की खोज करें",
+      "protection": "सुरक्षा और बीमा",
+      "protectionDesc": "अपनी आय और भविष्य की सुरक्षा करें",
+      "literacy": "वित्तीय साक्षरता",
+      "literacyDesc": "पैसे का बेहतर प्रबंधन करना सीखें"
+    }
+  },
+  "auth": {
+    "welcomeBack": "वापसी पर स्वागत है",
+    "createAccount": "खाता बनाएं",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "signIn": "साइन इन करें",
+    "signUp": "साइन अप करें",
+    "noAccount": "खाता नहीं है?",
+    "haveAccount": "पहले से खाता है?"
+  },
+  "dashboard": {
+    "welcome": "स्वागत है",
+    "uhfsScore": "आपका UHFS स्कोर",
+    "workingTogether": "मिलकर काम करना",
+    "quickActions": "त्वरित कार्रवाई",
+    "viewInsights": "वित्तीय अंतर्दृष्टि देखें",
+    "exploreProducts": "उत्पादों का अन्वेषण करें",
+    "startLearning": "सीखना शुरू करें",
+    "protectIncome": "अपनी आय की रक्षा करें",
+    "recentActivity": "हाल की गतिविधि"
+  }
+}

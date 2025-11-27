@@ -1,0 +1,48 @@
+{
+  "common": {
+    "getStarted": "सुरू करा",
+    "continue": "सुरू ठेवा",
+    "save": "जतन करा",
+    "cancel": "रद्द करा",
+    "home": "होम",
+    "financialHealth": "आर्थिक आरोग्य",
+    "aiCompanion": "AI साथी",
+    "recommendations": "शिफारसी",
+    "selectLanguage": "तुमची भाषा निवडा"
+  },
+  "landing": {
+    "title": "गिग वर्कर्ससाठी फिनटेक",
+    "subtitle": "भारताच्या गिग इकॉनमी कामगारांना प्रवेशयोग्य आर्थिक साधने, वैयक्तिकृत शिफारसी आणि शैक्षणिक संसाधने देऊन सशक्तीकरण.",
+    "features": {
+      "healthScore": "आर्थिक आरोग्य स्कोअर",
+      "healthScoreDesc": "तुमचा अनन्य आर्थिक कल्याण स्कोअर ट्रॅक करा",
+      "products": "स्मार्ट उत्पादने",
+      "productsDesc": "तुमच्यासाठी अनुकूल आर्थिक उत्पादने शोधा",
+      "protection": "संरक्षण आणि विमा",
+      "protectionDesc": "तुमचे उत्पन्न आणि भविष्य सुरक्षित करा",
+      "literacy": "आर्थिक साक्षरता",
+      "literacyDesc": "पैसे अधिक चांगल्या प्रकारे व्यवस्थापित करणे शिका"
+    }
+  },
+  "auth": {
+    "welcomeBack": "परत स्वागत आहे",
+    "createAccount": "खाते तयार करा",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "signIn": "साइन इन करा",
+    "signUp": "साइन अप करा",
+    "noAccount": "खाते नाही?",
+    "haveAccount": "आधीच खाते आहे?"
+  },
+  "dashboard": {
+    "welcome": "स्वागत आहे",
+    "uhfsScore": "तुमचा UHFS स्कोअर",
+    "workingTogether": "एकत्र काम करणे",
+    "quickActions": "जलद क्रिया",
+    "viewInsights": "आर्थिक अंतर्दृष्टी पहा",
+    "exploreProducts": "उत्पादनांचा शोध घ्या",
+    "startLearning": "शिकणे सुरू करा",
+    "protectIncome": "तुमचे उत्पन्न संरक्षित करा",
+    "recentActivity": "अलीकडील क्रियाकलाप"
+  }
+}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 import { getUHFSScore } from '@/lib/api';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -7,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { BottomNav } from '@/components/BottomNav';
+import { LanguageSelector } from '@/components/LanguageSelector';
 import { Wallet, TrendingUp, Shield, BookOpen, Bike } from 'lucide-react';
 import heroImage from '@/assets/gig-workers-hero.jpg';
 
@@ -34,6 +36,7 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const { accessToken, logout } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -84,9 +87,12 @@ const Dashboard = () => {
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-2">
             <Bike className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Dashboard</h1>
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">{t('dashboard.welcome')}</h1>
           </div>
-          <Button variant="outline" onClick={logout} className="h-9 sm:h-10">Logout</Button>
+          <div className="flex items-center gap-2">
+            <LanguageSelector />
+            <Button variant="outline" onClick={logout} className="h-9 sm:h-10">Logout</Button>
+          </div>
         </div>
       </div>
 
@@ -97,7 +103,7 @@ const Dashboard = () => {
               <CardHeader className="pb-3 sm:pb-6">
                 <CardTitle className="text-2xl sm:text-3xl md:text-4xl flex items-center gap-2">
                   <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-                  UHFS Score: {uhfsData.uhfs_score}
+                  {t('dashboard.uhfsScore')}: {uhfsData.uhfs_score}
                 </CardTitle>
                 <CardDescription className="pt-2">
                   <Badge className={getRiskColor(uhfsData.overall_risk)}>
