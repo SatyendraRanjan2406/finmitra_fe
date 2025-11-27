@@ -1,0 +1,48 @@
+{
+  "common": {
+    "getStarted": "ਸ਼ੁਰੂ ਕਰੋ",
+    "continue": "ਜਾਰੀ ਰੱਖੋ",
+    "save": "ਸੁਰੱਖਿਅਤ ਕਰੋ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "home": "ਘਰ",
+    "financialHealth": "ਵਿੱਤੀ ਸਿਹਤ",
+    "aiCompanion": "AI ਸਾਥੀ",
+    "recommendations": "ਸਿਫਾਰਸ਼ਾਂ",
+    "selectLanguage": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ"
+  },
+  "landing": {
+    "title": "ਗਿਗ ਵਰਕਰਾਂ ਲਈ ਫਿਨਟੈਕ",
+    "subtitle": "ਭਾਰਤ ਦੇ ਗਿਗ ਅਰਥਚਾਰੇ ਵਰਕਰਾਂ ਨੂੰ ਪਹੁੰਚਯੋਗ ਵਿੱਤੀ ਸਾਧਨ, ਵਿਅਕਤੀਗਤ ਸਿਫਾਰਸ਼ਾਂ ਅਤੇ ਵਿਦਿਅਕ ਸਰੋਤਾਂ ਨਾਲ ਸ਼ਕਤੀਕਰਨ ਕਰਨਾ।",
+    "features": {
+      "healthScore": "ਵਿੱਤੀ ਸਿਹਤ ਸਕੋਰ",
+      "healthScoreDesc": "ਆਪਣੇ ਵਿਲੱਖਣ ਵਿੱਤੀ ਤੰਦਰੁਸਤੀ ਸਕੋਰ ਨੂੰ ਟਰੈਕ ਕਰੋ",
+      "products": "ਸਮਾਰਟ ਉਤਪਾਦ",
+      "productsDesc": "ਤੁਹਾਡੇ ਲਈ ਅਨੁਕੂਲ ਵਿੱਤੀ ਉਤਪਾਦਾਂ ਦੀ ਖੋਜ ਕਰੋ",
+      "protection": "ਸੁਰੱਖਿਆ ਅਤੇ ਬੀਮਾ",
+      "protectionDesc": "ਆਪਣੀ ਆਮਦਨ ਅਤੇ ਭਵਿੱਖ ਦੀ ਰੱਖਿਆ ਕਰੋ",
+      "literacy": "ਵਿੱਤੀ ਸਾਖਰਤਾ",
+      "literacyDesc": "ਪੈਸੇ ਨੂੰ ਬਿਹਤਰ ਤਰੀਕੇ ਨਾਲ ਪ੍ਰਬੰਧਿਤ ਕਰਨਾ ਸਿੱਖੋ"
+    }
+  },
+  "auth": {
+    "welcomeBack": "ਵਾਪਸੀ 'ਤੇ ਸੁਆਗਤ ਹੈ",
+    "createAccount": "ਖਾਤਾ ਬਣਾਓ",
+    "email": "ਈਮੇਲ",
+    "password": "ਪਾਸਵਰਡ",
+    "signIn": "ਸਾਈਨ ਇਨ ਕਰੋ",
+    "signUp": "ਸਾਈਨ ਅੱਪ ਕਰੋ",
+    "noAccount": "ਖਾਤਾ ਨਹੀਂ ਹੈ?",
+    "haveAccount": "ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ?"
+  },
+  "dashboard": {
+    "welcome": "ਸੁਆਗਤ ਹੈ",
+    "uhfsScore": "ਤੁਹਾਡਾ UHFS ਸਕੋਰ",
+    "workingTogether": "ਮਿਲ ਕੇ ਕੰਮ ਕਰਨਾ",
+    "quickActions": "ਤੇਜ਼ ਕਾਰਵਾਈਆਂ",
+    "viewInsights": "ਵਿੱਤੀ ਸੂਝਾਂ ਦੇਖੋ",
+    "exploreProducts": "ਉਤਪਾਦਾਂ ਦੀ ਪੜਚੋਲ ਕਰੋ",
+    "startLearning": "ਸਿੱਖਣਾ ਸ਼ੁਰੂ ਕਰੋ",
+    "protectIncome": "ਆਪਣੀ ਆਮਦਨ ਦੀ ਰੱਖਿਆ ਕਰੋ",
+    "recentActivity": "ਹਾਲੀਆ ਗਤੀਵਿਧੀ"
+  }
+}

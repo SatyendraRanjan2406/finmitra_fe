@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 import { sendOTP, verifyOTP } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { LanguageSelector } from '@/components/LanguageSelector';
 
 const Auth = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -15,6 +17,7 @@ const Auth = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const handleSendOTP = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,10 +57,13 @@ const Auth = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
+      <div className="absolute top-4 right-4">
+        <LanguageSelector />
+      </div>
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-2 px-4 py-6 sm:px-6">
-          <CardTitle className="text-2xl sm:text-3xl">Welcome to Fintech App</CardTitle>
-          <CardDescription className="text-base">Sign in with your phone number</CardDescription>
+          <CardTitle className="text-2xl sm:text-3xl">{t('auth.welcomeBack')}</CardTitle>
+          <CardDescription className="text-base">{t('auth.signIn')}</CardDescription>
         </CardHeader>
         <CardContent className="px-4 sm:px-6">
           {!otpSent ? (

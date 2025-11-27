@@ -1,0 +1,48 @@
+{
+  "common": {
+    "getStarted": "Get Started",
+    "continue": "Continue",
+    "save": "Save",
+    "cancel": "Cancel",
+    "home": "Home",
+    "financialHealth": "Financial Health",
+    "aiCompanion": "AI Companion",
+    "recommendations": "Recommendations",
+    "selectLanguage": "Select Your Language"
+  },
+  "landing": {
+    "title": "Fintech for Gig Workers",
+    "subtitle": "Empowering India's gig economy workers with accessible financial tools, personalized recommendations, and educational resources.",
+    "features": {
+      "healthScore": "Financial Health Score",
+      "healthScoreDesc": "Track your unique financial wellness score",
+      "products": "Smart Products",
+      "productsDesc": "Discover financial products tailored for you",
+      "protection": "Protection & Insurance",
+      "protectionDesc": "Safeguard your income and future",
+      "literacy": "Financial Literacy",
+      "literacyDesc": "Learn to manage money better"
+    }
+  },
+  "auth": {
+    "welcomeBack": "Welcome back",
+    "createAccount": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?"
+  },
+  "dashboard": {
+    "welcome": "Welcome",
+    "uhfsScore": "Your UHFS Score",
+    "workingTogether": "Working Together",
+    "quickActions": "Quick Actions",
+    "viewInsights": "View Financial Insights",
+    "exploreProducts": "Explore Products",
+    "startLearning": "Start Learning",
+    "protectIncome": "Protect Your Income",
+    "recentActivity": "Recent Activity"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "common": {
+    "getStarted": "શરૂ કરો",
+    "continue": "ચાલુ રાખો",
+    "save": "સાચવો",
+    "cancel": "રદ કરો",
+    "home": "હોમ",
+    "financialHealth": "નાણાકીય આરોગ્ય",
+    "aiCompanion": "AI સાથી",
+    "recommendations": "ભલામણો",
+    "selectLanguage": "તમારી ભાષા પસંદ કરો"
+  },
+  "landing": {
+    "title": "ગિગ વર્કર્સ માટે ફિનટેક",
+    "subtitle": "ભારતના ગિગ અર્થતંત્ર કામદારોને સુલભ નાણાકીય સાધનો, વ્યક્તિગત ભલામણો અને શૈક્ષણિક સંસાધનો સાથે સશક્તિકરણ.",
+    "features": {
+      "healthScore": "નાણાકીય આરોગ્ય સ્કોર",
+      "healthScoreDesc": "તમારા અનન્ય નાણાકીય સુખાકારી સ્કોરને ટ્રૅક કરો",
+      "products": "સ્માર્ટ ઉત્પાદનો",
+      "productsDesc": "તમારા માટે અનુકૂળ નાણાકીય ઉત્પાદનો શોધો",
+      "protection": "રક્ષણ અને વીમો",
+      "protectionDesc": "તમારી આવક અને ભવિષ્યનું રક્ષણ કરો",
+      "literacy": "નાણાકીય સાક્ષરતા",
+      "literacyDesc": "પૈસાનું બહેતર સંચાલન કરવાનું શીખો"
+    }
+  },
+  "auth": {
+    "welcomeBack": "પાછા સ્વાગત છે",
+    "createAccount": "ખાતું બનાવો",
+    "email": "ઈમેલ",
+    "password": "પાસવર્ડ",
+    "signIn": "સાઇન ઇન કરો",
+    "signUp": "સાઇન અપ કરો",
+    "noAccount": "ખાતું નથી?",
+    "haveAccount": "પહેલેથી ખાતું છે?"
+  },
+  "dashboard": {
+    "welcome": "સ્વાગત છે",
+    "uhfsScore": "તમારો UHFS સ્કોર",
+    "workingTogether": "સાથે મળીને કામ કરવું",
+    "quickActions": "ઝડપી ક્રિયાઓ",
+    "viewInsights": "નાણાકીય આંતરદૃષ્ટિ જુઓ",
+    "exploreProducts": "ઉત્પાદનોની શોધ કરો",
+    "startLearning": "શીખવાનું શરૂ કરો",
+    "protectIncome": "તમારી આવકનું રક્ષણ કરો",
+    "recentActivity": "તાજેતરની પ્રવૃત્તિ"
+  }
+}
