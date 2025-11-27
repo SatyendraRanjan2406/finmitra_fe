@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 import { questionnaireQuestions, questionnaireCategories } from '@/types/questionnaire';
 import { saveQuestionnaireAnswer, calculateUHFSScore } from '@/lib/api';
 import { Button } from '@/components/ui/button';
@@ -20,6 +21,7 @@ const Questionnaire = () => {
   const { accessToken, completeQuestionnaire } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const currentCategory = questionnaireCategories[currentCategoryIndex];
   const categoryQuestions = questionnaireQuestions.filter(q => q.category === currentCategory);
@@ -73,7 +75,7 @@ const Questionnaire = () => {
           <Input
             value={answers[question.id] || ''}
             onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-            placeholder={`Enter ${question.label.toLowerCase()}`}
+            placeholder={`${t('questionnaire.enterValue')} ${question.label.toLowerCase()}`}
             className="h-11 sm:h-10 text-base"
           />
         );
@@ -86,7 +88,7 @@ const Questionnaire = () => {
             onChange={(e) => handleAnswerChange(question.id, Number(e.target.value))}
             min={question.min}
             max={question.max}
-            placeholder={`Enter ${question.label.toLowerCase()}`}
+            placeholder={`${t('questionnaire.enterValue')} ${question.label.toLowerCase()}`}
             className="h-11 sm:h-10 text-base"
           />
         );
@@ -95,7 +97,7 @@ const Questionnaire = () => {
         return (
           <Select value={answers[question.id]} onValueChange={(val) => handleAnswerChange(question.id, val)}>
             <SelectTrigger className="h-11 sm:h-10 text-base">
-              <SelectValue placeholder={`Select ${question.label.toLowerCase()}`} />
+              <SelectValue placeholder={`${t('questionnaire.selectValue')} ${question.label.toLowerCase()}`} />
             </SelectTrigger>
             <SelectContent>
               {question.options?.map((opt) => (
@@ -114,7 +116,7 @@ const Questionnaire = () => {
               onClick={() => handleAnswerChange(question.id, true)}
               className="h-12 text-base"
             >
-              Yes
+              {t('common.yes')}
             </Button>
             <Button
               type="button"
@@ -122,7 +124,7 @@ const Questionnaire = () => {
               onClick={() => handleAnswerChange(question.id, false)}
               className="h-12 text-base"
             >
-              No
+              {t('common.no')}
             </Button>
           </div>
         );
@@ -179,9 +181,9 @@ const Questionnaire = () => {
     <div className="min-h-screen bg-background p-4 sm:p-6">
       <div className="mx-auto max-w-2xl space-y-4 sm:space-y-6 py-4 sm:py-8">
         <div className="space-y-3">
-          <h1 className="text-2xl sm:text-3xl font-bold">Complete Your Profile</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">{t('questionnaire.title')}</h1>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Step {currentCategoryIndex + 1} of {questionnaireCategories.length}
+            {t('questionnaire.step')} {currentCategoryIndex + 1} {t('questionnaire.of')} {questionnaireCategories.length}
           </p>
           <Progress value={progress} className="h-2 sm:h-3" />
         </div>
@@ -190,7 +192,7 @@ const Questionnaire = () => {
           <CardHeader className="px-4 sm:px-6">
             <CardTitle className="text-xl sm:text-2xl">{currentCategory}</CardTitle>
             <CardDescription className="text-sm sm:text-base">
-              Please answer all questions in this section
+              {t('questionnaire.answerAll')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 px-4 sm:px-6">
@@ -212,14 +214,14 @@ const Questionnaire = () => {
             disabled={currentCategoryIndex === 0 || loading}
             className="flex-1 h-12 text-base"
           >
-            Back
+            {t('common.back')}
           </Button>
           <Button
             onClick={handleNext}
             disabled={loading}
             className="flex-1 h-12 text-base"
           >
-            {loading ? 'Saving...' : currentCategoryIndex === questionnaireCategories.length - 1 ? 'Complete' : 'Next'}
+            {loading ? t('common.saving') : currentCategoryIndex === questionnaireCategories.length - 1 ? t('common.complete') : t('common.next')}
           </Button>
         </div>
       </div>

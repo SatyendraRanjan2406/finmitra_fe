@@ -8,7 +8,14 @@
     "financialHealth": "वित्तीय स्वास्थ्य",
     "aiCompanion": "एआई साथी",
     "recommendations": "सिफारिशें",
-    "selectLanguage": "अपनी भाषा चुनें"
+    "selectLanguage": "अपनी भाषा चुनें",
+    "back": "पीछे",
+    "next": "अगला",
+    "complete": "पूर्ण करें",
+    "saving": "सहेजा जा रहा है...",
+    "yes": "हां",
+    "no": "नहीं",
+    "logout": "लॉग आउट"
   },
   "landing": {
     "title": "गिग वर्कर्स के लिए फिनटेक",
@@ -26,23 +33,44 @@
   },
   "auth": {
     "welcomeBack": "वापसी पर स्वागत है",
-    "createAccount": "खाता बनाएं",
-    "email": "ईमेल",
-    "password": "पासवर्ड",
-    "signIn": "साइन इन करें",
-    "signUp": "साइन अप करें",
-    "noAccount": "खाता नहीं है?",
-    "haveAccount": "पहले से खाता है?"
+    "signInDescription": "अपने फोन नंबर से साइन इन करें",
+    "sendOTP": "OTP भेजें",
+    "verifyOTP": "OTP सत्यापित करें",
+    "sending": "भेजा जा रहा है...",
+    "verifying": "सत्यापित किया जा रहा है...",
+    "changePhone": "फोन नंबर बदलें",
+    "enterOTP": "6 अंकों का OTP दर्ज करें",
+    "enterPhone": "+919876543210"
+  },
+  "questionnaire": {
+    "title": "अपनी प्रोफ़ाइल पूरी करें",
+    "step": "चरण",
+    "of": "का",
+    "answerAll": "कृपया इस खंड में सभी प्रश्नों के उत्तर दें",
+    "enterValue": "दर्ज करें",
+    "selectValue": "चुनें"
   },
   "dashboard": {
     "welcome": "स्वागत है",
     "uhfsScore": "आपका UHFS स्कोर",
-    "workingTogether": "मिलकर काम करना",
-    "quickActions": "त्वरित कार्रवाई",
-    "viewInsights": "वित्तीय अंतर्दृष्टि देखें",
-    "exploreProducts": "उत्पादों का अन्वेषण करें",
-    "startLearning": "सीखना शुरू करें",
-    "protectIncome": "अपनी आय की रक्षा करें",
-    "recentActivity": "हाल की गतिविधि"
+    "risk": "जोखिम",
+    "loading": "आपका डैशबोर्ड लोड हो रहा है...",
+    "recommendedProducts": "अनुशंसित उत्पाद",
+    "myProducts": "मेरे उत्पाद",
+    "noProducts": "अभी तक कोई उत्पाद नहीं खरीदा गया",
+    "microSavings": "माइक्रो बचत",
+    "microSavingsDesc": "अपना आपातकालीन फंड बनाएं",
+    "microLoan": "माइक्रो लोन",
+    "microLoanDesc": "क्रेडिट तक त्वरित पहुंच",
+    "healthInsurance": "स्वास्थ्य बीमा",
+    "healthInsuranceDesc": "अपनी और परिवार की सुरक्षा करें",
+    "explore": "खोजें",
+    "applyNow": "अभी आवेदन करें",
+    "getCovered": "कवर पाएं",
+    "income": "आय",
+    "financial": "वित्तीय",
+    "reliability": "विश्वसनीयता",
+    "protection": "सुरक्षा",
+    "literacy": "साक्षरता"
   }
 }

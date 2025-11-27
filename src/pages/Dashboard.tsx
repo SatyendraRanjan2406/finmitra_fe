@@ -66,7 +66,7 @@ const Dashboard = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="text-center">
-          <p className="text-lg text-muted-foreground">Loading your dashboard...</p>
+          <p className="text-lg text-muted-foreground">{t('dashboard.loading')}</p>
         </div>
       </div>
     );
@@ -91,7 +91,7 @@ const Dashboard = () => {
           </div>
           <div className="flex items-center gap-2">
             <LanguageSelector />
-            <Button variant="outline" onClick={logout} className="h-9 sm:h-10">Logout</Button>
+            <Button variant="outline" onClick={logout} className="h-9 sm:h-10">{t('common.logout')}</Button>
           </div>
         </div>
       </div>
@@ -107,42 +107,42 @@ const Dashboard = () => {
                 </CardTitle>
                 <CardDescription className="pt-2">
                   <Badge className={getRiskColor(uhfsData.overall_risk)}>
-                    {uhfsData.overall_risk} Risk
+                    {uhfsData.overall_risk} {t('dashboard.risk')}
                   </Badge>
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
                   <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">Income (I)</div>
+                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.income')} (I)</div>
                     <Progress value={uhfsData.components.I * 100} className="h-2" />
                     <Badge variant="outline" className="text-xs w-full justify-center">
                       {uhfsData.domain_risk.income}
                     </Badge>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">Financial (F)</div>
+                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.financial')} (F)</div>
                     <Progress value={uhfsData.components.F * 100} className="h-2" />
                     <Badge variant="outline" className="text-xs w-full justify-center">
                       {uhfsData.domain_risk.financial_behavior}
                     </Badge>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">Reliability (R)</div>
+                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.reliability')} (R)</div>
                     <Progress value={uhfsData.components.R * 100} className="h-2" />
                     <Badge variant="outline" className="text-xs w-full justify-center">
                       {uhfsData.domain_risk.reliability}
                     </Badge>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">Protection (P)</div>
+                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.protection')} (P)</div>
                     <Progress value={uhfsData.components.P * 100} className="h-2" />
                     <Badge variant="outline" className="text-xs w-full justify-center">
                       {uhfsData.domain_risk.protection}
                     </Badge>
                   </div>
                   <div className="space-y-2 col-span-2 sm:col-span-1">
-                    <div className="text-xs sm:text-sm font-medium">Literacy (L)</div>
+                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.literacy')} (L)</div>
                     <Progress value={uhfsData.components.L * 100} className="h-2" />
                     <Badge variant="outline" className="text-xs w-full justify-center">
                       {uhfsData.domain_risk.literacy}
@@ -155,43 +155,43 @@ const Dashboard = () => {
             <div>
               <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold flex items-center gap-2">
                 <Wallet className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
-                Recommended Products
+                {t('dashboard.recommendedProducts')}
               </h2>
               <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
                 <Card className="hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
                       <Wallet className="h-5 w-5 text-primary" />
-                      Micro Savings
+                      {t('dashboard.microSavings')}
                     </CardTitle>
-                    <CardDescription className="text-sm">Build your emergency fund</CardDescription>
+                    <CardDescription className="text-sm">{t('dashboard.microSavingsDesc')}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button className="w-full h-11">Explore</Button>
+                    <Button className="w-full h-11">{t('dashboard.explore')}</Button>
                   </CardContent>
                 </Card>
                 <Card className="hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
                       <TrendingUp className="h-5 w-5 text-primary" />
-                      Micro Loan
+                      {t('dashboard.microLoan')}
                     </CardTitle>
-                    <CardDescription className="text-sm">Quick access to credit</CardDescription>
+                    <CardDescription className="text-sm">{t('dashboard.microLoanDesc')}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button className="w-full h-11">Apply Now</Button>
+                    <Button className="w-full h-11">{t('dashboard.applyNow')}</Button>
                   </CardContent>
                 </Card>
                 <Card className="hover:shadow-lg transition-shadow sm:col-span-2 md:col-span-1">
                   <CardHeader className="pb-3">
                     <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
                       <Shield className="h-5 w-5 text-primary" />
-                      Health Insurance
+                      {t('dashboard.healthInsurance')}
                     </CardTitle>
-                    <CardDescription className="text-sm">Protect yourself and family</CardDescription>
+                    <CardDescription className="text-sm">{t('dashboard.healthInsuranceDesc')}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button className="w-full h-11">Get Covered</Button>
+                    <Button className="w-full h-11">{t('dashboard.getCovered')}</Button>
                   </CardContent>
                 </Card>
               </div>
@@ -200,12 +200,12 @@ const Dashboard = () => {
             <div>
               <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold flex items-center gap-2">
                 <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
-                My Products
+                {t('dashboard.myProducts')}
               </h2>
               <Card>
                 <CardContent className="p-8 sm:p-12">
                   <p className="text-center text-sm sm:text-base text-muted-foreground">
-                    No products purchased yet
+                    {t('dashboard.noProducts')}
                   </p>
                 </CardContent>
               </Card>

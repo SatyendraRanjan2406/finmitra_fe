@@ -8,7 +8,14 @@
     "financialHealth": "நிதி ஆரோக்கியம்",
     "aiCompanion": "AI துணை",
     "recommendations": "பரிந்துரைகள்",
-    "selectLanguage": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்"
+    "selectLanguage": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
+    "back": "பின்செல்",
+    "next": "அடுத்தது",
+    "complete": "முடிக்கவும்",
+    "saving": "சேமிக்கப்படுகிறது...",
+    "yes": "ஆம்",
+    "no": "இல்லை",
+    "logout": "வெளியேறு"
   },
   "landing": {
     "title": "கிக் தொழிலாளர்களுக்கான ஃபின்டெக்",
@@ -26,23 +33,44 @@
   },
   "auth": {
     "welcomeBack": "மீண்டும் வருக",
-    "createAccount": "கணக்கை உருவாக்கு",
-    "email": "மின்னஞ்சல்",
-    "password": "கடவுச்சொல்",
-    "signIn": "உள்நுழைய",
-    "signUp": "பதிவு செய்",
-    "noAccount": "கணக்கு இல்லையா?",
-    "haveAccount": "ஏற்கனவே கணக்கு உள்ளதா?"
+    "signInDescription": "உங்கள் தொலைபேசி எண்ணுடன் உள்நுழையவும்",
+    "sendOTP": "OTP அனுப்பு",
+    "verifyOTP": "OTP சரிபார்க்கவும்",
+    "sending": "அனுப்பப்படுகிறது...",
+    "verifying": "சரிபார்க்கப்படுகிறது...",
+    "changePhone": "தொலைபேசி எண்ணை மாற்று",
+    "enterOTP": "6 இலக்க OTP உள்ளிடவும்",
+    "enterPhone": "+919876543210"
+  },
+  "questionnaire": {
+    "title": "உங்கள் சுயவிவரத்தை முடிக்கவும்",
+    "step": "படி",
+    "of": "இல்",
+    "answerAll": "இந்த பிரிவில் உள்ள அனைத்து கேள்விகளுக்கும் பதிலளிக்கவும்",
+    "enterValue": "உள்ளிடவும்",
+    "selectValue": "தேர்ந்தெடுக்கவும்"
   },
   "dashboard": {
     "welcome": "வரவேற்பு",
     "uhfsScore": "உங்கள் UHFS மதிப்பெண்",
-    "workingTogether": "ஒன்றாக வேலை செய்தல்",
-    "quickActions": "விரைவு செயல்கள்",
-    "viewInsights": "நிதி நுண்ணறிவுகளை காணவும்",
-    "exploreProducts": "தயாரிப்புகளை ஆராயுங்கள்",
-    "startLearning": "கற்றலைத் தொடங்குங்கள்",
-    "protectIncome": "உங்கள் வருமானத்தை பாதுகாக்கவும்",
-    "recentActivity": "சமீபத்திய செயல்பாடு"
+    "risk": "இடர்",
+    "loading": "உங்கள் டாஷ்போர்டு ஏற்றப்படுகிறது...",
+    "recommendedProducts": "பரிந்துரைக்கப்பட்ட தயாரிப்புகள்",
+    "myProducts": "எனது தயாரிப்புகள்",
+    "noProducts": "இன்னும் தயாரிப்புகள் வாங்கவில்லை",
+    "microSavings": "நுண் சேமிப்பு",
+    "microSavingsDesc": "உங்கள் அவசரகால நிதியை உருவாக்குங்கள்",
+    "microLoan": "நுண் கடன்",
+    "microLoanDesc": "கடனுக்கு விரைவான அணுகல்",
+    "healthInsurance": "சுகாதார காப்பீடு",
+    "healthInsuranceDesc": "உங்களையும் குடும்பத்தையும் பாதுகாக்கவும்",
+    "explore": "ஆராயுங்கள்",
+    "applyNow": "இப்போது விண்ணப்பிக்கவும்",
+    "getCovered": "காப்பீடு பெறுங்கள்",
+    "income": "வருமானம்",
+    "financial": "நிதி",
+    "reliability": "நம்பகத்தன்மை",
+    "protection": "பாதுகாப்பு",
+    "literacy": "கல்வியறிவு"
   }
 }

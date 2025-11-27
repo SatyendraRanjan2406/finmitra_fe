@@ -8,7 +8,14 @@
     "financialHealth": "Financial Health",
     "aiCompanion": "AI Companion",
     "recommendations": "Recommendations",
-    "selectLanguage": "Select Your Language"
+    "selectLanguage": "Select Your Language",
+    "back": "Back",
+    "next": "Next",
+    "complete": "Complete",
+    "saving": "Saving...",
+    "yes": "Yes",
+    "no": "No",
+    "logout": "Logout"
   },
   "landing": {
     "title": "Fintech for Gig Workers",
@@ -26,23 +33,44 @@
   },
   "auth": {
     "welcomeBack": "Welcome back",
-    "createAccount": "Create an account",
-    "email": "Email",
-    "password": "Password",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "noAccount": "Don't have an account?",
-    "haveAccount": "Already have an account?"
+    "signInDescription": "Sign in with your phone number",
+    "sendOTP": "Send OTP",
+    "verifyOTP": "Verify OTP",
+    "sending": "Sending...",
+    "verifying": "Verifying...",
+    "changePhone": "Change Phone Number",
+    "enterOTP": "Enter 6-digit OTP",
+    "enterPhone": "+919876543210"
+  },
+  "questionnaire": {
+    "title": "Complete Your Profile",
+    "step": "Step",
+    "of": "of",
+    "answerAll": "Please answer all questions in this section",
+    "enterValue": "Enter",
+    "selectValue": "Select"
   },
   "dashboard": {
     "welcome": "Welcome",
     "uhfsScore": "Your UHFS Score",
-    "workingTogether": "Working Together",
-    "quickActions": "Quick Actions",
-    "viewInsights": "View Financial Insights",
-    "exploreProducts": "Explore Products",
-    "startLearning": "Start Learning",
-    "protectIncome": "Protect Your Income",
-    "recentActivity": "Recent Activity"
+    "risk": "Risk",
+    "loading": "Loading your dashboard...",
+    "recommendedProducts": "Recommended Products",
+    "myProducts": "My Products",
+    "noProducts": "No products purchased yet",
+    "microSavings": "Micro Savings",
+    "microSavingsDesc": "Build your emergency fund",
+    "microLoan": "Micro Loan",
+    "microLoanDesc": "Quick access to credit",
+    "healthInsurance": "Health Insurance",
+    "healthInsuranceDesc": "Protect yourself and family",
+    "explore": "Explore",
+    "applyNow": "Apply Now",
+    "getCovered": "Get Covered",
+    "income": "Income",
+    "financial": "Financial",
+    "reliability": "Reliability",
+    "protection": "Protection",
+    "literacy": "Literacy"
   }
 }
