@@ -101,7 +101,37 @@ const Questionnaire = () => {
             </SelectTrigger>
             <SelectContent>
               {question.options?.map((opt) => {
-                const optionKey = opt.toLowerCase().replace(/[^a-z0-9]/g, '');
+                // Create a more flexible option key generation
+                let optionKey = opt.toLowerCase().replace(/[^a-z0-9]/g, '');
+                
+                // Handle special cases for education levels
+                if (question.id === 'education_level') {
+                  optionKey = 'education' + opt.charAt(0).toUpperCase() + opt.slice(1).toLowerCase().replace(/[^a-z0-9]/g, '');
+                }
+                
+                // Handle children options
+                if (question.id === 'children' && opt.startsWith('Yes')) {
+                  if (opt.includes('Son')) optionKey = 'childrenSons';
+                  else if (opt.includes('Daughter')) optionKey = 'childrenDaughters';
+                  else if (opt.includes('Both')) optionKey = 'childrenBoth';
+                } else if (question.id === 'children' && opt === 'No') {
+                  optionKey = 'childrenNo';
+                }
+                
+                // Handle income options
+                if (question.id === 'monthly_income_range') {
+                  if (opt === '< ₹10,000') optionKey = 'income1';
+                  else if (opt === '₹10,000 - ₹20,000') optionKey = 'income2';
+                  else if (opt === '₹20,000 - ₹30,000') optionKey = 'income3';
+                  else if (opt === '> ₹30,000') optionKey = 'income4';
+                }
+                
+                // Handle income variability
+                if (question.id === 'income_variability') {
+                  if (opt === 'Same every month') optionKey = 'incomeSame';
+                  else if (opt === 'Fluctuates') optionKey = 'incomeFluctuates';
+                }
+                
                 const translatedOpt = t(`questionnaire.options.${optionKey}`, opt);
                 return <SelectItem key={opt} value={opt} className="text-base">{translatedOpt}</SelectItem>;
               })}
