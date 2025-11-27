@@ -17,7 +17,7 @@ const Questionnaire = () => {
   const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
-  const { accessToken } = useAuth();
+  const { accessToken, completeQuestionnaire } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -49,7 +49,7 @@ const Questionnaire = () => {
       } else {
         toast({ title: 'Calculating your score...', description: 'Please wait while we analyze your profile' });
         await calculateUHFSScore(accessToken);
-        localStorage.setItem('needs_questionnaire', 'false');
+        completeQuestionnaire();
         toast({ title: 'Profile complete!', description: 'Redirecting to your dashboard...' });
         setTimeout(() => navigate('/dashboard'), 1000);
       }
