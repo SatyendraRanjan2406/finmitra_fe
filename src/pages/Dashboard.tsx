@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { getUHFSScore } from '@/lib/api';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -9,7 +10,7 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { BottomNav } from '@/components/BottomNav';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { Wallet, TrendingUp, Shield, BookOpen, Bike } from 'lucide-react';
+import { Wallet, TrendingUp, Shield, BookOpen, Bike, ArrowRight } from 'lucide-react';
 import heroImage from '@/assets/gig-workers-hero.jpg';
 
 interface UHFSData {
@@ -37,6 +38,7 @@ const Dashboard = () => {
   const { accessToken, logout } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -101,17 +103,54 @@ const Dashboard = () => {
           <>
             <Card className="border-primary">
               <CardHeader className="pb-3 sm:pb-6">
-                <CardTitle className="text-2xl sm:text-3xl md:text-4xl flex items-center gap-2">
-                  <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-                  {t('dashboard.uhfsScore')}: {uhfsData.uhfs_score}
+                <CardTitle className="text-xl sm:text-2xl flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+                  {t('dashboard.uhfsScore')}
                 </CardTitle>
-                <CardDescription className="pt-2">
-                  <Badge className={getRiskColor(uhfsData.overall_risk)}>
-                    {uhfsData.overall_risk} {t('dashboard.risk')}
-                  </Badge>
-                </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-6">
+                <div className="flex flex-col items-center gap-4">
+                  <div className="relative w-48 h-48 sm:w-56 sm:h-56">
+                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 200 200">
+                      <circle
+                        cx="100"
+                        cy="100"
+                        r="85"
+                        fill="none"
+                        stroke="hsl(var(--muted))"
+                        strokeWidth="12"
+                      />
+                      <circle
+                        cx="100"
+                        cy="100"
+                        r="85"
+                        fill="none"
+                        stroke="hsl(var(--primary))"
+                        strokeWidth="12"
+                        strokeDasharray={`${((uhfsData.uhfs_score - 300) / 550) * 534} 534`}
+                        strokeLinecap="round"
+                        className="transition-all duration-1000 ease-out"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <div className="text-4xl sm:text-5xl font-bold text-primary">
+                        {uhfsData.uhfs_score}
+                      </div>
+                      <Badge className={`mt-2 ${getRiskColor(uhfsData.overall_risk)}`}>
+                        {uhfsData.overall_risk} {t('dashboard.risk')}
+                      </Badge>
+                    </div>
+                  </div>
+                  <Button 
+                    onClick={() => navigate('/financial-health')}
+                    size="lg"
+                    className="gap-2"
+                  >
+                    {t('dashboard.improveScore')}
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
+                
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
                   <div className="space-y-2">
                     <div className="text-xs sm:text-sm font-medium">{t('dashboard.income')} (I)</div>
