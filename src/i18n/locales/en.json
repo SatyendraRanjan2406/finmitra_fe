@@ -40,7 +40,14 @@
     "verifying": "Verifying...",
     "changePhone": "Change Phone Number",
     "enterOTP": "Enter 6-digit OTP",
-    "enterPhone": "+919876543210"
+    "enterPhone": "+919876543210",
+    "phoneHint": "Format: +919310762912",
+    "invalidPhone": "Invalid Phone Number",
+    "phoneFormat": "Phone number must start with + followed by country code and digits (e.g., +919310762912)",
+    "otpSentTitle": "OTP Sent Successfully",
+    "otpSentDescription": "Please check your phone for the OTP code",
+    "error": "Error",
+    "otpSendFailed": "Failed to send OTP. Please try again."
   },
   "questionnaire": {
     "title": "Complete Your Profile",

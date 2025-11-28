@@ -1,7 +1,7 @@
-const API_BASE = 'http://localhost:8000/api';
+const API_BASE = 'http://13.202.206.57/api';
 
 // Mock mode - bypass API calls for development
-const MOCK_MODE = true;
+const MOCK_MODE = false;
 
 export const sendOTP = async (phoneNumber: string) => {
   if (MOCK_MODE) {

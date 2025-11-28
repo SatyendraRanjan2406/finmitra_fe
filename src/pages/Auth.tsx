@@ -19,15 +19,38 @@ const Auth = () => {
   const { toast } = useToast();
   const { t } = useTranslation();
 
+  const validatePhoneNumber = (phone: string): boolean => {
+    // Must start with + followed by country code and digits
+    const phoneRegex = /^\+\d{10,15}$/;
+    return phoneRegex.test(phone);
+  };
+
   const handleSendOTP = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!validatePhoneNumber(phoneNumber)) {
+      toast({ 
+        title: t('auth.invalidPhone'), 
+        description: t('auth.phoneFormat'),
+        variant: 'destructive' 
+      });
+      return;
+    }
+    
     setLoading(true);
     try {
       await sendOTP(phoneNumber);
       setOtpSent(true);
-      toast({ title: 'OTP sent successfully', description: 'Please check your phone' });
+      toast({ 
+        title: t('auth.otpSentTitle'), 
+        description: t('auth.otpSentDescription')
+      });
     } catch (error) {
-      toast({ title: 'Error', description: 'Failed to send OTP', variant: 'destructive' });
+      toast({ 
+        title: t('auth.error'), 
+        description: t('auth.otpSendFailed'), 
+        variant: 'destructive' 
+      });
     } finally {
       setLoading(false);
     }
@@ -77,6 +100,7 @@ const Auth = () => {
                   required
                   className="h-12 text-base"
                 />
+                <p className="text-xs text-muted-foreground">{t('auth.phoneHint')}</p>
               </div>
               <Button type="submit" className="w-full h-12 text-base" disabled={loading}>
                 {loading ? t('auth.sending') : t('auth.sendOTP')}
