@@ -20,15 +20,113 @@
   "landing": {
     "title": "Fintech for Gig Workers",
     "subtitle": "Empowering India's gig economy workers with accessible financial tools, personalized recommendations, and educational resources.",
+    "hero": {
+      "badge": "Trusted by 50,000+ gig workers",
+      "title": "Financial Freedom for Every Gig Worker",
+      "subtitle": "Access tailored financial solutions, government schemes, and expert guidance designed specifically for gig economy workers in India and the UK.",
+      "learnMore": "Learn More",
+      "verifiedUsers": "50K+ Verified Users",
+      "trustedPlatform": "Trusted platform"
+    },
+    "benefits": {
+      "personalized": "Personalized",
+      "secure": "100% Secure",
+      "instant": "Instant Access",
+      "trusted": "Verified"
+    },
+    "stats": {
+      "users": "Active Users",
+      "disbursed": "Loans Disbursed",
+      "satisfaction": "Satisfaction Rate",
+      "support": "Support"
+    },
     "features": {
+      "badge": "Features",
+      "title": "Everything You Need to Succeed",
+      "description": "Comprehensive financial tools designed to empower gig workers with smart money management.",
       "healthScore": "Financial Health Score",
-      "healthScoreDesc": "Track your unique financial wellness score",
+      "healthScoreDesc": "Get your personalized UHFS score and track your financial wellness journey with actionable insights.",
       "products": "Smart Products",
-      "productsDesc": "Discover financial products tailored for you",
+      "productsDesc": "Access micro-loans, savings plans, and insurance products tailored for gig workers.",
       "protection": "Protection & Insurance",
-      "protectionDesc": "Safeguard your income and future",
+      "protectionDesc": "Safeguard yourself and your family with affordable insurance and pension schemes.",
       "literacy": "Financial Literacy",
-      "literacyDesc": "Learn to manage money better"
+      "literacyDesc": "Learn money management through simple, gamified modules in your language.",
+      "explore": "Explore"
+    },
+    "howItWorks": {
+      "badge": "Simple Process",
+      "title": "Get Started in 4 Easy Steps",
+      "description": "Join thousands of gig workers who are taking control of their financial future.",
+      "step1Title": "Sign Up",
+      "step1Desc": "Create your account in under 2 minutes with just your phone number.",
+      "step2Title": "Complete Profile",
+      "step2Desc": "Answer simple questions to help us understand your financial needs.",
+      "step3Title": "Get Your Score",
+      "step3Desc": "Receive your personalized UHFS score and financial health report.",
+      "step4Title": "Access Benefits",
+      "step4Desc": "Unlock loans, savings, insurance, and government schemes."
+    },
+    "schemes": {
+      "badge": "Government Schemes",
+      "title": "Access Exclusive Government Benefits",
+      "description": "We help you discover and apply for government schemes you're eligible for in India and the UK.",
+      "india": {
+        "title": "India Schemes",
+        "scheme1Title": "PM SVANidhi",
+        "scheme1Desc": "Collateral-free loans up to ₹50,000 for street vendors and gig workers",
+        "scheme2Title": "Atal Pension Yojana",
+        "scheme2Desc": "Guaranteed pension scheme with government co-contribution",
+        "scheme3Title": "PM-SYM",
+        "scheme3Desc": "Monthly pension for unorganized workers after age 60",
+        "scheme4Title": "Ayushman Bharat",
+        "scheme4Desc": "Health insurance coverage up to ₹5 lakhs per family"
+      },
+      "uk": {
+        "title": "UK Schemes",
+        "scheme1Title": "Universal Credit",
+        "scheme1Desc": "Monthly payment to help with living costs if you're on low income",
+        "scheme2Title": "Working Tax Credit",
+        "scheme2Desc": "Tax credit for self-employed workers earning below threshold",
+        "scheme3Title": "Nest Pension",
+        "scheme3Desc": "Workplace pension scheme for gig economy workers",
+        "scheme4Title": "Help to Save",
+        "scheme4Desc": "Government bonus on your savings up to £1,200"
+      }
+    },
+    "testimonials": {
+      "badge": "Success Stories",
+      "title": "Trusted by Thousands",
+      "description": "See how we're helping gig workers build better financial futures.",
+      "testimonial1Name": "Rajesh Kumar",
+      "testimonial1Role": "Delivery Partner, Mumbai",
+      "testimonial1Content": "This app helped me get my first loan without any hassle. The UHFS score showed me exactly where I stand financially. Now I'm saving regularly!",
+      "testimonial2Name": "Priya Sharma",
+      "testimonial2Role": "Auto Driver, Delhi",
+      "testimonial2Content": "I never knew I was eligible for so many government schemes. The app made it easy to apply and track everything in one place.",
+      "testimonial3Name": "Mohammed Ali",
+      "testimonial3Role": "Gig Worker, Bangalore",
+      "testimonial3Content": "The financial literacy modules taught me how to manage my irregular income. My savings have doubled in 6 months!"
+    },
+    "cta": {
+      "title": "Ready to Take Control of Your Finances?",
+      "description": "Join 50,000+ gig workers who are building their financial future with us.",
+      "contactUs": "Contact Us"
+    },
+    "footer": {
+      "tagline": "Empowering gig workers with smart financial solutions.",
+      "product": "Product",
+      "features": "Features",
+      "pricing": "Pricing",
+      "security": "Security",
+      "company": "Company",
+      "about": "About Us",
+      "careers": "Careers",
+      "contact": "Contact",
+      "legal": "Legal",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "copyright": "© 2025 FinGig. All rights reserved."
     }
   },
   "auth": {
