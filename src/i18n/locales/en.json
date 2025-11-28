@@ -145,7 +145,12 @@
     "otpSentTitle": "OTP Sent Successfully",
     "otpSentDescription": "Please check your phone for the OTP code",
     "error": "Error",
-    "otpSendFailed": "Failed to send OTP. Please try again."
+    "otpSendFailed": "Failed to send OTP. Please try again.",
+    "otpLength": "OTP must be exactly 6 digits",
+    "success": "Success",
+    "loginSuccess": "Login successful! Welcome back.",
+    "invalidOTP": "Invalid OTP. Please try again.",
+    "verifyFailed": "Failed to verify OTP. Please try again."
   },
   "questionnaire": {
     "title": "Complete Your Profile",

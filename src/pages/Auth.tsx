@@ -58,21 +58,45 @@ const Auth = () => {
 
   const handleVerifyOTP = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (otpCode.length !== 6) {
+      toast({ 
+        title: t('auth.error'), 
+        description: t('auth.otpLength'),
+        variant: 'destructive' 
+      });
+      return;
+    }
+    
     setLoading(true);
     try {
       const data = await verifyOTP(phoneNumber, otpCode);
-      if (data.access && data.refresh) {
-        login(data.access, data.refresh, data.ques || false);
-        if (data.ques) {
-          navigate('/questionnaire');
-        } else {
-          navigate('/dashboard');
-        }
+      if (data.access && data.refresh && data.user) {
+        login(data.access, data.refresh, data.user.id, false);
+        toast({ 
+          title: t('auth.success'), 
+          description: t('auth.loginSuccess')
+        });
+        navigate('/dashboard');
       } else {
-        toast({ title: 'Error', description: 'Invalid OTP', variant: 'destructive' });
+        toast({ 
+          title: t('auth.error'), 
+          description: t('auth.invalidOTP'), 
+          variant: 'destructive' 
+        });
       }
-    } catch (error) {
-      toast({ title: 'Error', description: 'Failed to verify OTP', variant: 'destructive' });
+    } catch (error: any) {
+      let errorMessage = t('auth.verifyFailed');
+      if (error?.otp_code) {
+        errorMessage = error.otp_code[0];
+      } else if (error?.detail) {
+        errorMessage = error.detail;
+      }
+      toast({ 
+        title: t('auth.error'), 
+        description: errorMessage, 
+        variant: 'destructive' 
+      });
     } finally {
       setLoading(false);
     }

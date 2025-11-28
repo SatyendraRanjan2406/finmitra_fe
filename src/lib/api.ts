@@ -23,9 +23,13 @@ export const verifyOTP = async (phoneNumber: string, otpCode: string) => {
     // Simulate network delay
     await new Promise(resolve => setTimeout(resolve, 800));
     return {
+      detail: 'OTP verified.',
       access: 'mock_access_token_' + Date.now(),
       refresh: 'mock_refresh_token_' + Date.now(),
-      ques: true // Set to true to show questionnaire, false to skip to dashboard
+      user: {
+        id: 'mock_user_id',
+        phone_number: phoneNumber
+      }
     };
   }
   
@@ -34,6 +38,12 @@ export const verifyOTP = async (phoneNumber: string, otpCode: string) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phone_number: phoneNumber, otp_code: otpCode }),
   });
+  
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  
   return response.json();
 };
 
