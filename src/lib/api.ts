@@ -47,15 +47,9 @@ export const verifyOTP = async (phoneNumber: string, otpCode: string) => {
   return response.json();
 };
 
-export const saveQuestionnaireAnswer = async (token: string, data: Record<string, any>) => {
-  if (MOCK_MODE) {
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 300));
-    console.log('Mock: Saved questionnaire answers:', data);
-    return { success: true, message: 'Answers saved successfully' };
-  }
-  
-  const response = await fetch(`${BASE_URL}questionnaire/save/`, {
+// Questionnaire API endpoints for each category
+export const savePersonalDemographic = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/personal-demographic/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -63,6 +57,122 @@ export const saveQuestionnaireAnswer = async (token: string, data: Record<string
     },
     body: JSON.stringify(data),
   });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  return response.json();
+};
+
+export const saveIncomeEmployment = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/income-employment/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  return response.json();
+};
+
+export const saveBankingAccess = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/banking-access/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  return response.json();
+};
+
+export const saveCreditLiabilities = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/credit-liabilities/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  return response.json();
+};
+
+export const saveSavingsInsurance = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/savings-insurance/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  return response.json();
+};
+
+export const saveExpensesObligations = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/expenses-obligations/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  return response.json();
+};
+
+export const saveBehavioralPsychometric = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/behavioral-psychometric/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  return response.json();
+};
+
+export const saveGovernmentScheme = async (token: string, data: Record<string, any>) => {
+  const response = await fetch(`${BASE_URL}finance/government-scheme/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
   return response.json();
 };
 

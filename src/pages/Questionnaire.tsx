@@ -3,7 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { questionnaireQuestions, questionnaireCategories } from '@/types/questionnaire';
-import { saveQuestionnaireAnswer, calculateUHFSScore } from '@/lib/api';
+import { 
+  savePersonalDemographic, 
+  saveIncomeEmployment, 
+  saveBankingAccess, 
+  saveCreditLiabilities,
+  saveSavingsInsurance,
+  saveExpensesObligations,
+  saveBehavioralPsychometric,
+  saveGovernmentScheme,
+  calculateUHFSScore 
+} from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -43,20 +53,47 @@ const Questionnaire = () => {
         return acc;
       }, {} as Record<string, any>);
 
-      await saveQuestionnaireAnswer(accessToken, categoryAnswers);
+      // Call the appropriate API based on current category
+      switch (currentCategory) {
+        case 'PersonalDemographic':
+          await savePersonalDemographic(accessToken, categoryAnswers);
+          break;
+        case 'IncomeEmployment':
+          await saveIncomeEmployment(accessToken, categoryAnswers);
+          break;
+        case 'BankingFinancialAccess':
+          await saveBankingAccess(accessToken, categoryAnswers);
+          break;
+        case 'CreditLiabilities':
+          await saveCreditLiabilities(accessToken, categoryAnswers);
+          break;
+        case 'SavingsInsurance':
+          await saveSavingsInsurance(accessToken, categoryAnswers);
+          break;
+        case 'ExpensesObligations':
+          await saveExpensesObligations(accessToken, categoryAnswers);
+          break;
+        case 'BehavioralPsychometric':
+          await saveBehavioralPsychometric(accessToken, categoryAnswers);
+          break;
+        case 'GovernmentSchemeEligibility':
+          await saveGovernmentScheme(accessToken, categoryAnswers);
+          break;
+      }
 
       if (currentCategoryIndex < questionnaireCategories.length - 1) {
         setCurrentCategoryIndex(prev => prev + 1);
-        toast({ title: 'Progress saved', description: `Category ${currentCategoryIndex + 1} of ${questionnaireCategories.length} completed` });
+        toast({ title: t('questionnaire.progressSaved'), description: `${currentCategoryIndex + 1} / ${questionnaireCategories.length}` });
       } else {
-        toast({ title: 'Calculating your score...', description: 'Please wait while we analyze your profile' });
+        toast({ title: t('questionnaire.calculating'), description: t('questionnaire.analyzingProfile') });
         await calculateUHFSScore(accessToken);
         completeQuestionnaire();
-        toast({ title: 'Profile complete!', description: 'Redirecting to your dashboard...' });
+        toast({ title: t('questionnaire.complete'), description: t('questionnaire.redirecting') });
         setTimeout(() => navigate('/dashboard'), 1000);
       }
-    } catch (error) {
-      toast({ title: 'Error', description: 'Failed to save answers', variant: 'destructive' });
+    } catch (error: any) {
+      const errorMessage = error?.detail || error?.message || t('questionnaire.saveFailed');
+      toast({ title: t('auth.error'), description: errorMessage, variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -226,7 +263,7 @@ const Questionnaire = () => {
 
         <Card>
           <CardHeader className="px-4 sm:px-6">
-            <CardTitle className="text-xl sm:text-2xl">{t(`questionnaire.categories.${currentCategoryIndex}`)}</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl">{t(`questionnaire.categories.${currentCategory}`)}</CardTitle>
             <CardDescription className="text-sm sm:text-base">
               {t('questionnaire.answerAll')}
             </CardDescription>
