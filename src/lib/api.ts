@@ -1,4 +1,4 @@
-const API_BASE = 'http://13.202.206.57/api';
+const API_BASE = 'https://api.finmitra.co';
 
 // Mock mode - bypass API calls for development
 const MOCK_MODE = false;
