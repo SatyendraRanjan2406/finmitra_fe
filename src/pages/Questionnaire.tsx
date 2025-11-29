@@ -87,11 +87,19 @@ const Questionnaire = () => {
         setCurrentCategoryIndex(prev => prev + 1);
         toast({ title: t('questionnaire.progressSaved'), description: `${currentCategoryIndex + 1} / ${questionnaireCategories.length}` });
       } else {
+        // Show loader and calculate score
         setLoading(false);
         setCalculatingScore(true);
-        await calculateUHFSScore(accessToken);
-        completeQuestionnaire();
-        navigate('/dashboard');
+        try {
+          await calculateUHFSScore(accessToken);
+          completeQuestionnaire();
+          // Navigate to dashboard after successful calculation
+          navigate('/dashboard');
+        } catch (error: any) {
+          setCalculatingScore(false);
+          const errorMessage = error?.detail || error?.message || t('questionnaire.saveFailed');
+          toast({ title: t('auth.error'), description: errorMessage, variant: 'destructive' });
+        }
       }
     } catch (error: any) {
       const errorMessage = error?.detail || error?.message || t('questionnaire.saveFailed');
