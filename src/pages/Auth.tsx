@@ -72,12 +72,20 @@ const Auth = () => {
     try {
       const data = await verifyOTP(phoneNumber, otpCode);
       if (data.access && data.refresh && data.user) {
-        login(data.access, data.refresh, data.user.id, false);
+        // Check if user needs to complete questionnaire (default to true for new users)
+        const needsQuestionnaire = data.needs_questionnaire ?? data.user.needs_questionnaire ?? true;
+        login(data.access, data.refresh, data.user.id, needsQuestionnaire);
         toast({ 
           title: t('auth.success'), 
           description: t('auth.loginSuccess')
         });
-        navigate('/dashboard');
+        
+        // Navigate based on questionnaire status
+        if (needsQuestionnaire) {
+          navigate('/questionnaire');
+        } else {
+          navigate('/dashboard');
+        }
       } else {
         toast({ 
           title: t('auth.error'), 
