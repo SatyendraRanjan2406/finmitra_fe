@@ -175,6 +175,12 @@
     "complete": "Profile complete!",
     "redirecting": "Redirecting to your dashboard...",
     "saveFailed": "Failed to save answers",
+    "loadingMessages": {
+      "calculating": "Calculating your UHFS Score",
+      "preparingDashboard": "Preparing your financial dashboard",
+      "recommendingSchemes": "Recommending you best saving schemes",
+      "spendingWisely": "Spending each penny wisely"
+    },
     "fields": {
       "fullName": "Full Name",
       "age": "Age (years)",

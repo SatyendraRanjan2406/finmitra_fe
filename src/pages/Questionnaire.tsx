@@ -23,11 +23,13 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
+import UHFSLoadingScreen from '@/components/UHFSLoadingScreen';
 
 const Questionnaire = () => {
   const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
+  const [calculatingScore, setCalculatingScore] = useState(false);
   const { accessToken, completeQuestionnaire } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -85,11 +87,11 @@ const Questionnaire = () => {
         setCurrentCategoryIndex(prev => prev + 1);
         toast({ title: t('questionnaire.progressSaved'), description: `${currentCategoryIndex + 1} / ${questionnaireCategories.length}` });
       } else {
-        toast({ title: t('questionnaire.calculating'), description: t('questionnaire.analyzingProfile') });
+        setLoading(false);
+        setCalculatingScore(true);
         await calculateUHFSScore(accessToken);
         completeQuestionnaire();
-        toast({ title: t('questionnaire.complete'), description: t('questionnaire.redirecting') });
-        setTimeout(() => navigate('/dashboard'), 1000);
+        navigate('/dashboard');
       }
     } catch (error: any) {
       const errorMessage = error?.detail || error?.message || t('questionnaire.saveFailed');
@@ -249,6 +251,10 @@ const Questionnaire = () => {
         return null;
     }
   };
+
+  if (calculatingScore) {
+    return <UHFSLoadingScreen />;
+  }
 
   return (
     <div className="min-h-screen bg-background p-4 sm:p-6">
