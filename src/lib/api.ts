@@ -1,4 +1,4 @@
-const API_BASE = 'https://api.finmitra.co';
+import { BASE_URL } from './constants';
 
 // Mock mode - bypass API calls for development
 const MOCK_MODE = false;
@@ -10,7 +10,7 @@ export const sendOTP = async (phoneNumber: string) => {
     return { success: true, message: 'OTP sent successfully' };
   }
   
-  const response = await fetch(`${API_BASE}/auth/send-otp/`, {
+  const response = await fetch(`${BASE_URL}auth/send-otp/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phone_number: phoneNumber }),
@@ -33,7 +33,7 @@ export const verifyOTP = async (phoneNumber: string, otpCode: string) => {
     };
   }
   
-  const response = await fetch(`${API_BASE}/auth/verify-otp/`, {
+  const response = await fetch(`${BASE_URL}auth/verify-otp/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phone_number: phoneNumber, otp_code: otpCode }),
@@ -55,7 +55,7 @@ export const saveQuestionnaireAnswer = async (token: string, data: Record<string
     return { success: true, message: 'Answers saved successfully' };
   }
   
-  const response = await fetch(`${API_BASE}/questionnaire/save/`, {
+  const response = await fetch(`${BASE_URL}questionnaire/save/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -100,7 +100,7 @@ export const calculateUHFSScore = async (token: string) => {
     };
   }
   
-  const response = await fetch(`${API_BASE}/finance/uhfs-score/`, {
+  const response = await fetch(`${BASE_URL}finance/uhfs-score/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -144,7 +144,7 @@ export const getUHFSScore = async (token: string) => {
     };
   }
   
-  const response = await fetch(`${API_BASE}/finance/uhfs-score/`, {
+  const response = await fetch(`${BASE_URL}finance/uhfs-score/`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
