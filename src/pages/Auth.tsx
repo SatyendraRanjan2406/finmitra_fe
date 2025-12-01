@@ -72,9 +72,13 @@ const Auth = () => {
     try {
       const data = await verifyOTP(phoneNumber, otpCode);
       if (data.access && data.refresh && data.user) {
-        // Check onboarding status from new API response structure
-        const onboardingCompleted = data.onboarding?.is_completed ?? false;
-        const needsQuestionnaire = !onboardingCompleted;
+        // Check if onboarding is completed - either explicitly or if progress is 100%
+        const isOnboardingComplete = 
+          data.onboarding?.is_completed === true || 
+          data.onboarding?.progress_percentage === 100 ||
+          (data.onboarding?.completed_count === data.onboarding?.total_steps && data.onboarding?.completed_count > 0);
+        
+        const needsQuestionnaire = !isOnboardingComplete;
         
         login(data.access, data.refresh, data.user.id, needsQuestionnaire);
         toast({ 
@@ -82,8 +86,8 @@ const Auth = () => {
           description: t('auth.loginSuccess')
         });
 
-        // If onboarding is completed, go straight to dashboard
-        if (onboardingCompleted) {
+        // If onboarding is completed (or all steps done), go straight to dashboard
+        if (isOnboardingComplete) {
           navigate('/dashboard');
         } else {
           // Navigate to the appropriate questionnaire step
