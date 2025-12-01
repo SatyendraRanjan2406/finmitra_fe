@@ -99,20 +99,35 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
 
     try {
       let compressedFile = file;
-      if (type === 'image' || type === 'pdf') {
+      
+      // Determine file type from MIME type
+      if (file.type.startsWith('image/')) {
         compressedFile = await compressImage(file);
-      } else if (type === 'video') {
+      } else if (file.type === 'application/pdf') {
+        compressedFile = await compressPDF(file);
+      } else if (file.type.startsWith('video/')) {
         compressedFile = await compressVideo(file);
+      } else {
+        // If type can't be determined, try the provided type parameter
+        if (type === 'image') {
+          compressedFile = await compressImage(file);
+        } else if (type === 'pdf') {
+          compressedFile = await compressPDF(file);
+        } else if (type === 'video') {
+          compressedFile = await compressVideo(file);
+        }
       }
+      
       setter(compressedFile);
-      if (type === 'video') {
+      if (type === 'video' || file.type.startsWith('video/')) {
         setVideoPreview(URL.createObjectURL(compressedFile));
       }
       toast({
         title: 'File uploaded',
-        description: `${file.name} compressed and ready`,
+        description: `${file.name} ready`,
       });
     } catch (error) {
+      console.error('Error processing file:', error);
       toast({
         title: 'Upload failed',
         description: 'Could not process the file',
