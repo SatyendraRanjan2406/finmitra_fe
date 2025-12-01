@@ -13,7 +13,7 @@ interface TrainingSection {
   id: number;
   title: string;
   description: string;
-  content_type: 'video' | 'audio' | 'text';
+  content_type: 'video' | 'audio' | 'text' | 'mixed';
   language: string;
   video_url: string | null;
   audio_url: string | null;
@@ -22,6 +22,9 @@ interface TrainingSection {
   score: number;
   order: number;
   questions_count: number;
+  has_video: boolean;
+  has_audio: boolean;
+  has_text: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -77,13 +80,13 @@ const FinancialHealth = () => {
                       <div className="flex-1 space-y-2">
                         <div className="flex items-center gap-2 flex-wrap">
                           <CardTitle className="text-lg">{section.title}</CardTitle>
-                          {section.content_type === 'video' && (
+                          {section.has_video && (
                             <Badge variant="secondary" className="gap-1">
                               <Video className="h-3 w-3" />
                               Video
                             </Badge>
                           )}
-                          {section.content_type === 'text' && (
+                          {section.has_text && (
                             <Badge variant="secondary" className="gap-1">
                               <FileText className="h-3 w-3" />
                               Text
