@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { BottomNav } from '@/components/BottomNav';
+import { PurchaseForm } from '@/components/PurchaseForm';
 import { ArrowLeft, ExternalLink, Wallet, Shield, TrendingUp, Users } from 'lucide-react';
 
 interface Product {
@@ -31,6 +32,7 @@ const ProductDetails = () => {
   const { productName } = useParams<{ productName: string }>();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
+  const [purchaseFormOpen, setPurchaseFormOpen] = useState(false);
   const { accessToken } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
@@ -174,6 +176,7 @@ const ProductDetails = () => {
               <Button 
                 size="lg" 
                 className="w-full gap-2 font-semibold shadow-lg hover:shadow-xl transition-all"
+                onClick={() => setPurchaseFormOpen(true)}
               >
                 <Wallet className="h-5 w-5" />
                 Buy Now
@@ -198,6 +201,16 @@ const ProductDetails = () => {
           </CardContent>
         </Card>
       </div>
+
+      {product && accessToken && (
+        <PurchaseForm
+          open={purchaseFormOpen}
+          onClose={() => setPurchaseFormOpen(false)}
+          productId={product.id}
+          productName={product.name}
+          accessToken={accessToken}
+        />
+      )}
 
       <BottomNav />
     </div>

@@ -1,0 +1,389 @@
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Progress } from '@/components/ui/progress';
+import { useToast } from '@/hooks/use-toast';
+import { initiatePurchase } from '@/lib/api';
+import { compressImage, compressVideo, compressPDF } from '@/lib/fileCompression';
+import { Loader2, Upload, CheckCircle } from 'lucide-react';
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
+
+const purchaseSchema = z.object({
+  premium_amount: z.string().min(1, 'Premium amount is required'),
+  premium_frequency: z.string().min(1, 'Premium frequency is required'),
+  tenure_years: z.string().min(1, 'Tenure is required'),
+  auto_renew: z.boolean(),
+  policy_number: z.string().optional(),
+  maturity_date: z.string().min(1, 'Maturity date is required'),
+  next_premium_due: z.string().min(1, 'Next premium due date is required'),
+  full_name: z.string().min(2, 'Full name is required'),
+  email: z.string().email('Invalid email address'),
+  phone: z.string().min(10, 'Valid phone number is required'),
+});
+
+type PurchaseFormData = z.infer<typeof purchaseSchema>;
+
+interface PurchaseFormProps {
+  open: boolean;
+  onClose: () => void;
+  productId: number;
+  productName: string;
+  accessToken: string;
+}
+
+export const PurchaseForm = ({ open, onClose, productId, productName, accessToken }: PurchaseFormProps) => {
+  const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [idProof, setIdProof] = useState<File | null>(null);
+  const [addressProof, setAddressProof] = useState<File | null>(null);
+  const [videoVerification, setVideoVerification] = useState<File | null>(null);
+  const { toast } = useToast();
+
+  const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<PurchaseFormData>({
+    resolver: zodResolver(purchaseSchema),
+    defaultValues: {
+      auto_renew: true,
+    },
+  });
+
+  const totalSteps = 3;
+  const progress = (step / totalSteps) * 100;
+
+  const handleFileChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    setter: (file: File | null) => void,
+    type: 'image' | 'video' | 'pdf'
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > MAX_FILE_SIZE) {
+      toast({
+        title: 'File too large',
+        description: 'Please upload a file smaller than 10MB',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    try {
+      let compressedFile = file;
+      if (type === 'image' || type === 'pdf') {
+        compressedFile = await compressImage(file);
+      } else if (type === 'video') {
+        compressedFile = await compressVideo(file);
+      }
+      setter(compressedFile);
+      toast({
+        title: 'File uploaded',
+        description: `${file.name} compressed and ready`,
+      });
+    } catch (error) {
+      toast({
+        title: 'Upload failed',
+        description: 'Could not process the file',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const onSubmit = async (data: PurchaseFormData) => {
+    if (step < totalSteps) {
+      setStep(step + 1);
+      return;
+    }
+
+    if (!idProof || !addressProof || !videoVerification) {
+      toast({
+        title: 'Missing documents',
+        description: 'Please upload all required documents',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append('product_id', productId.toString());
+      formData.append('premium_amount', data.premium_amount);
+      formData.append('premium_frequency', data.premium_frequency);
+      formData.append('tenure_years', data.tenure_years);
+      formData.append('auto_renew', data.auto_renew.toString());
+      if (data.policy_number) formData.append('policy_number', data.policy_number);
+      formData.append('maturity_date', data.maturity_date);
+      formData.append('next_premium_due', data.next_premium_due);
+      formData.append('full_name', data.full_name);
+      formData.append('email', data.email);
+      formData.append('phone', data.phone);
+      formData.append('id_proof', idProof);
+      formData.append('address_proof', addressProof);
+      formData.append('video_verification', videoVerification);
+
+      await initiatePurchase(accessToken, formData);
+      
+      toast({
+        title: 'Purchase initiated',
+        description: 'Your purchase request has been submitted successfully',
+      });
+      onClose();
+    } catch (error) {
+      toast({
+        title: 'Purchase failed',
+        description: 'Could not initiate purchase. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const renderStep = () => {
+    switch (step) {
+      case 1:
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="premium_amount">Premium Amount (₹)</Label>
+              <Input
+                id="premium_amount"
+                type="number"
+                step="0.01"
+                {...register('premium_amount')}
+                className="border-primary/30"
+              />
+              {errors.premium_amount && (
+                <p className="text-sm text-destructive">{errors.premium_amount.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="premium_frequency">Premium Frequency</Label>
+              <Select onValueChange={(value) => setValue('premium_frequency', value)}>
+                <SelectTrigger className="border-primary/30">
+                  <SelectValue placeholder="Select frequency" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="MONTHLY">Monthly</SelectItem>
+                  <SelectItem value="QUARTERLY">Quarterly</SelectItem>
+                  <SelectItem value="HALF_YEARLY">Half Yearly</SelectItem>
+                  <SelectItem value="YEARLY">Yearly</SelectItem>
+                  <SelectItem value="ONE_TIME">One Time</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.premium_frequency && (
+                <p className="text-sm text-destructive">{errors.premium_frequency.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="tenure_years">Tenure (Years)</Label>
+              <Input
+                id="tenure_years"
+                type="number"
+                {...register('tenure_years')}
+                className="border-primary/30"
+              />
+              {errors.tenure_years && (
+                <p className="text-sm text-destructive">{errors.tenure_years.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="maturity_date">Maturity Date</Label>
+              <Input
+                id="maturity_date"
+                type="date"
+                {...register('maturity_date')}
+                className="border-primary/30"
+              />
+              {errors.maturity_date && (
+                <p className="text-sm text-destructive">{errors.maturity_date.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="next_premium_due">Next Premium Due Date</Label>
+              <Input
+                id="next_premium_due"
+                type="date"
+                {...register('next_premium_due')}
+                className="border-primary/30"
+              />
+              {errors.next_premium_due && (
+                <p className="text-sm text-destructive">{errors.next_premium_due.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="policy_number">Policy Number (Optional)</Label>
+              <Input
+                id="policy_number"
+                {...register('policy_number')}
+                className="border-primary/30"
+              />
+            </div>
+          </div>
+        );
+
+      case 2:
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="full_name">Full Name</Label>
+              <Input
+                id="full_name"
+                {...register('full_name')}
+                className="border-primary/30"
+              />
+              {errors.full_name && (
+                <p className="text-sm text-destructive">{errors.full_name.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                {...register('email')}
+                className="border-primary/30"
+              />
+              {errors.email && (
+                <p className="text-sm text-destructive">{errors.email.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="phone">Phone Number</Label>
+              <Input
+                id="phone"
+                type="tel"
+                {...register('phone')}
+                className="border-primary/30"
+              />
+              {errors.phone && (
+                <p className="text-sm text-destructive">{errors.phone.message}</p>
+              )}
+            </div>
+          </div>
+        );
+
+      case 3:
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="id_proof">ID Proof (Aadhaar/PAN)</Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="id_proof"
+                  type="file"
+                  accept="image/*,.pdf"
+                  onChange={(e) => handleFileChange(e, setIdProof, 'pdf')}
+                  className="border-primary/30"
+                />
+                {idProof && <CheckCircle className="h-5 w-5 text-primary" />}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="address_proof">Address Proof</Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="address_proof"
+                  type="file"
+                  accept="image/*,.pdf"
+                  onChange={(e) => handleFileChange(e, setAddressProof, 'pdf')}
+                  className="border-primary/30"
+                />
+                {addressProof && <CheckCircle className="h-5 w-5 text-primary" />}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="video_verification">Video Verification (Selfie Video)</Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="video_verification"
+                  type="file"
+                  accept="video/*"
+                  onChange={(e) => handleFileChange(e, setVideoVerification, 'video')}
+                  className="border-primary/30"
+                />
+                {videoVerification && <CheckCircle className="h-5 w-5 text-primary" />}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Record a short video holding your ID proof
+              </p>
+            </div>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-2xl font-bold">
+            Purchase {productName}
+          </DialogTitle>
+        </DialogHeader>
+
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <div className="flex justify-between text-sm text-muted-foreground">
+              <span>Step {step} of {totalSteps}</span>
+              <span>{Math.round(progress)}%</span>
+            </div>
+            <Progress value={progress} className="h-2" />
+          </div>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            {renderStep()}
+
+            <div className="flex gap-3 pt-4">
+              {step > 1 && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setStep(step - 1)}
+                  className="flex-1"
+                >
+                  Back
+                </Button>
+              )}
+              
+              <Button
+                type="submit"
+                disabled={loading}
+                className="flex-1"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Processing...
+                  </>
+                ) : step === totalSteps ? (
+                  'Submit Purchase'
+                ) : (
+                  'Next'
+                )}
+              </Button>
+            </div>
+          </form>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
