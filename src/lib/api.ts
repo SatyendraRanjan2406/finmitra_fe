@@ -47,6 +47,22 @@ export const verifyOTP = async (phoneNumber: string, otpCode: string) => {
   return response.json();
 };
 
+export const getUserPurchases = async (token: string) => {
+  const response = await fetch(`${BASE_URL}finance/purchase/`, {
+    method: 'GET',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch user purchases');
+  }
+
+  return response.json();
+};
+
 // Questionnaire API endpoints for each category
 export const savePersonalDemographic = async (token: string, data: Record<string, any>) => {
   const response = await fetch(`${BASE_URL}finance/personal-demographic/`, {
