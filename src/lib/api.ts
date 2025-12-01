@@ -363,6 +363,7 @@ export const getExpensesObligations = async (token: string) => safeGet(`${BASE_U
 export const getBehavioralPsychometric = async (token: string) => safeGet(`${BASE_URL}finance/behavioral-psychometric/`, token);
 export const getGovernmentScheme = async (token: string) => safeGet(`${BASE_URL}finance/government-scheme/`, token);
 
+// Training API endpoints
 export const getTrainingSections = async (token: string) => {
   const response = await fetch(`${BASE_URL}training/sections/`, {
     method: 'GET',
@@ -374,6 +375,120 @@ export const getTrainingSections = async (token: string) => {
 
   if (!response.ok) {
     throw new Error('Failed to fetch training sections');
+  }
+
+  return response.json();
+};
+
+export const getTrainingSectionDetails = async (token: string, sectionId: number) => {
+  const response = await fetch(`${BASE_URL}training/sections/${sectionId}/`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch training section details');
+  }
+
+  return response.json();
+};
+
+export const updateTrainingProgress = async (
+  token: string, 
+  trainingId: number, 
+  action: 'start' | 'video_completed' | 'questions_started' | 'questions_completed' | 'complete',
+  currentVideoIndex?: number
+) => {
+  const body: any = { training_id: trainingId, action };
+  if (currentVideoIndex !== undefined) {
+    body.current_video_index = currentVideoIndex;
+  }
+
+  const response = await fetch(`${BASE_URL}training/progress/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to update training progress');
+  }
+
+  return response.json();
+};
+
+export const submitTrainingAnswer = async (
+  token: string,
+  trainingId: number,
+  questionId: number,
+  selectedOptions?: number[],
+  inputText?: string,
+  uploadedFile?: File
+) => {
+  if (uploadedFile) {
+    // For file uploads, use FormData
+    const formData = new FormData();
+    formData.append('training_id', trainingId.toString());
+    formData.append('question_id', questionId.toString());
+    formData.append('uploaded_file', uploadedFile);
+
+    const response = await fetch(`${BASE_URL}training/submit-answer/`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to submit answer');
+    }
+
+    return response.json();
+  } else {
+    // For text or MCQ answers, use JSON
+    const body: any = { training_id: trainingId, question_id: questionId };
+    if (selectedOptions) {
+      body.selected_options = selectedOptions;
+    }
+    if (inputText) {
+      body.input_text = inputText;
+    }
+
+    const response = await fetch(`${BASE_URL}training/submit-answer/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to submit answer');
+    }
+
+    return response.json();
+  }
+};
+
+export const getTrainingProgress = async (token: string) => {
+  const response = await fetch(`${BASE_URL}training/progress/`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch training progress');
   }
 
   return response.json();
