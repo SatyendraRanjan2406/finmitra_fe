@@ -20,7 +20,7 @@ import { toast } from 'sonner';
 interface Question {
   id: number;
   question_text: string;
-  question_type: 'mcq_single' | 'mcq_multiple' | 'text_input' | 'file_upload';
+  question_type: 'mcq_single' | 'mcq_multiple' | 'input' | 'file_upload';
   options: Array<{
     id: number;
     option_text: string;
@@ -179,7 +179,7 @@ const TrainingSection = () => {
         questionId: currentQuestion.id,
         selectedOptions: answer,
       });
-    } else if (currentQuestion.question_type === 'text_input') {
+    } else if (currentQuestion.question_type === 'input') {
       await submitAnswerMutation.mutateAsync({
         questionId: currentQuestion.id,
         inputText: answer,
@@ -317,7 +317,7 @@ const TrainingSection = () => {
                 </div>
               )}
 
-              {currentQuestion.question_type === 'text_input' && (
+              {currentQuestion.question_type === 'input' && (
                 <Textarea
                   placeholder="Type your answer here..."
                   value={answers[currentQuestion.id] || ''}
