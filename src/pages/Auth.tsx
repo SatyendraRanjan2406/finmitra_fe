@@ -72,53 +72,29 @@ const Auth = () => {
     try {
       const data = await verifyOTP(phoneNumber, otpCode);
       if (data.access && data.refresh && data.user) {
-        // Check if user needs to complete questionnaire (default to true for new users)
-        const needsQuestionnaire = data.needs_questionnaire ?? data.user.needs_questionnaire ?? true;
+        // Check onboarding status from new API response structure
+        const onboardingCompleted = data.onboarding?.is_completed ?? false;
+        const needsQuestionnaire = !onboardingCompleted;
+        
         login(data.access, data.refresh, data.user.id, needsQuestionnaire);
         toast({ 
           title: t('auth.success'), 
           description: t('auth.loginSuccess')
         });
 
-        // If backend returned answered questionnaire fragments, navigate user
-        // to the first unanswered step. The verify-otp response might include
-        // objects like `personal_demographic`, `income_employment`, etc.
-        const API_STEPS = [
-          'personal_demographic',
-          'income_employment',
-          'banking_financial_access',
-          'credit_liabilities',
-          'savings_insurance',
-          'expenses_obligations',
-          'behavioral_psychometric',
-          'government_scheme_eligibility',
-          'user_financial_literacy',
-        ];
-
-        const getStepObj = (stepKey: string) => {
-          return data[stepKey] ?? data.user?.[stepKey] ?? data.questionnaire?.[stepKey] ?? null;
-        };
-
-        if (needsQuestionnaire) {
-          let firstMissing: string | null = null;
-          for (const s of API_STEPS) {
-            const obj = getStepObj(s);
-            if (!obj || (typeof obj === 'object' && Object.keys(obj).length === 0)) {
-              firstMissing = s;
-              break;
-            }
-          }
-
-          if (firstMissing) {
-            // pass the API step key as a query param so Questionnaire can open
-            // the correct category
-            navigate(`/questionnaire?step=${firstMissing}`);
-          } else {
-            // all answered according to backend — go to dashboard
-            navigate('/dashboard');
-          }
-        } else {
+        // If onboarding is completed, go straight to dashboard
+        if (onboardingCompleted) {
           navigate('/dashboard');
+        } else {
+          // Navigate to the appropriate questionnaire step
+          const nextStep = data.onboarding?.next_step || data.onboarding?.current_step;
+          
+          if (nextStep) {
+            navigate(`/questionnaire?step=${nextStep}`);
+          } else {
+            // Default to first step if no step info available
+            navigate('/questionnaire?step=personal_demographic');
+          }
         }
       } else {
         toast({ 
