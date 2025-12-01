@@ -301,7 +301,13 @@ const Dashboard = () => {
                                 <a href={p.official_url} target="_blank" rel="noreferrer">
                                   <Button className="h-10 rounded-full bg-primary text-primary-foreground px-5 hover:brightness-95">View</Button>
                                 </a>
-                                <Button variant="outline" className="h-10 rounded-full border-primary text-foreground px-5">Details</Button>
+                                <Button 
+                                  variant="outline" 
+                                  className="h-10 rounded-full border-primary text-foreground px-5"
+                                  onClick={() => navigate(`/product/${encodeURIComponent(p.name)}`)}
+                                >
+                                  Details
+                                </Button>
                               </div>
                             </CardContent>
                           </Card>

@@ -13,6 +13,7 @@ import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Questionnaire from "./pages/Questionnaire";
 import Dashboard from "./pages/Dashboard";
+import ProductDetails from "./pages/ProductDetails";
 import FinancialHealth from "./pages/FinancialHealth";
 import AICompanion from "./pages/AICompanion";
 import Recommendations from "./pages/Recommendations";
@@ -57,6 +58,7 @@ const AppContent = () => {
         <Route path="/auth" element={<Auth />} />
         <Route path="/questionnaire" element={<ProtectedRoute><Questionnaire /></ProtectedRoute>} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/product/:productName" element={<ProtectedRoute><ProductDetails /></ProtectedRoute>} />
         <Route path="/financial-health" element={<ProtectedRoute><FinancialHealth /></ProtectedRoute>} />
         <Route path="/ai-companion" element={<ProtectedRoute><AICompanion /></ProtectedRoute>} />
         <Route path="/recommendations" element={<ProtectedRoute><Recommendations /></ProtectedRoute>} />
