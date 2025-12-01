@@ -1,4 +1,4 @@
-import { Home, BarChart3, MessageSquare, ShoppingBag } from 'lucide-react';
+import { Home, BarChart3, MessageSquare, CreditCard } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,7 @@ export const BottomNav = () => {
     { path: '/dashboard', label: t('common.home'), icon: Home },
     { path: '/financial-health', label: t('common.financialHealth'), icon: BarChart3, badge: '65' },
     { path: '/ai-companion', label: t('common.aiCompanion'), icon: MessageSquare, badge: 'New' },
-    { path: '/my-products', label: t('common.myProducts'), icon: ShoppingBag },
+    { path: '/recommendations', label: t('common.recommendations'), icon: CreditCard, badge: '3' },
   ];
 
   return (
