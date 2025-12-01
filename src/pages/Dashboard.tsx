@@ -240,116 +240,140 @@ const Dashboard = () => {
                     }}
                   >
                     {(suggestedProducts && suggestedProducts.length > 0) ? (
-                      suggestedProducts.slice(0, 3).map((p, idx) => {
-                        const category = p.category || 'Other';
+                      <>
+                        {suggestedProducts.slice(0, 3).map((p, idx) => {
+                          const category = p.category || 'Other';
 
-                        const CategoryIcon = ({ category }: { category: string }) => {
-                          switch (category) {
-                            case 'Savings & Liquidity':
-                              return (
-                                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M12 3v18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                  <path d="M5 7h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                  <path d="M7 11h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                              );
-                            case 'Credit & Income Smoothing':
-                              return (
-                                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M3 12h18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                  <path d="M12 3v18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                              );
-                            case 'Insurance & Protection':
-                              return (
-                                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M12 2l8 4v6c0 6-8 10-8 10s-8-4-8-10V6l8-4z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" />
-                                </svg>
-                              );
-                            case 'Wealth Building':
-                              return (
-                                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M3 17l6-6 4 4 8-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                              );
-                            case 'Welfare & Basic Support':
-                              return (
-                                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M12 2a7 7 0 017 7v6a7 7 0 11-14 0V9a7 7 0 017-7z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                                  <path d="M8 14h8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                              );
-                            default:
-                              return (
-                                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.2" />
-                                </svg>
-                              );
-                          }
-                        };
+                          const CategoryIcon = ({ category }: { category: string }) => {
+                            switch (category) {
+                              case 'Savings & Liquidity':
+                                return (
+                                  <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 3v18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M5 7h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M7 11h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                );
+                              case 'Credit & Income Smoothing':
+                                return (
+                                  <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 12h18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M12 3v18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                );
+                              case 'Insurance & Protection':
+                                return (
+                                  <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2l8 4v6c0 6-8 10-8 10s-8-4-8-10V6l8-4z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" />
+                                  </svg>
+                                );
+                              case 'Wealth Building':
+                                return (
+                                  <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 17l6-6 4 4 8-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                );
+                              case 'Welfare & Basic Support':
+                                return (
+                                  <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2a7 7 0 017 7v6a7 7 0 11-14 0V9a7 7 0 017-7z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M8 14h8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                );
+                              default:
+                                return (
+                                  <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.2" />
+                                  </svg>
+                                );
+                            }
+                          };
 
-                        return (
-                          <Card 
-                            key={p.id} 
-                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6"
-                          >
-                            <CardHeader className="pb-4">
-                              <div className="flex items-start gap-4">
-                                <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                                  <CategoryIcon category={category} />
+                          return (
+                            <Card 
+                              key={p.id} 
+                              className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6"
+                            >
+                              <CardHeader className="pb-4">
+                                <div className="flex items-start gap-4">
+                                  <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                    <CategoryIcon category={category} />
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <CardTitle className="text-lg sm:text-xl font-bold leading-tight mb-2 line-clamp-2">
+                                      {p.name}
+                                    </CardTitle>
+                                    <Badge variant="secondary" className="text-xs font-medium">
+                                      {p.category}
+                                    </Badge>
+                                  </div>
                                 </div>
-                                <div className="flex-1 min-w-0">
-                                  <CardTitle className="text-lg sm:text-xl font-bold leading-tight mb-2 line-clamp-2">
-                                    {p.name}
-                                  </CardTitle>
-                                  <Badge variant="secondary" className="text-xs font-medium">
-                                    {p.category}
+                              </CardHeader>
+                              
+                              <CardContent className="space-y-4">
+                                <CardDescription className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                                  {p.scheme_description}
+                                </CardDescription>
+
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-semibold">
+                                    UHFS: {p.ufhs_tag ?? '—'}
+                                  </Badge>
+                                  <Badge variant="outline" className="bg-accent/5 border-accent/20 text-accent-foreground font-semibold">
+                                    {p.minimum_investment ?? '—'}
                                   </Badge>
                                 </div>
-                              </div>
-                            </CardHeader>
-                            
-                            <CardContent className="space-y-4">
-                              <CardDescription className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
-                                {p.scheme_description}
-                              </CardDescription>
 
-                              <div className="flex flex-wrap items-center gap-2">
-                                <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-semibold">
-                                  UHFS: {p.ufhs_tag ?? '—'}
-                                </Badge>
-                                <Badge variant="outline" className="bg-accent/5 border-accent/20 text-accent-foreground font-semibold">
-                                  {p.minimum_investment ?? '—'}
-                                </Badge>
-                              </div>
+                                <div className="pt-2">
+                                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-1">Purpose</p>
+                                  <p className="text-sm font-medium">{p.purpose}</p>
+                                </div>
 
-                              <div className="pt-2">
-                                <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-1">Purpose</p>
-                                <p className="text-sm font-medium">{p.purpose}</p>
-                              </div>
-
-                              <div className="pt-2 flex gap-2">
-                                <a href={p.official_url} target="_blank" rel="noreferrer" className="flex-1">
+                                <div className="pt-2 flex gap-2">
+                                  <a href={p.official_url} target="_blank" rel="noreferrer" className="flex-1">
+                                    <Button 
+                                      size="sm"
+                                      className="w-full font-semibold shadow-sm hover:shadow-md transition-shadow"
+                                    >
+                                      View
+                                    </Button>
+                                  </a>
                                   <Button 
                                     size="sm"
-                                    className="w-full font-semibold shadow-sm hover:shadow-md transition-shadow"
+                                    variant="outline" 
+                                    className="flex-1 font-semibold border-primary/30 hover:bg-primary/5 hover:border-primary transition-colors"
+                                    onClick={() => navigate(`/product/${encodeURIComponent(p.name)}`)}
                                   >
-                                    View
+                                    Details
                                   </Button>
-                                </a>
-                                <Button 
-                                  size="sm"
-                                  variant="outline" 
-                                  className="flex-1 font-semibold border-primary/30 hover:bg-primary/5 hover:border-primary transition-colors"
-                                  onClick={() => navigate(`/product/${encodeURIComponent(p.name)}`)}
-                                >
-                                  Details
-                                </Button>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          );
+                        })}
+                        {suggestedProducts.length > 3 && (
+                          <Card 
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6 cursor-pointer"
+                            onClick={() => navigate('/recommendations')}
+                          >
+                            <CardContent className="flex flex-col items-center justify-center h-full space-y-6">
+                              <div className="h-24 w-24 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <ArrowRight className="h-12 w-12 text-primary" />
                               </div>
+                              <div className="text-center space-y-2">
+                                <h3 className="text-2xl font-bold text-foreground">View All Products</h3>
+                                <p className="text-muted-foreground">
+                                  {suggestedProducts.length} products available
+                                </p>
+                              </div>
+                              <Button size="lg" className="gap-2">
+                                Explore More
+                                <ArrowRight className="h-4 w-4" />
+                              </Button>
                             </CardContent>
                           </Card>
-                        );
-                      })
+                        )}
+                      </>
                     ) : (
                       <Card className="w-screen mx-4 sm:mx-6">
                         <CardContent className="p-8">
@@ -360,7 +384,7 @@ const Dashboard = () => {
                   </div>
                   {suggestedProducts && suggestedProducts.length > 1 && (
                     <div className="flex justify-center gap-2 mt-4">
-                      {suggestedProducts.slice(0, 3).map((_, idx) => (
+                      {[...Array(Math.min(suggestedProducts.length > 3 ? 4 : 3, suggestedProducts.length))].map((_, idx) => (
                         <div 
                           key={idx}
                           className={`h-2 rounded-full transition-all duration-300 ${
