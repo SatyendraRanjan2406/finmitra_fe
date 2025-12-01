@@ -1,7 +1,30 @@
 import { BASE_URL } from './constants';
+import { toast } from 'sonner';
 
 // Mock mode - bypass API calls for development
 const MOCK_MODE = false;
+
+// Handle 401 errors by logging out the user
+const handleUnauthorized = () => {
+  localStorage.removeItem('access_token');
+  localStorage.removeItem('refresh_token');
+  localStorage.removeItem('user_id');
+  localStorage.removeItem('needs_questionnaire');
+  toast.error('Session expired. Please login again.');
+  window.location.href = '/auth';
+};
+
+// Wrapper for fetch that handles 401 errors
+const authenticatedFetch = async (url: string, options: RequestInit = {}) => {
+  const response = await fetch(url, options);
+  
+  if (response.status === 401) {
+    handleUnauthorized();
+    throw new Error('Unauthorized');
+  }
+  
+  return response;
+};
 
 export const sendOTP = async (phoneNumber: string) => {
   if (MOCK_MODE) {
@@ -48,7 +71,7 @@ export const verifyOTP = async (phoneNumber: string, otpCode: string) => {
 };
 
 export const getUserPurchases = async (token: string) => {
-  const response = await fetch(`${BASE_URL}finance/purchase/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/purchase/`, {
     method: 'GET',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -65,7 +88,7 @@ export const getUserPurchases = async (token: string) => {
 
 // Questionnaire API endpoints for each category
 export const savePersonalDemographic = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/personal-demographic/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/personal-demographic/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -81,7 +104,7 @@ export const savePersonalDemographic = async (token: string, data: Record<string
 };
 
 export const saveIncomeEmployment = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/income-employment/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/income-employment/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -97,7 +120,7 @@ export const saveIncomeEmployment = async (token: string, data: Record<string, a
 };
 
 export const saveBankingAccess = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/banking-access/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/banking-access/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -113,7 +136,7 @@ export const saveBankingAccess = async (token: string, data: Record<string, any>
 };
 
 export const saveCreditLiabilities = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/credit-liabilities/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/credit-liabilities/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -129,7 +152,7 @@ export const saveCreditLiabilities = async (token: string, data: Record<string, 
 };
 
 export const saveSavingsInsurance = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/savings-insurance/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/savings-insurance/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -145,7 +168,7 @@ export const saveSavingsInsurance = async (token: string, data: Record<string, a
 };
 
 export const saveExpensesObligations = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/expenses-obligations/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/expenses-obligations/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -161,7 +184,7 @@ export const saveExpensesObligations = async (token: string, data: Record<string
 };
 
 export const saveBehavioralPsychometric = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/behavioral-psychometric/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/behavioral-psychometric/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -177,7 +200,7 @@ export const saveBehavioralPsychometric = async (token: string, data: Record<str
 };
 
 export const saveGovernmentScheme = async (token: string, data: Record<string, any>) => {
-  const response = await fetch(`${BASE_URL}finance/government-scheme/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/government-scheme/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -226,7 +249,7 @@ export const calculateUHFSScore = async (token: string) => {
     };
   }
   
-  const response = await fetch(`${BASE_URL}finance/uhfs-score/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/uhfs-score/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -270,7 +293,7 @@ export const getUHFSScore = async (token: string) => {
     };
   }
   
-  const response = await fetch(`${BASE_URL}finance/uhfs-score/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/uhfs-score/`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -281,7 +304,7 @@ export const getUHFSScore = async (token: string) => {
 };
 
 export const getSuggestedProducts = async (token: string, ufhs_score: number | string) => {
-  const response = await fetch(`${BASE_URL}finance/products/suggested/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/products/suggested/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -299,7 +322,7 @@ export const getSuggestedProducts = async (token: string, ufhs_score: number | s
 };
 
 export const getProductByName = async (token: string, productName: string) => {
-  const response = await fetch(`${BASE_URL}finance/products/by-name/${encodeURIComponent(productName)}/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/products/by-name/${encodeURIComponent(productName)}/`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -316,7 +339,7 @@ export const getProductByName = async (token: string, productName: string) => {
 };
 
 export const initiatePurchase = async (token: string, formData: FormData) => {
-  const response = await fetch(`${BASE_URL}finance/purchase/initiate/`, {
+  const response = await authenticatedFetch(`${BASE_URL}finance/purchase/initiate/`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -334,7 +357,7 @@ export const initiatePurchase = async (token: string, formData: FormData) => {
 
 // GET endpoints to fetch existing questionnaire data for pre-population
 const safeGet = async (url: string, token: string) => {
-  const response = await fetch(url, {
+  const response = await authenticatedFetch(url, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -365,7 +388,7 @@ export const getGovernmentScheme = async (token: string) => safeGet(`${BASE_URL}
 
 // Training API endpoints
 export const getTrainingSections = async (token: string) => {
-  const response = await fetch(`${BASE_URL}training/sections/`, {
+  const response = await authenticatedFetch(`${BASE_URL}training/sections/`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -381,7 +404,7 @@ export const getTrainingSections = async (token: string) => {
 };
 
 export const getTrainingSectionDetails = async (token: string, sectionId: number) => {
-  const response = await fetch(`${BASE_URL}training/sections/${sectionId}/`, {
+  const response = await authenticatedFetch(`${BASE_URL}training/sections/${sectionId}/`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -407,7 +430,7 @@ export const updateTrainingProgress = async (
     body.current_video_index = currentVideoIndex;
   }
 
-  const response = await fetch(`${BASE_URL}training/progress/`, {
+  const response = await authenticatedFetch(`${BASE_URL}training/progress/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -438,7 +461,7 @@ export const submitTrainingAnswer = async (
     formData.append('question_id', questionId.toString());
     formData.append('uploaded_file', uploadedFile);
 
-    const response = await fetch(`${BASE_URL}training/submit-answer/`, {
+    const response = await authenticatedFetch(`${BASE_URL}training/submit-answer/`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -461,7 +484,7 @@ export const submitTrainingAnswer = async (
       body.input_text = inputText;
     }
 
-    const response = await fetch(`${BASE_URL}training/submit-answer/`, {
+    const response = await authenticatedFetch(`${BASE_URL}training/submit-answer/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -479,7 +502,7 @@ export const submitTrainingAnswer = async (
 };
 
 export const getTrainingProgress = async (token: string) => {
-  const response = await fetch(`${BASE_URL}training/progress/`, {
+  const response = await authenticatedFetch(`${BASE_URL}training/progress/`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
