@@ -215,7 +215,7 @@ const Dashboard = () => {
               {productsLoading ? (
                 <p className="text-sm text-muted-foreground">{t('dashboard.loadingProducts') ?? 'Loading suggested products...'}</p>
               ) : (
-                <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+                <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   {(suggestedProducts && suggestedProducts.length > 0) ? (
                       suggestedProducts.map((p) => {
                         const category = p.category || 'Other';
@@ -266,44 +266,58 @@ const Dashboard = () => {
                         };
 
                         return (
-                          <Card key={p.id} className="hover:shadow-lg transition-shadow">
-                            <CardHeader className="flex items-start gap-4 pb-3">
-                              <div className="flex-shrink-0">
-                                <div className="h-12 w-12 rounded-lg bg-sky-50 flex items-center justify-center text-sky-600">
+                          <Card 
+                            key={p.id} 
+                            className="group hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80"
+                          >
+                            <CardHeader className="pb-4">
+                              <div className="flex items-start gap-4">
+                                <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
                                   <CategoryIcon category={category} />
                                 </div>
-                              </div>
-                              <div className="flex-1">
-                                <CardTitle className="text-lg sm:text-2xl font-display font-bold leading-snug">{p.name}</CardTitle>
-                                <div className="text-sm text-muted-foreground mt-1">{p.category}</div>
-                                <CardDescription className="text-sm text-muted-foreground mt-3">{p.scheme_description}</CardDescription>
-
-                                <div className="mt-4 flex flex-col items-start gap-3">
-                                  <div className="flex flex-col items-start gap-2">
-                                    <div className="flex items-center gap-3">
-                                      <span className="mx-auto inline-flex items-center justify-center rounded-full bg-muted/10 text-muted-foreground px-3 py-1 text-sm font-medium">{p.ufhs_tag ?? ''}</span>
-                                    </div>
-                                    <div className="mx-auto">
-                                      <span className="inline-flex items-center justify-center rounded-full bg-amber-50 border border-amber-100 px-4 py-2 text-sm font-medium text-amber-700">{p.minimum_investment ?? '—'}</span>
-                                    </div>
-                                  </div>
-                                  <div className="text-sm text-muted-foreground">{p.purpose}</div>
+                                <div className="flex-1 min-w-0">
+                                  <CardTitle className="text-lg sm:text-xl font-bold leading-tight mb-2 line-clamp-2">
+                                    {p.name}
+                                  </CardTitle>
+                                  <Badge variant="secondary" className="text-xs font-medium">
+                                    {p.category}
+                                  </Badge>
                                 </div>
                               </div>
-                              <div className="ml-4 hidden sm:flex flex-col items-end gap-2">
-                                {/* Small right-side badge (kept for large screens) */}
-                                <span className="rounded-full bg-muted/60 px-3 py-1 text-sm font-medium">{p.ufhs_tag ?? ''}</span>
-                                <span className="rounded-full bg-secondary/5 text-secondary border border-border px-3 py-1 text-sm">{p.minimum_investment ?? '—'}</span>
-                              </div>
                             </CardHeader>
-                            <CardContent>
-                              <div className="mt-2 flex gap-3 items-center">
-                                <a href={p.official_url} target="_blank" rel="noreferrer">
-                                  <Button className="h-10 rounded-full bg-primary text-primary-foreground px-5 hover:brightness-95">View</Button>
+                            
+                            <CardContent className="space-y-4">
+                              <CardDescription className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                                {p.scheme_description}
+                              </CardDescription>
+
+                              <div className="flex flex-wrap items-center gap-2">
+                                <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-semibold">
+                                  UHFS: {p.ufhs_tag ?? '—'}
+                                </Badge>
+                                <Badge variant="outline" className="bg-accent/5 border-accent/20 text-accent-foreground font-semibold">
+                                  {p.minimum_investment ?? '—'}
+                                </Badge>
+                              </div>
+
+                              <div className="pt-2">
+                                <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-1">Purpose</p>
+                                <p className="text-sm font-medium">{p.purpose}</p>
+                              </div>
+
+                              <div className="pt-2 flex gap-2">
+                                <a href={p.official_url} target="_blank" rel="noreferrer" className="flex-1">
+                                  <Button 
+                                    size="sm"
+                                    className="w-full font-semibold shadow-sm hover:shadow-md transition-shadow"
+                                  >
+                                    View
+                                  </Button>
                                 </a>
                                 <Button 
+                                  size="sm"
                                   variant="outline" 
-                                  className="h-10 rounded-full border-primary text-foreground px-5"
+                                  className="flex-1 font-semibold border-primary/30 hover:bg-primary/5 hover:border-primary transition-colors"
                                   onClick={() => navigate(`/product/${encodeURIComponent(p.name)}`)}
                                 >
                                   Details
@@ -315,8 +329,8 @@ const Dashboard = () => {
                       })
                     ) : (
                     <Card>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground">{t('dashboard.noSuggestedProducts') ?? 'No suggested products found.'}</p>
+                      <CardContent className="p-8">
+                        <p className="text-sm text-muted-foreground text-center">{t('dashboard.noSuggestedProducts') ?? 'No suggested products found.'}</p>
                       </CardContent>
                     </Card>
                   )}
