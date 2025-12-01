@@ -244,9 +244,18 @@ const TrainingSection = () => {
               {currentContent?.type === 'video' && currentContent.url && (
                 <div className="aspect-video rounded-lg overflow-hidden bg-black">
                   <video 
+                    key={currentContent.url}
                     controls 
+                    controlsList="nodownload"
                     className="w-full h-full"
                     src={currentContent.url}
+                    onError={(e) => {
+                      console.error('Video load error:', e);
+                      toast.error('Failed to load video. Please check the video URL.');
+                    }}
+                    onLoadedData={() => {
+                      console.log('Video loaded successfully');
+                    }}
                   >
                     Your browser does not support the video tag.
                   </video>
