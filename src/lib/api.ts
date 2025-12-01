@@ -389,7 +389,7 @@ export const getGovernmentScheme = async (token: string) => safeGet(`${BASE_URL}
 // AI Chatbot APIs
 export const initAIChatSession = async (token: string) => {
   const response = await authenticatedFetch(`${BASE_URL}aichat/finmate/init/`, {
-    method: 'POST',
+    method: 'GET',
     headers: {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json',
