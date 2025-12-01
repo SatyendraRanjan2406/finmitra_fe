@@ -250,7 +250,7 @@ const Recommendations = () => {
                 <div className="space-y-4">
                   {purchases.map((purchase) => (
                     <Card key={purchase.id} className="overflow-hidden sm:max-w-[600px] mx-auto">
-                      <CardHeader className="bg-muted/50">
+                      <CardHeader className="bg-primary/5 border-b">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
                             <CardTitle className="text-lg line-clamp-2">
