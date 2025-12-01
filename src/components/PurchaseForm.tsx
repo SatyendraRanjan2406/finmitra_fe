@@ -15,6 +15,22 @@ import { Loader2, Upload, CheckCircle } from 'lucide-react';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
+// Step-based validation schemas
+const step1Schema = z.object({
+  premium_amount: z.string().min(1, 'Premium amount is required'),
+  premium_frequency: z.string().min(1, 'Premium frequency is required'),
+  tenure_years: z.string().min(1, 'Tenure is required'),
+  maturity_date: z.string().min(1, 'Maturity date is required'),
+  next_premium_due: z.string().min(1, 'Next premium due date is required'),
+  policy_number: z.string().optional(),
+});
+
+const step2Schema = z.object({
+  full_name: z.string().min(2, 'Full name is required'),
+  email: z.string().email('Invalid email address'),
+  phone: z.string().min(10, 'Valid phone number is required'),
+});
+
 const purchaseSchema = z.object({
   premium_amount: z.string().min(1, 'Premium amount is required'),
   premium_frequency: z.string().min(1, 'Premium frequency is required'),
@@ -46,8 +62,9 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
   const [videoVerification, setVideoVerification] = useState<File | null>(null);
   const { toast } = useToast();
 
-  const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<PurchaseFormData>({
+  const { register, handleSubmit, formState: { errors }, setValue, watch, trigger } = useForm<PurchaseFormData>({
     resolver: zodResolver(purchaseSchema),
+    mode: 'onChange',
     defaultValues: {
       auto_renew: true,
     },
@@ -94,12 +111,32 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
     }
   };
 
-  const onSubmit = async (data: PurchaseFormData) => {
-    if (step < totalSteps) {
-      setStep(step + 1);
+  const validateStep = async () => {
+    let fieldsToValidate: (keyof PurchaseFormData)[] = [];
+    
+    if (step === 1) {
+      fieldsToValidate = ['premium_amount', 'premium_frequency', 'tenure_years', 'maturity_date', 'next_premium_due'];
+    } else if (step === 2) {
+      fieldsToValidate = ['full_name', 'email', 'phone'];
+    }
+    
+    const isValid = await trigger(fieldsToValidate);
+    return isValid;
+  };
+
+  const handleNext = async () => {
+    const isValid = await validateStep();
+    
+    if (!isValid) {
       return;
     }
+    
+    if (step < totalSteps) {
+      setStep(step + 1);
+    }
+  };
 
+  const onSubmit = async (data: PurchaseFormData) => {
     if (!idProof || !addressProof || !videoVerification) {
       toast({
         title: 'Missing documents',
@@ -364,22 +401,30 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
                 </Button>
               )}
               
-              <Button
-                type="submit"
-                disabled={loading}
-                className="flex-1"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Processing...
-                  </>
-                ) : step === totalSteps ? (
-                  'Submit Purchase'
-                ) : (
-                  'Next'
-                )}
-              </Button>
+              {step < totalSteps ? (
+                <Button
+                  type="button"
+                  onClick={handleNext}
+                  className="flex-1"
+                >
+                  Next
+                </Button>
+              ) : (
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="flex-1"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    'Submit Purchase'
+                  )}
+                </Button>
+              )}
             </div>
           </form>
         </div>
