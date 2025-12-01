@@ -362,3 +362,19 @@ export const getSavingsInsurance = async (token: string) => safeGet(`${BASE_URL}
 export const getExpensesObligations = async (token: string) => safeGet(`${BASE_URL}finance/expenses-obligations/`, token);
 export const getBehavioralPsychometric = async (token: string) => safeGet(`${BASE_URL}finance/behavioral-psychometric/`, token);
 export const getGovernmentScheme = async (token: string) => safeGet(`${BASE_URL}finance/government-scheme/`, token);
+
+export const getTrainingSections = async (token: string) => {
+  const response = await fetch(`${BASE_URL}training/sections/`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch training sections');
+  }
+
+  return response.json();
+};
