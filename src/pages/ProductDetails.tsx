@@ -170,14 +170,26 @@ const ProductDetails = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t">
+            <div className="pt-4 border-t space-y-3">
+              <Button 
+                size="lg" 
+                className="w-full gap-2 font-semibold shadow-lg hover:shadow-xl transition-all"
+              >
+                <Wallet className="h-5 w-5" />
+                Buy Now
+              </Button>
+              
               <a 
                 href={product.official_url} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-block w-full sm:w-auto"
+                className="block"
               >
-                <Button size="lg" className="w-full sm:w-auto gap-2">
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="w-full gap-2 border-primary/30 hover:bg-primary/5"
+                >
                   Visit Official Website
                   <ExternalLink className="h-4 w-4" />
                 </Button>
