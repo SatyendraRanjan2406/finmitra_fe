@@ -167,7 +167,7 @@ const Recommendations = () => {
                     return (
                       <Card 
                         key={p.id} 
-                        className="group hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 max-w-[600px] mx-auto"
+                        className="group hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 sm:max-w-[600px] mx-auto"
                       >
                         <CardHeader className="pb-4">
                           <div className="flex items-start gap-4">
@@ -249,7 +249,7 @@ const Recommendations = () => {
                 </div>
                 <div className="space-y-4">
                   {purchases.map((purchase) => (
-                    <Card key={purchase.id} className="overflow-hidden max-w-[600px] mx-auto">
+                    <Card key={purchase.id} className="overflow-hidden sm:max-w-[600px] mx-auto">
                       <CardHeader className="bg-muted/50">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
