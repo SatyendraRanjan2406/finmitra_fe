@@ -18,11 +18,9 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
 // Step-based validation schemas
 const step1Schema = z.object({
-  premium_amount: z.string().min(1, 'Premium amount is required'),
-  premium_frequency: z.string().min(1, 'Premium frequency is required'),
-  tenure_years: z.string().min(1, 'Tenure is required'),
-  maturity_date: z.string().min(1, 'Maturity date is required'),
-  next_premium_due: z.string().min(1, 'Next premium due date is required'),
+  premium_amount: z.string().min(1, 'Expected premium amount is required'),
+  premium_frequency: z.string().min(1, 'Expected premium frequency is required'),
+  tenure_years: z.string().min(1, 'Expected tenure is required'),
   policy_number: z.string().optional(),
 });
 
@@ -33,13 +31,11 @@ const step2Schema = z.object({
 });
 
 const purchaseSchema = z.object({
-  premium_amount: z.string().min(1, 'Premium amount is required'),
-  premium_frequency: z.string().min(1, 'Premium frequency is required'),
-  tenure_years: z.string().min(1, 'Tenure is required'),
+  premium_amount: z.string().min(1, 'Expected premium amount is required'),
+  premium_frequency: z.string().min(1, 'Expected premium frequency is required'),
+  tenure_years: z.string().min(1, 'Expected tenure is required'),
   auto_renew: z.boolean(),
   policy_number: z.string().optional(),
-  maturity_date: z.string().min(1, 'Maturity date is required'),
-  next_premium_due: z.string().min(1, 'Next premium due date is required'),
   full_name: z.string().min(2, 'Full name is required'),
   email: z.string().email('Invalid email address'),
   phone: z.string().min(10, 'Valid phone number is required'),
@@ -215,7 +211,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
     let fieldsToValidate: (keyof PurchaseFormData)[] = [];
     
     if (step === 1) {
-      fieldsToValidate = ['premium_amount', 'premium_frequency', 'tenure_years', 'maturity_date', 'next_premium_due'];
+      fieldsToValidate = ['premium_amount', 'premium_frequency', 'tenure_years'];
     } else if (step === 2) {
       fieldsToValidate = ['full_name', 'email', 'phone'];
     }
@@ -255,8 +251,6 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
       formData.append('tenure_years', data.tenure_years);
       formData.append('auto_renew', data.auto_renew.toString());
       if (data.policy_number) formData.append('policy_number', data.policy_number);
-      formData.append('maturity_date', data.maturity_date);
-      formData.append('next_premium_due', data.next_premium_due);
       formData.append('full_name', data.full_name);
       formData.append('email', data.email);
       formData.append('phone', data.phone);
@@ -288,7 +282,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
         return (
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="premium_amount">Premium Amount (₹)</Label>
+              <Label htmlFor="premium_amount">Expected Premium Amount (₹)</Label>
               <Input
                 id="premium_amount"
                 type="number"
@@ -302,7 +296,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="premium_frequency">Premium Frequency</Label>
+              <Label htmlFor="premium_frequency">Expected Premium Frequency</Label>
               <Select onValueChange={(value) => setValue('premium_frequency', value)}>
                 <SelectTrigger className="border-primary/30">
                   <SelectValue placeholder="Select frequency" />
@@ -321,7 +315,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="tenure_years">Tenure (Years)</Label>
+              <Label htmlFor="tenure_years">Expected Tenure (Years)</Label>
               <Input
                 id="tenure_years"
                 type="number"
@@ -334,37 +328,12 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="maturity_date">Maturity Date</Label>
-              <Input
-                id="maturity_date"
-                type="date"
-                {...register('maturity_date')}
-                className="border-primary/30"
-              />
-              {errors.maturity_date && (
-                <p className="text-sm text-destructive">{errors.maturity_date.message}</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="next_premium_due">Next Premium Due Date</Label>
-              <Input
-                id="next_premium_due"
-                type="date"
-                {...register('next_premium_due')}
-                className="border-primary/30"
-              />
-              {errors.next_premium_due && (
-                <p className="text-sm text-destructive">{errors.next_premium_due.message}</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="policy_number">Policy Number (Optional)</Label>
+              <Label htmlFor="policy_number">Policy Number (Optional - filled after issuance)</Label>
               <Input
                 id="policy_number"
                 {...register('policy_number')}
                 className="border-primary/30"
+                placeholder="Leave blank if not yet issued"
               />
             </div>
           </div>
