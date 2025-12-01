@@ -5,6 +5,7 @@ interface AuthContextType {
   refreshToken: string | null;
   userId: string | null;
   isAuthenticated: boolean;
+  initialized: boolean;
   needsQuestionnaire: boolean;
   login: (access: string, refresh: string, userId: string, needsQues: boolean) => void;
   logout: () => void;
@@ -18,6 +19,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [refreshToken, setRefreshToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [needsQuestionnaire, setNeedsQuestionnaire] = useState(false);
+  const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
@@ -31,6 +33,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUserId(uid);
       setNeedsQuestionnaire(needsQues);
     }
+    setInitialized(true);
   }, []);
 
   const login = (access: string, refresh: string, userId: string, needsQues: boolean) => {
@@ -67,6 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         refreshToken,
         userId,
         isAuthenticated: !!accessToken,
+        initialized,
         needsQuestionnaire,
         login,
         logout,

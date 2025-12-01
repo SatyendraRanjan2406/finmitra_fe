@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +14,16 @@ import {
   saveBehavioralPsychometric,
   saveGovernmentScheme,
   calculateUHFSScore 
+} from '@/lib/api';
+import {
+  getPersonalDemographic,
+  getIncomeEmployment,
+  getBankingAccess,
+  getCreditLiabilities,
+  getSavingsInsurance,
+  getExpensesObligations,
+  getBehavioralPsychometric,
+  getGovernmentScheme,
 } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -31,6 +42,7 @@ const Questionnaire = () => {
   const [loading, setLoading] = useState(false);
   const [calculatingScore, setCalculatingScore] = useState(false);
   const { accessToken, completeQuestionnaire } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { t } = useTranslation();
@@ -42,6 +54,68 @@ const Questionnaire = () => {
   const handleAnswerChange = (questionId: string, value: any) => {
     setAnswers(prev => ({ ...prev, [questionId]: value }));
   };
+
+  // Map API step keys (snake_case) to our front-end category names
+  const STEP_TO_CATEGORY: Record<string, string> = {
+    personal_demographic: 'PersonalDemographic',
+    income_employment: 'IncomeEmployment',
+    banking_financial_access: 'BankingFinancialAccess',
+    credit_liabilities: 'CreditLiabilities',
+    savings_insurance: 'SavingsInsurance',
+    expenses_obligations: 'ExpensesObligations',
+    behavioral_psychometric: 'BehavioralPsychometric',
+    government_scheme_eligibility: 'GovernmentSchemeEligibility',
+    user_financial_literacy: 'PersonalDemographic', // fallback
+  };
+
+  // On mount: set initial step from query param if provided and prefetch saved answers
+  useEffect(() => {
+    // parse ?step=income_employment
+    const params = new URLSearchParams(location.search);
+    const step = params.get('step');
+    if (step && STEP_TO_CATEGORY[step]) {
+      const cat = STEP_TO_CATEGORY[step];
+      const idx = questionnaireCategories.indexOf(cat);
+      if (idx >= 0) setCurrentCategoryIndex(idx);
+    }
+
+    // Prefetch all saved questionnaire steps and merge into answers
+    const fetchAll = async () => {
+      if (!accessToken) return;
+      try {
+        const results = await Promise.allSettled([
+          getPersonalDemographic(accessToken),
+          getIncomeEmployment(accessToken),
+          getBankingAccess(accessToken),
+          getCreditLiabilities(accessToken),
+          getSavingsInsurance(accessToken),
+          getExpensesObligations(accessToken),
+          getBehavioralPsychometric(accessToken),
+          getGovernmentScheme(accessToken),
+        ]);
+
+        const merged: Record<string, any> = {};
+
+        results.forEach((r) => {
+          if (r.status === 'fulfilled' && r.value && typeof r.value === 'object') {
+            Object.keys(r.value).forEach((k) => {
+              // Only set values that are not null/undefined
+              const v = (r as any).value[k];
+              if (v !== null && v !== undefined) merged[k] = v;
+            });
+          }
+        });
+
+        // Merge with existing answers state
+        setAnswers((prev) => ({ ...merged, ...prev }));
+      } catch (err) {
+        // ignore prefetch errors
+      }
+    };
+
+    fetchAll();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accessToken]);
 
   const handleNext = async () => {
     if (!accessToken) return;
@@ -142,7 +216,7 @@ const Questionnaire = () => {
       
       case 'dropdown':
         return (
-          <Select value={answers[question.id]} onValueChange={(val) => handleAnswerChange(question.id, val)}>
+          <Select value={answers[question.id] ?? ''} onValueChange={(val) => handleAnswerChange(question.id, val)}>
             <SelectTrigger className="h-11 sm:h-10 text-base">
               <SelectValue placeholder={t('questionnaire.selectValue')} />
             </SelectTrigger>

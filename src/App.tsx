@@ -21,16 +21,22 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { isAuthenticated, needsQuestionnaire } = useAuth();
-  
+  const { isAuthenticated, needsQuestionnaire, initialized } = useAuth();
+
+  // Wait until auth context has read localStorage to avoid redirecting
+  // prematurely on page refresh.
+  if (!initialized) {
+    return null; // or a small loading placeholder if you prefer
+  }
+
   if (!isAuthenticated) {
     return <Navigate to="/auth" replace />;
   }
-  
+
   if (needsQuestionnaire && window.location.pathname !== '/questionnaire') {
     return <Navigate to="/questionnaire" replace />;
   }
-  
+
   return <>{children}</>;
 };
 

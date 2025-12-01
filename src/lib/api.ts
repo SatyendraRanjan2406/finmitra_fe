@@ -263,3 +263,52 @@ export const getUHFSScore = async (token: string) => {
   });
   return response.json();
 };
+
+export const getSuggestedProducts = async (token: string, ufhs_score: number | string) => {
+  const response = await fetch(`${BASE_URL}finance/products/suggested/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({ ufhs_score: ufhs_score }),
+  });
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({ detail: 'Failed to fetch suggested products' }));
+    throw err;
+  }
+
+  return response.json();
+};
+
+// GET endpoints to fetch existing questionnaire data for pre-population
+const safeGet = async (url: string, token: string) => {
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+  });
+
+  if (response.status === 404) {
+    return {};
+  }
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({ detail: 'Failed to fetch' }));
+    throw err;
+  }
+
+  return response.json();
+};
+
+export const getPersonalDemographic = async (token: string) => safeGet(`${BASE_URL}finance/personal-demographic/`, token);
+export const getIncomeEmployment = async (token: string) => safeGet(`${BASE_URL}finance/income-employment/`, token);
+export const getBankingAccess = async (token: string) => safeGet(`${BASE_URL}finance/banking-access/`, token);
+export const getCreditLiabilities = async (token: string) => safeGet(`${BASE_URL}finance/credit-liabilities/`, token);
+export const getSavingsInsurance = async (token: string) => safeGet(`${BASE_URL}finance/savings-insurance/`, token);
+export const getExpensesObligations = async (token: string) => safeGet(`${BASE_URL}finance/expenses-obligations/`, token);
+export const getBehavioralPsychometric = async (token: string) => safeGet(`${BASE_URL}finance/behavioral-psychometric/`, token);
+export const getGovernmentScheme = async (token: string) => safeGet(`${BASE_URL}finance/government-scheme/`, token);

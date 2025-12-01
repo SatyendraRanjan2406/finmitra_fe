@@ -79,10 +79,44 @@ const Auth = () => {
           title: t('auth.success'), 
           description: t('auth.loginSuccess')
         });
-        
-        // Navigate based on questionnaire status
+
+        // If backend returned answered questionnaire fragments, navigate user
+        // to the first unanswered step. The verify-otp response might include
+        // objects like `personal_demographic`, `income_employment`, etc.
+        const API_STEPS = [
+          'personal_demographic',
+          'income_employment',
+          'banking_financial_access',
+          'credit_liabilities',
+          'savings_insurance',
+          'expenses_obligations',
+          'behavioral_psychometric',
+          'government_scheme_eligibility',
+          'user_financial_literacy',
+        ];
+
+        const getStepObj = (stepKey: string) => {
+          return data[stepKey] ?? data.user?.[stepKey] ?? data.questionnaire?.[stepKey] ?? null;
+        };
+
         if (needsQuestionnaire) {
-          navigate('/questionnaire');
+          let firstMissing: string | null = null;
+          for (const s of API_STEPS) {
+            const obj = getStepObj(s);
+            if (!obj || (typeof obj === 'object' && Object.keys(obj).length === 0)) {
+              firstMissing = s;
+              break;
+            }
+          }
+
+          if (firstMissing) {
+            // pass the API step key as a query param so Questionnaire can open
+            // the correct category
+            navigate(`/questionnaire?step=${firstMissing}`);
+          } else {
+            // all answered according to backend — go to dashboard
+            navigate('/dashboard');
+          }
         } else {
           navigate('/dashboard');
         }
