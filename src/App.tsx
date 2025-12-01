@@ -17,6 +17,7 @@ import ProductDetails from "./pages/ProductDetails";
 import FinancialHealth from "./pages/FinancialHealth";
 import AICompanion from "./pages/AICompanion";
 import Recommendations from "./pages/Recommendations";
+import TrainingSection from "./pages/TrainingSection";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -60,6 +61,7 @@ const AppContent = () => {
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/product/:productName" element={<ProtectedRoute><ProductDetails /></ProtectedRoute>} />
         <Route path="/financial-health" element={<ProtectedRoute><FinancialHealth /></ProtectedRoute>} />
+        <Route path="/training/:sectionId" element={<ProtectedRoute><TrainingSection /></ProtectedRoute>} />
         <Route path="/ai-companion" element={<ProtectedRoute><AICompanion /></ProtectedRoute>} />
         <Route path="/recommendations" element={<ProtectedRoute><Recommendations /></ProtectedRoute>} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
