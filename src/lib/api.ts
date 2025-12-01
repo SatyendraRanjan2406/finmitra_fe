@@ -386,6 +386,70 @@ export const getExpensesObligations = async (token: string) => safeGet(`${BASE_U
 export const getBehavioralPsychometric = async (token: string) => safeGet(`${BASE_URL}finance/behavioral-psychometric/`, token);
 export const getGovernmentScheme = async (token: string) => safeGet(`${BASE_URL}finance/government-scheme/`, token);
 
+// AI Chatbot APIs
+export const initAIChatSession = async (token: string) => {
+  const response = await authenticatedFetch(`${BASE_URL}aichat/finmate/init/`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+  });
+  
+  if (!response.ok) {
+    throw new Error('Failed to initialize chat session');
+  }
+  
+  return response.json();
+};
+
+export const sendAIChatMessage = async (
+  token: string, 
+  sessionId: number, 
+  message: string,
+  files?: File[]
+) => {
+  let response;
+  
+  if (files && files.length > 0) {
+    // Use FormData for file uploads
+    const formData = new FormData();
+    formData.append('session_id', sessionId.toString());
+    formData.append('message', message);
+    
+    files.forEach((file, index) => {
+      formData.append(`file_${index + 1}`, file);
+    });
+    
+    response = await authenticatedFetch(`${BASE_URL}aichat/finmate/chat/`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+      body: formData,
+    });
+  } else {
+    // Use JSON for text-only messages
+    response = await authenticatedFetch(`${BASE_URL}aichat/finmate/chat/`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        session_id: sessionId,
+        message: message,
+      }),
+    });
+  }
+  
+  if (!response.ok) {
+    throw new Error('Failed to send chat message');
+  }
+  
+  return response.json();
+};
+
 // Training API endpoints
 export const getTrainingSections = async (token: string) => {
   const response = await authenticatedFetch(`${BASE_URL}training/sections/`, {
