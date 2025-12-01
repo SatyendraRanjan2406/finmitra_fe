@@ -194,7 +194,7 @@ const Recommendations = () => {
                             <Badge variant="outline" className="bg-primary/5 border-primary/20 text-primary font-semibold">
                               UHFS: {p.ufhs_tag ?? '—'}
                             </Badge>
-                            <Badge variant="outline" className="bg-accent/5 border-accent/20 text-accent-foreground font-semibold">
+                            <Badge variant="outline" className="bg-accent/5 border-accent/20 text-foreground font-semibold">
                               {p.minimum_investment ?? '—'}
                             </Badge>
                           </div>
