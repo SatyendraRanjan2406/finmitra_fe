@@ -11,7 +11,7 @@ const handleUnauthorized = () => {
   localStorage.removeItem('user_id');
   localStorage.removeItem('needs_questionnaire');
   toast.error('Session expired. Please login again.');
-  window.location.href = '/auth';
+  window.location.href = '/';
 };
 
 // Wrapper for fetch that handles 401 errors
