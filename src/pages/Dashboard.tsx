@@ -306,7 +306,7 @@ const Dashboard = () => {
                           return (
                             <Card 
                               key={p.id} 
-                              className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6"
+                              className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen max-w-[600px] snap-start flex-shrink-0 h-[400px] flex flex-col mx-auto"
                             >
                               <CardHeader className="pb-4">
                                 <div className="flex items-start gap-4">
@@ -367,7 +367,7 @@ const Dashboard = () => {
                         })}
                         {suggestedProducts.length > 3 && (
                           <Card 
-                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6 cursor-pointer"
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5 w-screen max-w-[600px] snap-start flex-shrink-0 h-[400px] flex flex-col mx-auto cursor-pointer"
                             onClick={() => navigate('/recommendations')}
                           >
                             <CardContent className="flex flex-col items-center justify-center h-full space-y-6">
@@ -389,7 +389,7 @@ const Dashboard = () => {
                         )}
                       </>
                     ) : (
-                      <Card className="w-screen mx-4 sm:mx-6">
+                      <Card className="w-screen max-w-[600px] mx-auto">
                         <CardContent className="p-8">
                           <p className="text-sm text-muted-foreground text-center">{t('dashboard.noSuggestedProducts') ?? 'No suggested products found.'}</p>
                         </CardContent>
@@ -450,7 +450,7 @@ const Dashboard = () => {
                         {userPurchases.slice(0, 3).map((purchase) => (
                           <Card 
                             key={purchase.id} 
-                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6"
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen max-w-[600px] snap-start flex-shrink-0 h-[400px] flex flex-col mx-auto"
                           >
                             <CardHeader className="pb-4 bg-muted/50">
                               <div className="flex items-start justify-between">
@@ -517,7 +517,7 @@ const Dashboard = () => {
                         ))}
                         {userPurchases.length > 3 && (
                           <Card 
-                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6 cursor-pointer"
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5 w-screen max-w-[600px] snap-start flex-shrink-0 h-[400px] flex flex-col mx-auto cursor-pointer"
                             onClick={() => navigate('/recommendations?tab=my-products')}
                           >
                             <CardContent className="flex flex-col items-center justify-center h-full space-y-6">
@@ -539,7 +539,7 @@ const Dashboard = () => {
                         )}
                       </>
                     ) : (
-                      <Card className="w-screen mx-4 sm:mx-6">
+                      <Card className="w-screen max-w-[600px] mx-auto">
                         <CardContent className="p-8">
                           <p className="text-sm text-muted-foreground text-center">{t('dashboard.noProducts')}</p>
                         </CardContent>
