@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -11,7 +11,8 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { initiatePurchase } from '@/lib/api';
 import { compressImage, compressVideo, compressPDF } from '@/lib/fileCompression';
-import { Loader2, Upload, CheckCircle } from 'lucide-react';
+import { Loader2, Upload, CheckCircle, Video, StopCircle } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
@@ -60,6 +61,12 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
   const [idProof, setIdProof] = useState<File | null>(null);
   const [addressProof, setAddressProof] = useState<File | null>(null);
   const [videoVerification, setVideoVerification] = useState<File | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordedChunks, setRecordedChunks] = useState<Blob[]>([]);
+  const [videoPreview, setVideoPreview] = useState<string | null>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const videoStreamRef = useRef<MediaStream | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const { toast } = useToast();
 
   const { register, handleSubmit, formState: { errors }, setValue, watch, trigger } = useForm<PurchaseFormData>({
@@ -98,6 +105,9 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
         compressedFile = await compressVideo(file);
       }
       setter(compressedFile);
+      if (type === 'video') {
+        setVideoPreview(URL.createObjectURL(compressedFile));
+      }
       toast({
         title: 'File uploaded',
         description: `${file.name} compressed and ready`,
@@ -108,6 +118,81 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
         description: 'Could not process the file',
         variant: 'destructive',
       });
+    }
+  };
+
+  const startRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: 1280, height: 720 },
+        audio: true
+      });
+      
+      videoStreamRef.current = stream;
+      
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+
+      const mediaRecorder = new MediaRecorder(stream, {
+        mimeType: 'video/webm;codecs=vp8,opus'
+      });
+      
+      mediaRecorderRef.current = mediaRecorder;
+      const chunks: Blob[] = [];
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          chunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = async () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const file = new File([blob], 'recorded-verification.webm', { type: 'video/webm' });
+        
+        try {
+          const compressedFile = await compressVideo(file);
+          setVideoVerification(compressedFile);
+          setVideoPreview(URL.createObjectURL(compressedFile));
+          
+          toast({
+            title: 'Recording saved',
+            description: 'Video verification recorded successfully',
+          });
+        } catch (error) {
+          toast({
+            title: 'Compression failed',
+            description: 'Could not compress the recorded video',
+            variant: 'destructive',
+          });
+        }
+
+        stream.getTracks().forEach(track => track.stop());
+        videoStreamRef.current = null;
+      };
+
+      mediaRecorder.start();
+      setIsRecording(true);
+      setRecordedChunks(chunks);
+
+      toast({
+        title: 'Recording started',
+        description: 'Please show your ID proof to the camera',
+      });
+    } catch (error) {
+      toast({
+        title: 'Camera access denied',
+        description: 'Please allow camera and microphone access',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const stopRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
     }
   };
 
@@ -345,19 +430,91 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="video_verification">Video Verification (Selfie Video)</Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  id="video_verification"
-                  type="file"
-                  accept="video/*"
-                  onChange={(e) => handleFileChange(e, setVideoVerification, 'video')}
-                  className="border-primary/30"
-                />
-                {videoVerification && <CheckCircle className="h-5 w-5 text-primary" />}
-              </div>
+              <Label>Video Verification (Selfie Video)</Label>
+              <Tabs defaultValue="upload" className="w-full">
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="upload">Upload Video</TabsTrigger>
+                  <TabsTrigger value="record">Record Video</TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="upload" className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Input
+                      id="video_upload"
+                      type="file"
+                      accept="video/*"
+                      onChange={(e) => handleFileChange(e, setVideoVerification, 'video')}
+                      className="border-primary/30"
+                    />
+                    {videoVerification && <CheckCircle className="h-5 w-5 text-primary" />}
+                  </div>
+                  {videoPreview && (
+                    <video 
+                      src={videoPreview} 
+                      controls 
+                      className="w-full max-h-48 rounded-md border border-primary/30"
+                    />
+                  )}
+                </TabsContent>
+                
+                <TabsContent value="record" className="space-y-2">
+                  {!isRecording && !videoVerification && (
+                    <Button
+                      type="button"
+                      onClick={startRecording}
+                      className="w-full"
+                      variant="outline"
+                    >
+                      <Video className="mr-2 h-4 w-4" />
+                      Start Recording
+                    </Button>
+                  )}
+                  
+                  {isRecording && (
+                    <>
+                      <video
+                        ref={videoRef}
+                        autoPlay
+                        muted
+                        className="w-full max-h-48 rounded-md border-2 border-primary"
+                      />
+                      <Button
+                        type="button"
+                        onClick={stopRecording}
+                        className="w-full"
+                        variant="destructive"
+                      >
+                        <StopCircle className="mr-2 h-4 w-4" />
+                        Stop Recording
+                      </Button>
+                    </>
+                  )}
+                  
+                  {videoVerification && videoPreview && !isRecording && (
+                    <div className="space-y-2">
+                      <video 
+                        src={videoPreview} 
+                        controls 
+                        className="w-full max-h-48 rounded-md border border-primary/30"
+                      />
+                      <Button
+                        type="button"
+                        onClick={() => {
+                          setVideoVerification(null);
+                          setVideoPreview(null);
+                        }}
+                        variant="outline"
+                        className="w-full"
+                      >
+                        Record Again
+                      </Button>
+                    </div>
+                  )}
+                </TabsContent>
+              </Tabs>
+              
               <p className="text-xs text-muted-foreground">
-                Record a short video holding your ID proof
+                Record a short video holding your ID proof clearly visible
               </p>
             </div>
           </div>
