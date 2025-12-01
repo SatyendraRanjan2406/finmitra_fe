@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { getUHFSScore, getSuggestedProducts } from '@/lib/api';
+import { getUHFSScore, getSuggestedProducts, getUserPurchases } from '@/lib/api';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,9 +35,12 @@ interface UHFSData {
 const Dashboard = () => {
   const [uhfsData, setUhfsData] = useState<UHFSData | null>(null);
   const [suggestedProducts, setSuggestedProducts] = useState<any[] | null>(null);
+  const [userPurchases, setUserPurchases] = useState<any[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [productsLoading, setProductsLoading] = useState(false);
+  const [purchasesLoading, setPurchasesLoading] = useState(false);
   const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
+  const [activePurchasesIndex, setActivePurchasesIndex] = useState(0);
   const { accessToken, logout } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
@@ -61,6 +64,17 @@ const Dashboard = () => {
           setSuggestedProducts([]);
         } finally {
           setProductsLoading(false);
+        }
+        // fetch user purchases
+        try {
+          setPurchasesLoading(true);
+          const purchasesResp = await getUserPurchases(accessToken);
+          setUserPurchases(purchasesResp?.purchases ?? []);
+        } catch (err) {
+          console.error('user purchases error', err);
+          setUserPurchases([]);
+        } finally {
+          setPurchasesLoading(false);
         }
       } catch (error) {
         toast({ title: t('dashboard.error'), description: t('dashboard.loadError'), variant: 'destructive' });
@@ -401,17 +415,153 @@ const Dashboard = () => {
             </div>
 
             <div>
-              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold flex items-center gap-2">
-                <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
-                {t('dashboard.myProducts')}
-              </h2>
-              <Card>
-                <CardContent className="p-8 sm:p-12">
-                  <p className="text-center text-sm sm:text-base text-muted-foreground">
-                    {t('dashboard.noProducts')}
-                  </p>
-                </CardContent>
-              </Card>
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-2">
+                  <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+                  {t('dashboard.myProducts')}
+                </h2>
+                {userPurchases && userPurchases.length > 3 && (
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => navigate('/recommendations?tab=my-products')}
+                    className="gap-2"
+                  >
+                    View More
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
+              {purchasesLoading ? (
+                <p className="text-sm text-muted-foreground">{t('dashboard.loadingProducts') ?? 'Loading your products...'}</p>
+              ) : (
+                <div className="relative">
+                  <div 
+                    className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 sm:-mx-6"
+                    onScroll={(e) => {
+                      const scrollLeft = e.currentTarget.scrollLeft;
+                      const cardWidth = e.currentTarget.scrollWidth / (userPurchases?.slice(0, 3).length || 1);
+                      const index = Math.round(scrollLeft / cardWidth);
+                      setActivePurchasesIndex(index);
+                    }}
+                  >
+                    {(userPurchases && userPurchases.length > 0) ? (
+                      <>
+                        {userPurchases.slice(0, 3).map((purchase) => (
+                          <Card 
+                            key={purchase.id} 
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6"
+                          >
+                            <CardHeader className="pb-4 bg-muted/50">
+                              <div className="flex items-start justify-between">
+                                <div className="flex-1 min-w-0">
+                                  <CardTitle className="text-lg sm:text-xl font-bold leading-tight mb-2 line-clamp-2">
+                                    {purchase.product_details.name}
+                                  </CardTitle>
+                                  <Badge variant="secondary" className="text-xs font-medium">
+                                    {purchase.product_details.category}
+                                  </Badge>
+                                </div>
+                                <Badge className={`${purchase.status === 'ACTIVE' ? 'bg-green-500' : purchase.status === 'INITIATED' ? 'bg-blue-500' : 'bg-gray-500'} ml-2`}>
+                                  {purchase.status}
+                                </Badge>
+                              </div>
+                            </CardHeader>
+                            
+                            <CardContent className="space-y-4 flex-1">
+                              <div className="grid grid-cols-2 gap-3">
+                                <div className="space-y-1">
+                                  <p className="text-xs text-muted-foreground font-medium">Policy No.</p>
+                                  <p className="font-medium text-sm">{purchase.user_product.policy_number}</p>
+                                </div>
+                                <div className="space-y-1">
+                                  <p className="text-xs text-muted-foreground font-medium">Premium</p>
+                                  <p className="font-medium text-sm">
+                                    ₹{purchase.user_product.premium_amount}
+                                    <span className="text-muted-foreground text-xs ml-1">
+                                      /{purchase.user_product.premium_frequency.toLowerCase()}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div className="space-y-1">
+                                  <p className="text-xs text-muted-foreground font-medium">Next Due</p>
+                                  <p className="font-medium text-sm">
+                                    {new Date(purchase.user_product.next_premium_due).toLocaleDateString()}
+                                  </p>
+                                </div>
+                                <div className="space-y-1">
+                                  <p className="text-xs text-muted-foreground font-medium">Maturity Date</p>
+                                  <p className="font-medium text-sm">
+                                    {new Date(purchase.user_product.maturity_date).toLocaleDateString()}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="pt-2">
+                                <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-1">Purpose</p>
+                                <p className="text-sm font-medium">{purchase.product_details.purpose}</p>
+                              </div>
+
+                              <div className="pt-2">
+                                <Button 
+                                  size="sm"
+                                  variant="outline" 
+                                  className="w-full font-semibold"
+                                  onClick={() => navigate(`/product/${encodeURIComponent(purchase.product_details.name)}`)}
+                                >
+                                  View Details
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                        {userPurchases.length > 3 && (
+                          <Card 
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6 cursor-pointer"
+                            onClick={() => navigate('/recommendations?tab=my-products')}
+                          >
+                            <CardContent className="flex flex-col items-center justify-center h-full space-y-6">
+                              <div className="h-24 w-24 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <ArrowRight className="h-12 w-12 text-primary" />
+                              </div>
+                              <div className="text-center space-y-2">
+                                <h3 className="text-2xl font-bold text-foreground">View All Products</h3>
+                                <p className="text-muted-foreground">
+                                  {userPurchases.length} products enrolled
+                                </p>
+                              </div>
+                              <Button size="lg" className="gap-2">
+                                View More
+                                <ArrowRight className="h-4 w-4" />
+                              </Button>
+                            </CardContent>
+                          </Card>
+                        )}
+                      </>
+                    ) : (
+                      <Card className="w-screen mx-4 sm:mx-6">
+                        <CardContent className="p-8">
+                          <p className="text-sm text-muted-foreground text-center">{t('dashboard.noProducts')}</p>
+                        </CardContent>
+                      </Card>
+                    )}
+                  </div>
+                  {userPurchases && userPurchases.length > 1 && (
+                    <div className="flex justify-center gap-2 mt-4">
+                      {[...Array(Math.min(userPurchases.length > 3 ? 4 : 3, userPurchases.length))].map((_, idx) => (
+                        <div 
+                          key={idx}
+                          className={`h-2 rounded-full transition-all duration-300 ${
+                            idx === activePurchasesIndex 
+                              ? 'w-8 bg-primary' 
+                              : 'w-2 bg-muted-foreground/30'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </>
         )}
