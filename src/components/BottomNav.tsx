@@ -8,9 +8,9 @@ export const BottomNav = () => {
   
   const navItems = [
     { path: '/dashboard', label: t('common.home'), icon: Home },
-    { path: '/financial-health', label: t('common.financialHealth'), icon: BarChart3, badge: '65' },
+    { path: '/financial-health', label: t('common.financialHealth'), icon: BarChart3 },
     { path: '/ai-companion', label: t('common.aiCompanion'), icon: MessageSquare, badge: 'New' },
-    { path: '/recommendations', label: t('common.myProducts'), icon: ShoppingBag, badge: '3' },
+    { path: '/recommendations', label: t('common.myProducts'), icon: ShoppingBag },
   ];
 
   return (
