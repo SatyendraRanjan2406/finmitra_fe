@@ -37,6 +37,7 @@ const Dashboard = () => {
   const [suggestedProducts, setSuggestedProducts] = useState<any[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [productsLoading, setProductsLoading] = useState(false);
+  const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
   const { accessToken, logout } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
@@ -229,9 +230,17 @@ const Dashboard = () => {
                 <p className="text-sm text-muted-foreground">{t('dashboard.loadingProducts') ?? 'Loading suggested products...'}</p>
               ) : (
                 <div className="relative">
-                  <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
+                  <div 
+                    className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 sm:-mx-6"
+                    onScroll={(e) => {
+                      const scrollLeft = e.currentTarget.scrollLeft;
+                      const cardWidth = e.currentTarget.scrollWidth / (suggestedProducts?.slice(0, 3).length || 1);
+                      const index = Math.round(scrollLeft / cardWidth);
+                      setActiveCarouselIndex(index);
+                    }}
+                  >
                     {(suggestedProducts && suggestedProducts.length > 0) ? (
-                      suggestedProducts.slice(0, 3).map((p) => {
+                      suggestedProducts.slice(0, 3).map((p, idx) => {
                         const category = p.category || 'Other';
 
                         const CategoryIcon = ({ category }: { category: string }) => {
@@ -282,7 +291,7 @@ const Dashboard = () => {
                         return (
                           <Card 
                             key={p.id} 
-                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 min-w-[300px] sm:min-w-[340px] snap-start flex-shrink-0"
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 w-screen snap-start flex-shrink-0 h-[400px] flex flex-col mx-4 sm:mx-6"
                           >
                             <CardHeader className="pb-4">
                               <div className="flex items-start gap-4">
@@ -342,13 +351,27 @@ const Dashboard = () => {
                         );
                       })
                     ) : (
-                      <Card className="min-w-full">
+                      <Card className="w-screen mx-4 sm:mx-6">
                         <CardContent className="p-8">
                           <p className="text-sm text-muted-foreground text-center">{t('dashboard.noSuggestedProducts') ?? 'No suggested products found.'}</p>
                         </CardContent>
                       </Card>
                     )}
                   </div>
+                  {suggestedProducts && suggestedProducts.length > 1 && (
+                    <div className="flex justify-center gap-2 mt-4">
+                      {suggestedProducts.slice(0, 3).map((_, idx) => (
+                        <div 
+                          key={idx}
+                          className={`h-2 rounded-full transition-all duration-300 ${
+                            idx === activeCarouselIndex 
+                              ? 'w-8 bg-primary' 
+                              : 'w-2 bg-muted-foreground/30'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
