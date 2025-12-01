@@ -299,6 +299,23 @@ export const getProductByName = async (token: string, productName: string) => {
   return response.json();
 };
 
+export const initiatePurchase = async (token: string, formData: FormData) => {
+  const response = await fetch(`${BASE_URL}finance/purchase/initiate/`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({ detail: 'Failed to initiate purchase' }));
+    throw err;
+  }
+
+  return response.json();
+};
+
 // GET endpoints to fetch existing questionnaire data for pre-population
 const safeGet = async (url: string, token: string) => {
   const response = await fetch(url, {
