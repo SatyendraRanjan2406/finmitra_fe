@@ -208,16 +208,30 @@ const Dashboard = () => {
             </Card>
 
             <div>
-              <h2 className="mb-3 sm:mb-4 text-xl sm:text-2xl font-semibold flex items-center gap-2">
-                <Wallet className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
-                {t('dashboard.recommendedProducts')}
-              </h2>
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-2">
+                  <Wallet className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+                  {t('dashboard.recommendedProducts')}
+                </h2>
+                {suggestedProducts && suggestedProducts.length > 3 && (
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => navigate('/recommendations')}
+                    className="gap-2"
+                  >
+                    Show More
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
               {productsLoading ? (
                 <p className="text-sm text-muted-foreground">{t('dashboard.loadingProducts') ?? 'Loading suggested products...'}</p>
               ) : (
-                <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                  {(suggestedProducts && suggestedProducts.length > 0) ? (
-                      suggestedProducts.map((p) => {
+                <div className="relative">
+                  <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
+                    {(suggestedProducts && suggestedProducts.length > 0) ? (
+                      suggestedProducts.slice(0, 3).map((p) => {
                         const category = p.category || 'Other';
 
                         const CategoryIcon = ({ category }: { category: string }) => {
@@ -268,7 +282,7 @@ const Dashboard = () => {
                         return (
                           <Card 
                             key={p.id} 
-                            className="group hover:shadow-xl hover:scale-[1.02] transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80"
+                            className="group hover:shadow-xl transition-all duration-300 border-border/50 hover:border-primary/50 overflow-hidden bg-gradient-to-br from-card to-card/80 min-w-[300px] sm:min-w-[340px] snap-start flex-shrink-0"
                           >
                             <CardHeader className="pb-4">
                               <div className="flex items-start gap-4">
@@ -328,12 +342,13 @@ const Dashboard = () => {
                         );
                       })
                     ) : (
-                    <Card>
-                      <CardContent className="p-8">
-                        <p className="text-sm text-muted-foreground text-center">{t('dashboard.noSuggestedProducts') ?? 'No suggested products found.'}</p>
-                      </CardContent>
-                    </Card>
-                  )}
+                      <Card className="min-w-full">
+                        <CardContent className="p-8">
+                          <p className="text-sm text-muted-foreground text-center">{t('dashboard.noSuggestedProducts') ?? 'No suggested products found.'}</p>
+                        </CardContent>
+                      </Card>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
