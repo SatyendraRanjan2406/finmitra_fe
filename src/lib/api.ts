@@ -468,7 +468,7 @@ export const sendVoiceMessage = async (
   formData.append('audio', audioBlob, 'recording.wav');
   formData.append('language', language);
 
-  const response = await authenticatedFetch(`${BASE_URL}aichat/voice/ask/`, {
+  const response = await authenticatedFetch(`${BASE_URL}aichat/voice/ask`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${token}`,
