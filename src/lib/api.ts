@@ -468,7 +468,7 @@ export const sendVoiceMessage = async (
   formData.append('audio', audioBlob, 'recording.wav');
   formData.append('language', language);
 
-  const response = await authenticatedFetch(`${BASE_URL}aichat/voice/ask`, {
+  const response = await authenticatedFetch(`${BASE_URL}aichat/voice/ask/`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -482,15 +482,28 @@ export const sendVoiceMessage = async (
 
   const contentType = response.headers.get('content-type') || '';
   
-  // If response is audio, create a blob URL for playback
-  if (contentType.includes('audio/')) {
+  // If response is audio (check content-type or clone and peek at bytes)
+  if (contentType.includes('audio/') || contentType.includes('mpeg')) {
     const audioResponseBlob = await response.blob();
     const audioUrl = URL.createObjectURL(audioResponseBlob);
     return { audioUrl };
   }
   
+  // Clone response to check if it's binary audio (ID3 = MP3 header)
+  const clonedResponse = response.clone();
+  const arrayBuffer = await clonedResponse.arrayBuffer();
+  const firstBytes = new Uint8Array(arrayBuffer.slice(0, 3));
+  const isMP3 = firstBytes[0] === 0x49 && firstBytes[1] === 0x44 && firstBytes[2] === 0x33; // "ID3"
+  
+  if (isMP3) {
+    const audioResponseBlob = new Blob([arrayBuffer], { type: 'audio/mpeg' });
+    const audioUrl = URL.createObjectURL(audioResponseBlob);
+    return { audioUrl };
+  }
+  
   // Otherwise parse as JSON (text response or error)
-  return response.json();
+  const text = new TextDecoder().decode(arrayBuffer);
+  return JSON.parse(text);
 };
 
 // Training API endpoints
