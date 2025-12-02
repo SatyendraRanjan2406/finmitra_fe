@@ -451,11 +451,19 @@ export const sendAIChatMessage = async (
 };
 
 // Voice Chat API
+export interface VoiceResponse {
+  audioUrl?: string;
+  text?: string;
+  transcribed_text?: string;
+  warning?: string;
+  error?: string;
+}
+
 export const sendVoiceMessage = async (
   token: string,
   audioBlob: Blob,
   language: string = 'en-IN'
-) => {
+): Promise<VoiceResponse> => {
   const formData = new FormData();
   formData.append('audio', audioBlob, 'recording.wav');
   formData.append('language', language);
@@ -472,6 +480,16 @@ export const sendVoiceMessage = async (
     throw new Error('Failed to send voice message');
   }
 
+  const contentType = response.headers.get('content-type') || '';
+  
+  // If response is audio, create a blob URL for playback
+  if (contentType.includes('audio/')) {
+    const audioResponseBlob = await response.blob();
+    const audioUrl = URL.createObjectURL(audioResponseBlob);
+    return { audioUrl };
+  }
+  
+  // Otherwise parse as JSON (text response or error)
   return response.json();
 };
 
