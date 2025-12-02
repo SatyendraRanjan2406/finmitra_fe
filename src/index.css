@@ -2,88 +2,118 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* FinMitra Design System
+   Color Palette:
+   - Primary (Deep Navy-Blue): #234E70
+   - Secondary (Teal-Green): #006838
+   - Background (Light Grey): #F7F8FA
+   - Surface (White): #FFFFFF
+   - Accent (Bright Teal): #00BFAE
+   - Support (Soft Blue): #5A7BAE
+   - Text (Dark Charcoal): #1E2328
+   - Warm (Sand): #F4E9DF
 */
 
 @layer base {
   :root {
-    --background: 40 20% 97%;
-    --foreground: 30 15% 20%;
+    /* Light Grey background */
+    --background: 220 23% 98%;
+    /* Dark Charcoal text */
+    --foreground: 216 12% 14%;
 
+    /* White surface */
     --card: 0 0% 100%;
-    --card-foreground: 30 15% 20%;
+    --card-foreground: 216 12% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 30 15% 20%;
+    --popover-foreground: 216 12% 14%;
 
-    --primary: 200 60% 45%;
+    /* Deep Navy-Blue primary */
+    --primary: 207 52% 29%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 35 40% 60%;
-    --secondary-foreground: 30 15% 20%;
+    /* Teal-Green secondary */
+    --secondary: 152 100% 20%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 40 15% 92%;
-    --muted-foreground: 30 10% 45%;
+    /* Muted with warm undertone */
+    --muted: 220 14% 94%;
+    --muted-foreground: 216 8% 45%;
 
-    --accent: 180 35% 50%;
+    /* Bright Teal accent */
+    --accent: 174 100% 37%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 15% 85%;
-    --input: 40 15% 85%;
-    --ring: 200 60% 45%;
+    /* Soft Blue for borders/support */
+    --border: 218 20% 88%;
+    --input: 218 20% 88%;
+    --ring: 174 100% 37%;
+
+    /* Warm Sand */
+    --warm: 29 49% 91%;
+
+    /* Soft Blue support */
+    --support: 218 33% 52%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 40 25% 96%;
-    --sidebar-foreground: 30 15% 20%;
-    --sidebar-primary: 200 60% 45%;
+    --sidebar-background: 220 23% 97%;
+    --sidebar-foreground: 216 12% 14%;
+    --sidebar-primary: 207 52% 29%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 35 30% 90%;
-    --sidebar-accent-foreground: 30 15% 20%;
-    --sidebar-border: 40 15% 85%;
-    --sidebar-ring: 200 60% 45%;
+    --sidebar-accent: 174 100% 37%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 218 20% 88%;
+    --sidebar-ring: 174 100% 37%;
   }
 
   .dark {
-    --background: 30 20% 10%;
-    --foreground: 40 15% 90%;
+    /* Dark Charcoal background */
+    --background: 216 12% 10%;
+    --foreground: 220 20% 95%;
 
-    --card: 30 18% 14%;
-    --card-foreground: 40 15% 90%;
+    --card: 216 12% 14%;
+    --card-foreground: 220 20% 95%;
 
-    --popover: 30 18% 14%;
-    --popover-foreground: 40 15% 90%;
+    --popover: 216 12% 14%;
+    --popover-foreground: 220 20% 95%;
 
-    --primary: 200 60% 50%;
+    /* Lighter Navy-Blue for dark mode */
+    --primary: 207 52% 45%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 35 35% 40%;
-    --secondary-foreground: 40 15% 90%;
+    /* Brighter Teal-Green for dark mode */
+    --secondary: 152 80% 35%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 30 15% 20%;
-    --muted-foreground: 40 10% 60%;
+    --muted: 216 12% 20%;
+    --muted-foreground: 220 10% 60%;
 
-    --accent: 180 35% 45%;
+    /* Bright Teal accent */
+    --accent: 174 100% 42%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 60% 45%;
-    --destructive-foreground: 40 15% 90%;
+    --destructive-foreground: 220 20% 95%;
 
-    --border: 30 15% 22%;
-    --input: 30 15% 22%;
-    --ring: 200 60% 50%;
-    --sidebar-background: 30 18% 12%;
-    --sidebar-foreground: 40 15% 90%;
-    --sidebar-primary: 200 60% 50%;
+    --border: 216 12% 22%;
+    --input: 216 12% 22%;
+    --ring: 174 100% 42%;
+
+    --warm: 29 30% 20%;
+    --support: 218 33% 60%;
+
+    --sidebar-background: 216 12% 12%;
+    --sidebar-foreground: 220 20% 95%;
+    --sidebar-primary: 207 52% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 30 15% 20%;
-    --sidebar-accent-foreground: 40 15% 90%;
-    --sidebar-border: 30 15% 22%;
-    --sidebar-ring: 200 60% 50%;
+    --sidebar-accent: 174 100% 42%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 216 12% 22%;
+    --sidebar-ring: 174 100% 42%;
   }
 }
 
