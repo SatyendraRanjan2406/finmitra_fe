@@ -3,7 +3,7 @@ import { BottomNav } from '@/components/BottomNav';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Send, Bot, User, Loader2, Mic, Square } from 'lucide-react';
+import { Send, Bot, User, Loader2, Mic, Square, Volume2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { initAIChatSession, sendAIChatMessage, sendVoiceMessage } from '@/lib/api';
 import { useToast } from '@/hooks/use-toast';
@@ -15,6 +15,7 @@ interface Message {
   role: 'user' | 'assistant';
   content: string;
   created_at?: string;
+  audioUrl?: string;
 }
 
 // Language code mapping for voice API
@@ -132,12 +133,26 @@ const AICompanion = () => {
           });
         }
         
-        // Add assistant response
-        if (response.assistant_message || response.response) {
+        // Add assistant response - either audio or text
+        if (response.audioUrl) {
+          // Audio response from Polly
           setMessages(prev => [...prev, { 
             role: 'assistant', 
-            content: response.assistant_message?.content || response.response || response.text 
+            content: '🔊 Voice response',
+            audioUrl: response.audioUrl
           }]);
+        } else if (response.text) {
+          // Text fallback when Polly fails
+          setMessages(prev => [...prev, { 
+            role: 'assistant', 
+            content: response.text
+          }]);
+          if (response.warning) {
+            toast({
+              title: 'Voice unavailable',
+              description: 'Text response shown instead.',
+            });
+          }
         }
       } catch (error) {
         console.error('Failed to send voice message:', error);
@@ -200,6 +215,17 @@ const AICompanion = () => {
             <Card className={`max-w-[80%] ${message.role === 'user' ? 'bg-primary text-primary-foreground' : ''}`}>
               <CardContent className="p-3 sm:p-4">
                 <p className="text-sm sm:text-base whitespace-pre-wrap">{message.content}</p>
+                {message.audioUrl && (
+                  <div className="mt-2 flex items-center gap-2">
+                    <Volume2 className="h-4 w-4 text-primary" />
+                    <audio 
+                      controls 
+                      src={message.audioUrl} 
+                      className="h-8 w-full max-w-[200px]"
+                      autoPlay
+                    />
+                  </div>
+                )}
               </CardContent>
             </Card>
             {message.role === 'user' && (
