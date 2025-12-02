@@ -450,6 +450,31 @@ export const sendAIChatMessage = async (
   return response.json();
 };
 
+// Voice Chat API
+export const sendVoiceMessage = async (
+  token: string,
+  audioBlob: Blob,
+  language: string = 'en-IN'
+) => {
+  const formData = new FormData();
+  formData.append('audio', audioBlob, 'recording.wav');
+  formData.append('language', language);
+
+  const response = await authenticatedFetch(`${BASE_URL}aichat/voice/ask`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to send voice message');
+  }
+
+  return response.json();
+};
+
 // Training API endpoints
 export const getTrainingSections = async (token: string) => {
   const response = await authenticatedFetch(`${BASE_URL}training/sections/`, {
