@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { BottomNav } from '@/components/BottomNav';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Send, Bot, User, Loader2 } from 'lucide-react';
+import { Send, Bot, User, Loader2, Mic, Square } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { initAIChatSession, sendAIChatMessage } from '@/lib/api';
+import { initAIChatSession, sendAIChatMessage, sendVoiceMessage } from '@/lib/api';
 import { useToast } from '@/hooks/use-toast';
+import { useVoiceRecorder } from '@/hooks/useVoiceRecorder';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface Message {
   id?: number;
@@ -15,14 +17,29 @@ interface Message {
   created_at?: string;
 }
 
+// Language code mapping for voice API
+const languageCodeMap: Record<string, string> = {
+  'en': 'en-IN',
+  'hi': 'hi-IN',
+  'ta': 'ta-IN',
+  'te': 'te-IN',
+  'bn': 'bn-IN',
+  'ml': 'ml-IN',
+  'pa': 'pa-IN',
+  'gu': 'gu-IN',
+  'mr': 'mr-IN',
+};
+
 const AICompanion = () => {
   const { accessToken } = useAuth();
   const { toast } = useToast();
+  const { currentLanguage } = useLanguage();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isInitializing, setIsInitializing] = useState(true);
+  const { isRecording, startRecording, stopRecording, recordingTime } = useVoiceRecorder();
 
   useEffect(() => {
     const initSession = async () => {
@@ -83,6 +100,75 @@ const AICompanion = () => {
     }
   };
 
+  const handleVoiceRecord = async () => {
+    if (isRecording) {
+      // Stop recording and send
+      const audioBlob = await stopRecording();
+      if (!audioBlob || !accessToken) return;
+      
+      setIsLoading(true);
+      const userMessage: Message = { role: 'user', content: '🎤 Voice message sent...' };
+      setMessages(prev => [...prev, userMessage]);
+      
+      try {
+        const language = languageCodeMap[currentLanguage] || 'en-IN';
+        const response = await sendVoiceMessage(accessToken, audioBlob, language);
+        
+        // Update with transcribed text if available
+        if (response.transcribed_text) {
+          setMessages(prev => {
+            const updated = [...prev];
+            let lastUserIdx = -1;
+            for (let i = updated.length - 1; i >= 0; i--) {
+              if (updated[i].role === 'user') {
+                lastUserIdx = i;
+                break;
+              }
+            }
+            if (lastUserIdx !== -1) {
+              updated[lastUserIdx] = { ...updated[lastUserIdx], content: `🎤 "${response.transcribed_text}"` };
+            }
+            return updated;
+          });
+        }
+        
+        // Add assistant response
+        if (response.assistant_message || response.response) {
+          setMessages(prev => [...prev, { 
+            role: 'assistant', 
+            content: response.assistant_message?.content || response.response || response.text 
+          }]);
+        }
+      } catch (error) {
+        console.error('Failed to send voice message:', error);
+        toast({
+          title: 'Error',
+          description: 'Failed to send voice message. Please try again.',
+          variant: 'destructive',
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    } else {
+      // Start recording
+      try {
+        await startRecording();
+      } catch (error) {
+        toast({
+          title: 'Microphone Access Required',
+          description: 'Please allow microphone access to use voice recording.',
+          variant: 'destructive',
+        });
+      }
+    }
+  };
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
   if (isInitializing) {
     return (
       <div className="flex flex-col h-screen bg-background items-center justify-center">
@@ -139,26 +225,48 @@ const AICompanion = () => {
 
       <div className="fixed bottom-16 sm:bottom-20 left-0 right-0 border-t bg-background p-4">
         <div className="mx-auto max-w-4xl flex gap-2">
-          <Input
-            placeholder="Ask me anything about your finances..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && !isLoading && handleSend()}
-            disabled={isLoading}
-            className="h-11 sm:h-12"
-          />
+          {isRecording ? (
+            <div className="flex-1 flex items-center justify-center gap-3 h-11 sm:h-12 bg-destructive/10 rounded-md px-4">
+              <div className="w-3 h-3 bg-destructive rounded-full animate-pulse" />
+              <span className="text-sm font-medium text-destructive">Recording {formatTime(recordingTime)}</span>
+            </div>
+          ) : (
+            <Input
+              placeholder="Ask me anything about your finances..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && !isLoading && handleSend()}
+              disabled={isLoading}
+              className="h-11 sm:h-12"
+            />
+          )}
           <Button 
-            onClick={handleSend} 
+            onClick={handleVoiceRecord}
             size="icon" 
+            variant={isRecording ? "destructive" : "outline"}
             className="h-11 w-11 sm:h-12 sm:w-12 shrink-0"
-            disabled={isLoading || !input.trim()}
+            disabled={isLoading}
           >
-            {isLoading ? (
-              <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
+            {isRecording ? (
+              <Square className="h-4 w-4 sm:h-5 sm:w-5" />
             ) : (
-              <Send className="h-4 w-4 sm:h-5 sm:w-5" />
+              <Mic className="h-4 w-4 sm:h-5 sm:w-5" />
             )}
           </Button>
+          {!isRecording && (
+            <Button 
+              onClick={handleSend} 
+              size="icon" 
+              className="h-11 w-11 sm:h-12 sm:w-12 shrink-0"
+              disabled={isLoading || !input.trim()}
+            >
+              {isLoading ? (
+                <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
+              ) : (
+                <Send className="h-4 w-4 sm:h-5 sm:w-5" />
+              )}
+            </Button>
+          )}
         </div>
       </div>
 
