@@ -1,24 +1,18 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { 
-  TrendingUp, Wallet, Shield, BookOpen, ArrowRight, 
-  CheckCircle2, Users, Globe, PiggyBank, CreditCard,
-  FileText, Award, Star, Quote, Sparkles, ChevronRight,
-  Target, BarChart3, Lock, Zap
+  ArrowRight, CheckCircle2, Car, Tractor, Heart,
+  Target, CreditCard, BarChart3, Shield, Smartphone,
+  Eye, Users, Globe, Lock, Sparkles, Play
 } from 'lucide-react';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import deliveryWorker from '@/assets/delivery-worker.jpg';
-import autoDriver from '@/assets/auto-driver.jpg';
-import gigWorkersHero from '@/assets/gig-workers-hero.jpg';
+import finmitraLogo from '@/assets/finmitra-logo.png';
 
 const Index = () => {
   const navigate = useNavigate();
   const { isAuthenticated, needsQuestionnaire } = useAuth();
-  const { t } = useTranslation();
 
   const handleGetStarted = () => {
     if (isAuthenticated) {
@@ -32,96 +26,80 @@ const Index = () => {
     }
   };
 
-  const features = [
+  const audiences = [
     {
-      icon: TrendingUp,
-      title: t('landing.features.healthScore'),
-      description: t('landing.features.healthScoreDesc'),
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50'
+      icon: Car,
+      title: "For Gig Workers & Daily Earners",
+      description: "If you're a driver, delivery partner, daily-wage worker or freelance service provider — track what you earn, save for rainy days, and access small loans when you need a little extra.",
+      gradient: "from-emerald-500 to-teal-600"
     },
     {
-      icon: Wallet,
-      title: t('landing.features.products'),
-      description: t('landing.features.productsDesc'),
-      color: 'text-green-600',
-      bgColor: 'bg-green-50'
+      icon: Tractor,
+      title: "For Farmers & Rural Earners",
+      description: "No formal salary, unstable income, seasonal work? FinMitra adapts — help with savings even in lean months, crop-cycle–friendly loans, and financial tools that speak your language and match your rhythm.",
+      gradient: "from-amber-500 to-orange-600"
+    },
+    {
+      icon: Heart,
+      title: "For Retired Folks & Seniors",
+      description: "Pension, savings, health needs — FinMitra helps you manage expenses, build a safety net for yourself and your family, and plan for unexpected times — without complexity or jargon.",
+      gradient: "from-rose-500 to-pink-600"
+    }
+  ];
+
+  const features = [
+    {
+      icon: Target,
+      title: "Goal-based saving and micro-investments",
+      description: "Even small contributions add up over time."
+    },
+    {
+      icon: CreditCard,
+      title: "Micro-loans & flexible credit",
+      description: "Get support when you need it, without heavy paperwork."
+    },
+    {
+      icon: BarChart3,
+      title: "Expense & income tracking made simple",
+      description: "See what's coming in and going out, so you stay in control."
     },
     {
       icon: Shield,
-      title: t('landing.features.protection'),
-      description: t('landing.features.protectionDesc'),
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50'
+      title: "Family security & basic insurance options",
+      description: "Peace of mind for you and those you care about."
     },
     {
-      icon: BookOpen,
-      title: t('landing.features.literacy'),
-      description: t('landing.features.literacyDesc'),
-      color: 'text-orange-600',
-      bgColor: 'bg-orange-50'
+      icon: Smartphone,
+      title: "Mobile-first, easy interface",
+      description: "Use your phone, no bank-branch visits, no complicated forms."
     }
   ];
 
-  const benefits = [
-    { icon: Target, text: t('landing.benefits.personalized') },
-    { icon: Lock, text: t('landing.benefits.secure') },
-    { icon: Zap, text: t('landing.benefits.instant') },
-    { icon: Award, text: t('landing.benefits.trusted') }
+  const reasons = [
+    { icon: Users, text: "Built for everyday people — not just high-net-worth investors." },
+    { icon: Sparkles, text: "No big money needed — start with what you can spare." },
+    { icon: Globe, text: "Language-friendly & easy to use — even if you're new to digital finance." },
+    { icon: Eye, text: "Transparent, honest and trustworthy — no hidden fees or fine print." },
+    { icon: Lock, text: "Works around your life — for irregular incomes, seasonal earnings, or fixed pension." }
   ];
 
-  const howItWorks = [
-    { step: '1', title: t('landing.howItWorks.step1Title'), description: t('landing.howItWorks.step1Desc') },
-    { step: '2', title: t('landing.howItWorks.step2Title'), description: t('landing.howItWorks.step2Desc') },
-    { step: '3', title: t('landing.howItWorks.step3Title'), description: t('landing.howItWorks.step3Desc') },
-    { step: '4', title: t('landing.howItWorks.step4Title'), description: t('landing.howItWorks.step4Desc') }
-  ];
-
-  const testimonials = [
-    {
-      name: t('landing.testimonials.testimonial1Name'),
-      role: t('landing.testimonials.testimonial1Role'),
-      content: t('landing.testimonials.testimonial1Content'),
-      rating: 5,
-      image: deliveryWorker
-    },
-    {
-      name: t('landing.testimonials.testimonial2Name'),
-      role: t('landing.testimonials.testimonial2Role'),
-      content: t('landing.testimonials.testimonial2Content'),
-      rating: 5,
-      image: autoDriver
-    },
-    {
-      name: t('landing.testimonials.testimonial3Name'),
-      role: t('landing.testimonials.testimonial3Role'),
-      content: t('landing.testimonials.testimonial3Content'),
-      rating: 5,
-      image: deliveryWorker
-    }
-  ];
-
-  const stats = [
-    { value: '50K+', label: t('landing.stats.users') },
-    { value: '₹100Cr+', label: t('landing.stats.disbursed') },
-    { value: '98%', label: t('landing.stats.satisfaction') },
-    { value: '24/7', label: t('landing.stats.support') }
+  const steps = [
+    { number: "1", title: "Install the app & sign up", description: "Quick, digital and easy." },
+    { number: "2", title: "Tell us what you earn and what you need", description: "Savings, loan, security or growth." },
+    { number: "3", title: "Start saving, borrowing, tracking or investing", description: "Manage everything from one app." }
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2">
-              <Wallet className="h-8 w-8 text-primary" />
-              <span className="font-display font-bold text-xl sm:text-2xl">FinGig</span>
-            </div>
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between h-16 sm:h-20">
+            <img src={finmitraLogo} alt="FinMitra" className="h-10 sm:h-12 w-auto" />
+            <div className="flex items-center gap-3 sm:gap-4">
               <LanguageSelector />
-              <Button onClick={handleGetStarted} size="sm">
-                {isAuthenticated ? t('common.continue') : t('common.getStarted')}
+              <Button onClick={handleGetStarted} className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                Get Started
               </Button>
             </div>
           </div>
@@ -129,313 +107,204 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5" />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 sm:space-y-8">
-              <Badge className="bg-primary/10 text-primary hover:bg-primary/20 border-0">
-                <Sparkles className="h-3 w-3 mr-1" />
-                {t('landing.hero.badge')}
-              </Badge>
-              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight text-foreground">
-                {t('landing.hero.title')}
-              </h1>
-              <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                {t('landing.hero.subtitle')}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button onClick={handleGetStarted} size="lg" className="text-base sm:text-lg h-12 sm:h-14">
-                  {t('common.getStarted')}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button variant="outline" size="lg" className="text-base sm:text-lg h-12 sm:h-14">
-                  <Globe className="mr-2 h-5 w-5" />
-                  {t('landing.hero.learnMore')}
-                </Button>
-              </div>
-              <div className="flex items-center gap-6 pt-4">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <benefit.icon className="h-5 w-5 text-primary" />
-                    <span className="text-sm font-medium">{benefit.text}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img src={gigWorkersHero} alt="Gig Workers" className="w-full h-auto" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              </div>
-              <div className="absolute -bottom-6 -left-6 bg-card p-4 rounded-xl shadow-xl border border-border">
-                <div className="flex items-center gap-3">
-                  <div className="bg-green-100 p-3 rounded-full">
-                    <CheckCircle2 className="h-6 w-6 text-green-600" />
-                  </div>
-                  <div>
-                    <p className="font-semibold">{t('landing.hero.verifiedUsers')}</p>
-                    <p className="text-sm text-muted-foreground">{t('landing.hero.trustedPlatform')}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-12 border-y border-border bg-muted/30">
+      <section className="pt-28 sm:pt-36 pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <p className="font-display font-bold text-3xl sm:text-4xl text-primary mb-2">{stat.value}</p>
-                <p className="text-sm sm:text-base text-muted-foreground">{stat.label}</p>
-              </div>
-            ))}
+          <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight text-slate-900">
+              Your money. Your life.{' '}
+              <span className="text-emerald-600">Made simple.</span>
+            </h1>
+            <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              No matter how you earn — on the road, on the farm, or after retirement — FinMitra is your friendly partner to manage money, grow savings, and stay secure.
+            </p>
+            <p className="text-base sm:text-lg text-slate-500 font-medium">
+              Simple tools. Real choices. A secure tomorrow.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <Button 
+                onClick={handleGetStarted} 
+                size="lg" 
+                className="bg-emerald-600 hover:bg-emerald-700 text-white text-lg h-14 px-8 shadow-lg shadow-emerald-200"
+              >
+                Get Started — It's Free
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="text-lg h-14 px-8 border-slate-300 text-slate-700 hover:bg-slate-50"
+              >
+                <Play className="mr-2 h-5 w-5" />
+                See How It Works
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-16 sm:py-24">
+      {/* Who This Is For */}
+      <section className="py-16 sm:py-24 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
-            <Badge className="mb-4 bg-secondary/10 text-secondary hover:bg-secondary/20 border-0">
-              {t('landing.features.badge')}
-            </Badge>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
-              {t('landing.features.title')}
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mb-4">
+              Who This Is For
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t('landing.features.description')}
-            </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/20">
-                <CardContent className="p-6 space-y-4">
-                  <div className={`${feature.bgColor} w-14 h-14 rounded-xl flex items-center justify-center`}>
-                    <feature.icon className={`h-7 w-7 ${feature.color}`} />
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            {audiences.map((audience, index) => (
+              <Card key={index} className="group border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className={`bg-gradient-to-br ${audience.gradient} p-6 text-white`}>
+                    <audience.icon className="h-12 w-12 mb-4" />
+                    <h3 className="font-display font-bold text-xl sm:text-2xl">{audience.title}</h3>
                   </div>
-                  <h3 className="font-display font-semibold text-xl">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                  <Button variant="ghost" size="sm" className="group-hover:translate-x-1 transition-transform">
-                    {t('landing.features.explore')}
-                    <ChevronRight className="ml-1 h-4 w-4" />
-                  </Button>
+                  <div className="p-6">
+                    <p className="text-slate-600 leading-relaxed">{audience.description}</p>
+                  </div>
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What You Get */}
+      <section className="py-16 sm:py-24 bg-slate-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mb-4">
+              What You Get — Everyday Tools That Work
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            {features.map((feature, index) => (
+              <div key={index} className="flex gap-4 p-6 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
+                    <feature.icon className="h-6 w-6 text-emerald-600" />
+                  </div>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-slate-900 mb-1">{feature.title}</h3>
+                  <p className="text-slate-600 text-sm">{feature.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose FinMitra */}
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12 sm:mb-16">
+              <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mb-4">
+                Why Choose FinMitra
+              </h2>
+            </div>
+            <div className="space-y-4">
+              {reasons.map((reason, index) => (
+                <div key={index} className="flex items-start gap-4 p-5 bg-slate-50 rounded-xl hover:bg-emerald-50 transition-colors">
+                  <div className="flex-shrink-0">
+                    <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center">
+                      <reason.icon className="h-5 w-5 text-white" />
+                    </div>
+                  </div>
+                  <p className="text-slate-700 text-lg leading-relaxed pt-1">{reason.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* How It Works */}
-      <section className="py-16 sm:py-24 bg-muted/30">
+      <section className="py-16 sm:py-24 bg-gradient-to-br from-emerald-600 to-teal-700 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
-            <Badge className="mb-4 bg-accent/10 text-accent hover:bg-accent/20 border-0">
-              {t('landing.howItWorks.badge')}
-            </Badge>
             <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
-              {t('landing.howItWorks.title')}
+              How It Works — In 3 Simple Steps
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t('landing.howItWorks.description')}
-            </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {howItWorks.map((item, index) => (
-              <div key={index} className="relative">
-                <div className="bg-card border-2 border-border rounded-2xl p-6 space-y-4 h-full">
-                  <div className="bg-primary text-primary-foreground w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">
-                    {item.step}
-                  </div>
-                  <h3 className="font-display font-semibold text-xl">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.description}</p>
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {steps.map((step, index) => (
+              <div key={index} className="text-center">
+                <div className="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center mx-auto mb-6">
+                  <span className="font-display font-bold text-3xl">{step.number}</span>
                 </div>
-                {index < howItWorks.length - 1 && (
-                  <ArrowRight className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2 text-muted-foreground" />
+                <h3 className="font-semibold text-xl mb-2">{step.title}</h3>
+                <p className="text-emerald-100">{step.description}</p>
+                {index < steps.length - 1 && (
+                  <ArrowRight className="hidden md:block absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 h-6 w-6 text-white/50" />
                 )}
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Schemes Section */}
-      <section className="py-16 sm:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-16">
-            <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20 border-0">
-              {t('landing.schemes.badge')}
-            </Badge>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
-              {t('landing.schemes.title')}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t('landing.schemes.description')}
+          <div className="text-center mt-12 sm:mt-16">
+            <p className="text-xl sm:text-2xl font-medium mb-8 text-emerald-100">
+              "One app. Your money. Your future."
             </p>
-          </div>
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* India Schemes */}
-            <Card className="border-2">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="bg-orange-100 p-3 rounded-full">
-                    <Globe className="h-6 w-6 text-orange-600" />
-                  </div>
-                  <h3 className="font-display font-bold text-2xl">{t('landing.schemes.india.title')}</h3>
-                </div>
-                <ul className="space-y-4">
-                  {[1, 2, 3, 4].map((num) => (
-                    <li key={num} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <div>
-                        <p className="font-semibold">{t(`landing.schemes.india.scheme${num}Title`)}</p>
-                        <p className="text-sm text-muted-foreground">{t(`landing.schemes.india.scheme${num}Desc`)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-
-            {/* UK Schemes */}
-            <Card className="border-2">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="bg-blue-100 p-3 rounded-full">
-                    <Globe className="h-6 w-6 text-blue-600" />
-                  </div>
-                  <h3 className="font-display font-bold text-2xl">{t('landing.schemes.uk.title')}</h3>
-                </div>
-                <ul className="space-y-4">
-                  {[1, 2, 3, 4].map((num) => (
-                    <li key={num} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <div>
-                        <p className="font-semibold">{t(`landing.schemes.uk.scheme${num}Title`)}</p>
-                        <p className="text-sm text-muted-foreground">{t(`landing.schemes.uk.scheme${num}Desc`)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+            <Button 
+              onClick={handleGetStarted} 
+              size="lg" 
+              className="bg-white text-emerald-700 hover:bg-emerald-50 text-lg h-14 px-10 shadow-xl"
+            >
+              Get Started
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 sm:py-24 bg-muted/30">
+      {/* Our Promise */}
+      <section className="py-16 sm:py-24 bg-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-16">
-            <Badge className="mb-4 bg-secondary/10 text-secondary hover:bg-secondary/20 border-0">
-              {t('landing.testimonials.badge')}
-            </Badge>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
-              {t('landing.testimonials.title')}
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mb-8">
+              Our Promise
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t('landing.testimonials.description')}
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="relative overflow-hidden">
-                <CardContent className="p-6 space-y-4">
-                  <Quote className="h-10 w-10 text-primary/20" />
-                  <p className="text-muted-foreground italic">{testimonial.content}</p>
-                  <div className="flex gap-1">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-3 pt-4 border-t">
-                    <img src={testimonial.image} alt={testimonial.name} className="w-12 h-12 rounded-full object-cover" />
-                    <div>
-                      <p className="font-semibold">{testimonial.name}</p>
-                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+            <div className="bg-gradient-to-br from-slate-50 to-emerald-50 rounded-3xl p-8 sm:p-12 border border-emerald-100">
+              <p className="text-lg sm:text-xl text-slate-700 leading-relaxed">
+                At FinMitra, we believe financial tools should be for everyone — not just the rich.
+                Whether you earn daily wages, harvest crops, or depend on a pension — we're here to help you build security, grow savings, and plan for tomorrow — with{' '}
+                <span className="font-semibold text-emerald-700">clarity, honesty, and ease.</span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 sm:py-24">
+      {/* Final CTA */}
+      <section className="py-16 sm:py-20 bg-slate-900">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="bg-gradient-to-br from-primary to-accent text-primary-foreground border-0 overflow-hidden relative">
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yIDItNCAyLTR2LTRjMC0yLTItMi0yLTJoLTRjLTIgMC0yIDItMiAydjRjMCAyIDIgNCAyIDRoNHptMCAwIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-30" />
-            <CardContent className="p-8 sm:p-12 relative">
-              <div className="max-w-3xl mx-auto text-center space-y-6">
-                <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl">
-                  {t('landing.cta.title')}
-                </h2>
-                <p className="text-lg sm:text-xl opacity-90">
-                  {t('landing.cta.description')}
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                  <Button onClick={handleGetStarted} size="lg" variant="secondary" className="text-base sm:text-lg h-12 sm:h-14">
-                    {t('common.getStarted')}
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                  <Button size="lg" variant="outline" className="text-base sm:text-lg h-12 sm:h-14 bg-white/10 hover:bg-white/20 text-white border-white/30">
-                    <Users className="mr-2 h-5 w-5" />
-                    {t('landing.cta.contactUs')}
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white mb-6">
+              Ready to take control of your finances?
+            </h2>
+            <Button 
+              onClick={handleGetStarted} 
+              size="lg" 
+              className="bg-emerald-600 hover:bg-emerald-500 text-white text-lg h-14 px-10"
+            >
+              Get Started — It's Free
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border py-12 bg-muted/30">
+      <footer className="py-12 bg-slate-950 text-slate-400">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Wallet className="h-8 w-8 text-primary" />
-                <span className="font-display font-bold text-xl">FinGig</span>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                {t('landing.footer.tagline')}
-              </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <img src={finmitraLogo} alt="FinMitra" className="h-10 w-auto brightness-0 invert opacity-80" />
+            <div className="flex items-center gap-6 text-sm">
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-white transition-colors">Contact</a>
             </div>
-            <div>
-              <h4 className="font-semibold mb-4">{t('landing.footer.product')}</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.features')}</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.pricing')}</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.security')}</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">{t('landing.footer.company')}</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.about')}</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.careers')}</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.contact')}</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">{t('landing.footer.legal')}</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.privacy')}</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">{t('landing.footer.terms')}</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-border pt-8 text-center text-sm text-muted-foreground">
-            <p>{t('landing.footer.copyright')}</p>
+            <p className="text-sm">© 2024 FinMitra. All rights reserved.</p>
           </div>
         </div>
       </footer>
