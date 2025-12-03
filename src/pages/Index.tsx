@@ -9,6 +9,11 @@ import {
 } from 'lucide-react';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import finmitraLogo from '@/assets/finmitra-logo.png';
+import gigWorkerImg from '@/assets/gig-worker.png';
+import farmersImg from '@/assets/farmers.png';
+import retireesImg from '@/assets/retirees.png';
+import { Carousel, CarouselContent, CarouselItem, CarouselApi } from '@/components/ui/carousel';
+import { useEffect, useState, useCallback } from 'react';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -26,26 +31,54 @@ const Index = () => {
     }
   };
 
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   const audiences = [
     {
-      icon: Car,
+      image: gigWorkerImg,
       title: "For Gig Workers & Daily Earners",
       description: "If you're a driver, delivery partner, daily-wage worker or freelance service provider — track what you earn, save for rainy days, and access small loans when you need a little extra.",
       color: "bg-accent"
     },
     {
-      icon: Tractor,
+      image: farmersImg,
       title: "For Farmers & Rural Earners",
       description: "No formal salary, unstable income, seasonal work? FinMitra adapts — help with savings even in lean months, crop-cycle–friendly loans, and financial tools that speak your language and match your rhythm.",
       color: "bg-secondary"
     },
     {
-      icon: Heart,
+      image: retireesImg,
       title: "For Retired Folks & Seniors",
       description: "Pension, savings, health needs — FinMitra helps you manage expenses, build a safety net for yourself and your family, and plan for unexpected times — without complexity or jargon.",
       color: "bg-primary"
     }
   ];
+
+  // Auto-scroll carousel
+  useEffect(() => {
+    if (!carouselApi) return;
+
+    const interval = setInterval(() => {
+      carouselApi.scrollNext();
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [carouselApi]);
+
+  // Track current slide
+  useEffect(() => {
+    if (!carouselApi) return;
+
+    const onSelect = () => {
+      setCurrentSlide(carouselApi.selectedScrollSnap());
+    };
+
+    carouselApi.on('select', onSelect);
+    return () => {
+      carouselApi.off('select', onSelect);
+    };
+  }, [carouselApi]);
 
   const features = [
     {
@@ -143,22 +176,78 @@ const Index = () => {
       </section>
 
       {/* Who This Is For */}
-      <section className="py-16 sm:py-24 bg-card">
+      <section className="py-16 sm:py-24 bg-card overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
               Who This Is For
             </h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+          
+          {/* Mobile Carousel */}
+          <div className="md:hidden">
+            <Carousel
+              setApi={setCarouselApi}
+              opts={{
+                align: "center",
+                loop: true,
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-2 md:-ml-4">
+                {audiences.map((audience, index) => (
+                  <CarouselItem key={index} className="pl-2 md:pl-4 basis-[85%]">
+                    <Card className="group border-0 shadow-lg overflow-hidden h-full">
+                      <CardContent className="p-0">
+                        <div className="relative h-56 overflow-hidden">
+                          <img 
+                            src={audience.image} 
+                            alt={audience.title}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className={`absolute inset-0 ${audience.color}/60`} />
+                        </div>
+                        <div className="p-5">
+                          <h3 className="font-display font-bold text-lg mb-2 text-foreground">{audience.title}</h3>
+                          <p className="text-muted-foreground text-sm leading-relaxed">{audience.description}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+            
+            {/* Dot indicators */}
+            <div className="flex justify-center gap-2 mt-6">
+              {audiences.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => carouselApi?.scrollTo(index)}
+                  className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                    currentSlide === index ? 'bg-accent w-6' : 'bg-muted-foreground/30'
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop Grid */}
+          <div className="hidden md:grid md:grid-cols-3 gap-6 lg:gap-8">
             {audiences.map((audience, index) => (
               <Card key={index} className="group border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
                 <CardContent className="p-0">
-                  <div className={`${audience.color} p-6 text-white`}>
-                    <audience.icon className="h-12 w-12 mb-4" />
-                    <h3 className="font-display font-bold text-xl sm:text-2xl">{audience.title}</h3>
+                  <div className="relative h-64 overflow-hidden">
+                    <img 
+                      src={audience.image} 
+                      alt={audience.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className={`absolute inset-0 ${audience.color}/50 group-hover:${audience.color}/40 transition-colors`} />
                   </div>
                   <div className="p-6">
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-foreground mb-2">{audience.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">{audience.description}</p>
                   </div>
                 </CardContent>
