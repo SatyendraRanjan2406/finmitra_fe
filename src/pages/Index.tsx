@@ -100,11 +100,6 @@ const Index = () => {
       icon: Shield,
       title: "Family security & basic insurance options",
       description: "Peace of mind for you and those you care about."
-    },
-    {
-      icon: Smartphone,
-      title: "Mobile-first, easy interface",
-      description: "Use your phone, no bank-branch visits, no complicated forms."
     }
   ];
 
