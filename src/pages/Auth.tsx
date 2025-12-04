@@ -8,8 +8,21 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { LanguageSelector } from '@/components/LanguageSelector';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
+const COUNTRY_CODES = [
+  { code: '+91', country: 'India' },
+  { code: '+44', country: 'UK' },
+];
 
 const Auth = () => {
+  const [countryCode, setCountryCode] = useState('+91');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -19,9 +32,11 @@ const Auth = () => {
   const { toast } = useToast();
   const { t } = useTranslation();
 
+  const getFullPhoneNumber = () => `${countryCode}${phoneNumber}`;
+
   const validatePhoneNumber = (phone: string): boolean => {
-    // Must start with + followed by country code and digits
-    const phoneRegex = /^\+\d{10,15}$/;
+    // Validate digits only (without country code)
+    const phoneRegex = /^\d{10}$/;
     return phoneRegex.test(phone);
   };
 
@@ -39,7 +54,7 @@ const Auth = () => {
     
     setLoading(true);
     try {
-      await sendOTP(phoneNumber);
+      await sendOTP(getFullPhoneNumber());
       setOtpSent(true);
       toast({ 
         title: t('auth.otpSentTitle'), 
@@ -70,7 +85,7 @@ const Auth = () => {
     
     setLoading(true);
     try {
-      const data = await verifyOTP(phoneNumber, otpCode);
+      const data = await verifyOTP(getFullPhoneNumber(), otpCode);
       if (data.access && data.refresh && data.user) {
         // Check if onboarding is completed - either explicitly or if progress is 100%
         const isOnboardingComplete = 
@@ -138,14 +153,29 @@ const Auth = () => {
           {!otpSent ? (
             <form onSubmit={handleSendOTP} className="space-y-4">
               <div className="space-y-2">
-                <Input
-                  type="tel"
-                  placeholder={t('auth.enterPhone')}
-                  value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
-                  required
-                  className="h-12 text-base"
-                />
+                <div className="flex gap-2">
+                  <Select value={countryCode} onValueChange={setCountryCode}>
+                    <SelectTrigger className="w-24 h-12">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {COUNTRY_CODES.map((cc) => (
+                        <SelectItem key={cc.code} value={cc.code}>
+                          {cc.code}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Input
+                    type="tel"
+                    placeholder={t('auth.enterPhone')}
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, ''))}
+                    required
+                    maxLength={10}
+                    className="h-12 text-base flex-1"
+                  />
+                </div>
                 <p className="text-xs text-muted-foreground">{t('auth.phoneHint')}</p>
               </div>
               <Button type="submit" className="w-full h-12 text-base" disabled={loading}>
