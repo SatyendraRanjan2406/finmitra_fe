@@ -48,10 +48,10 @@ export const questionnaireQuestions: QuestionnaireQuestion[] = [
   { id: 'bill_payment_timeliness', field: 'bill_payment_timeliness', label: 'Bill Payment Timeliness', type: 'dropdown', options: ['Always', 'Usually', 'Sometimes', 'Rarely'], category: 'FinancialBehavior' },
 
   // Step 5: Reliability & Tenure
-  { id: 'platform_tenure', field: 'platform_tenure', label: 'How long have you been on this platform?', type: 'dropdown', options: ['Less than 3 months', '3–6 months', '6–12 months', '1–2 years', 'More than 2 years'], category: 'ReliabilityTenure' },
-  { id: 'active_days_per_week', field: 'active_days_per_week', label: 'Active Days per Week', type: 'dropdown', options: ['1–2', '3–4', '5–6', '7'], category: 'ReliabilityTenure' },
-  { id: 'cancellation_frequency', field: 'cancellation_frequency', label: 'How often do you cancel orders/rides?', type: 'dropdown', options: ['Never', 'Rarely', 'Sometimes', 'Often'], category: 'ReliabilityTenure' },
-  { id: 'customer_rating', field: 'customer_rating', label: 'Your Customer Rating', type: 'dropdown', options: ['Below 3', '3', '3.5', '4', '4.5', '5'], category: 'ReliabilityTenure' },
+  { id: 'platform_tenure', field: 'platform_tenure', label: 'Platform tenure', type: 'dropdown', options: ['Less than 3 months', '3–6 months', '6–12 months', 'More than 1 year'], category: 'ReliabilityTenure' },
+  { id: 'active_days_per_week', field: 'active_days_per_week', label: 'Active Days per Week', type: 'dropdown', options: ['1–2', '3–4', '5–6', '7 days'], category: 'ReliabilityTenure' },
+  { id: 'cancellation_frequency', field: 'cancellation_frequency', label: 'How often do you cancel orders/rides?', type: 'dropdown', options: ['Rarely', 'Sometimes', 'Often'], category: 'ReliabilityTenure' },
+  { id: 'customer_rating', field: 'customer_rating', label: 'Your Customer Rating', type: 'dropdown', options: ['1', '2', '3', '4', '5'], category: 'ReliabilityTenure' },
 
   // Step 6: Protection Readiness
   { id: 'has_health_insurance', field: 'has_health_insurance', label: 'Do you have health insurance?', type: 'dropdown', options: ['Yes', 'No', 'Not sure'], category: 'ProtectionReadiness' },
