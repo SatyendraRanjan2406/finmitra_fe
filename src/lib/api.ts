@@ -361,6 +361,25 @@ export const getSuggestedProducts = async (token: string, ufhs_score: number | s
   return response.json();
 };
 
+// Risk Recommendation API
+export const getRiskRecommendation = async (token: string, risk: string, riskLevel: string) => {
+  const response = await authenticatedFetch(`${BASE_URL}finance/risk-recommendation/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({ risk, risk_level: riskLevel }),
+  });
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({ detail: 'Failed to fetch risk recommendation' }));
+    throw err;
+  }
+
+  return response.json();
+};
+
 export const getProductByName = async (token: string, productName: string) => {
   const response = await authenticatedFetch(`${BASE_URL}finance/products/by-name/${encodeURIComponent(productName)}/`, {
     method: 'GET',
