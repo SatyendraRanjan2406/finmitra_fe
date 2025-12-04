@@ -267,71 +267,79 @@ const Dashboard = () => {
                   </div>
                 </div>
 
-                {/* Risk Level Accordions */}
-                <div className="pt-4 border-t">
-                  <h3 className="text-lg font-semibold mb-3">Risk Categories & Recommendations</h3>
-                  <Accordion type="single" collapsible onValueChange={handleAccordionChange}>
-                    {RISK_CATEGORIES.map((category) => {
-                      const riskLevel = uhfsData?.domain_risk?.[category.key as keyof typeof uhfsData.domain_risk] ?? 'Medium';
-                      const recommendation = riskRecommendations[category.name];
-                      const isLoading = riskLoading[category.name];
+              </CardContent>
+            </Card>
 
-                      return (
-                        <AccordionItem key={category.name} value={category.name}>
-                          <AccordionTrigger className="hover:no-underline">
-                            <div className="flex items-center gap-3">
-                              <span className="font-medium">{category.name}</span>
-                              <Badge className={`${getRiskColor(riskLevel)} text-white`}>
-                                {riskLevel}
-                              </Badge>
+            {/* Risk Level Accordions - Separate Section */}
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
+                  <Shield className="h-5 w-5 text-primary" />
+                  Risk Categories & Recommendations
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Accordion type="single" collapsible onValueChange={handleAccordionChange}>
+                  {RISK_CATEGORIES.map((category) => {
+                    const riskLevel = uhfsData?.domain_risk?.[category.key as keyof typeof uhfsData.domain_risk] ?? 'Medium';
+                    const recommendation = riskRecommendations[category.name];
+                    const isLoading = riskLoading[category.name];
+
+                    return (
+                      <AccordionItem key={category.name} value={category.name}>
+                        <AccordionTrigger className="hover:no-underline">
+                          <div className="flex items-center gap-3">
+                            <span className="font-medium">{category.name}</span>
+                            <Badge className={`${getRiskColor(riskLevel)} text-white`}>
+                              {riskLevel}
+                            </Badge>
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          {isLoading ? (
+                            <div className="flex items-center justify-center py-8">
+                              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                              <span className="ml-2 text-muted-foreground">Loading recommendations...</span>
                             </div>
-                          </AccordionTrigger>
-                          <AccordionContent>
-                            {isLoading ? (
-                              <div className="flex items-center justify-center py-8">
-                                <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                                <span className="ml-2 text-muted-foreground">Loading recommendations...</span>
+                          ) : recommendation ? (
+                            <div className="space-y-4">
+                              <p className="text-sm text-muted-foreground">{recommendation.intro_section}</p>
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <Badge variant="outline" className="text-xs">{recommendation.behavioral_tag}</Badge>
+                                <span className="text-xs text-muted-foreground">• {recommendation.risk_trigger}</span>
                               </div>
-                            ) : recommendation ? (
-                              <div className="space-y-4">
-                                <p className="text-sm text-muted-foreground">{recommendation.intro_section}</p>
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <Badge variant="outline" className="text-xs">{recommendation.behavioral_tag}</Badge>
-                                  <span className="text-xs text-muted-foreground">• {recommendation.risk_trigger}</span>
-                                </div>
-                                
-                                {/* Horizontal scrollable product cards */}
-                                <div className="overflow-x-auto scrollbar-hide -mx-2">
-                                  <div className="flex gap-3 px-2 pb-2">
-                                    {recommendation.recommended_instruments.map((instrument, idx) => (
-                                      <Card 
-                                        key={idx} 
-                                        className="flex-shrink-0 w-64 hover:shadow-md transition-shadow cursor-pointer border-border/50 hover:border-primary/50"
-                                        onClick={() => navigate(`/product/${encodeURIComponent(instrument)}`)}
-                                      >
-                                        <CardContent className="p-4">
-                                          <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                                            <Shield className="h-6 w-6 text-primary" />
-                                          </div>
-                                          <h4 className="font-semibold text-sm line-clamp-2 mb-2">{instrument}</h4>
-                                          <Button size="sm" variant="outline" className="w-full text-xs">
-                                            View Details
-                                          </Button>
-                                        </CardContent>
-                                      </Card>
-                                    ))}
-                                  </div>
+                              
+                              {/* Horizontal scrollable product cards */}
+                              <div className="overflow-x-auto scrollbar-hide -mx-2">
+                                <div className="flex gap-3 px-2 pb-2">
+                                  {recommendation.recommended_instruments.map((instrument, idx) => (
+                                    <Card 
+                                      key={idx} 
+                                      className="flex-shrink-0 w-64 hover:shadow-md transition-shadow cursor-pointer border-border/50 hover:border-primary/50"
+                                      onClick={() => navigate(`/product/${encodeURIComponent(instrument)}`)}
+                                    >
+                                      <CardContent className="p-4">
+                                        <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                                          <Shield className="h-6 w-6 text-primary" />
+                                        </div>
+                                        <h4 className="font-semibold text-sm line-clamp-2 mb-2">{instrument}</h4>
+                                        <Button size="sm" variant="outline" className="w-full text-xs">
+                                          View Details
+                                        </Button>
+                                      </CardContent>
+                                    </Card>
+                                  ))}
                                 </div>
                               </div>
-                            ) : (
-                              <p className="text-sm text-muted-foreground py-4">Click to load recommendations</p>
-                            )}
-                          </AccordionContent>
-                        </AccordionItem>
-                      );
-                    })}
-                  </Accordion>
-                </div>
+                            </div>
+                          ) : (
+                            <p className="text-sm text-muted-foreground py-4">Click to load recommendations</p>
+                          )}
+                        </AccordionContent>
+                      </AccordionItem>
+                    );
+                  })}
+                </Accordion>
               </CardContent>
             </Card>
 
