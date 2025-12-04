@@ -44,10 +44,10 @@ interface RiskRecommendation {
 }
 
 const RISK_CATEGORIES = [
-  { name: 'Income Stability Risk', key: 'income' },
-  { name: 'Financial Behavior Risk', key: 'financial_behavior' },
-  { name: 'Reliability & Tenure Risk', key: 'reliability' },
-  { name: 'Protection Readiness Risk', key: 'protection' },
+  { name: 'Income Stability Risk', apiName: 'Income Stability', key: 'income' },
+  { name: 'Financial Behavior Risk', apiName: 'Financial Behavior', key: 'financial_behavior' },
+  { name: 'Reliability & Tenure Risk', apiName: 'Reliability & Tenure', key: 'reliability' },
+  { name: 'Protection Readiness Risk', apiName: 'Protection Readiness', key: 'protection' },
 ] as const;
 
 const Dashboard = () => {
@@ -66,24 +66,24 @@ const Dashboard = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const fetchRiskRecommendation = async (riskName: string, riskLevel: string) => {
+  const fetchRiskRecommendation = async (apiRiskName: string, riskLevel: string, displayName: string) => {
     if (!accessToken) return;
-    // Skip if already loaded
-    if (riskRecommendations[riskName]) return;
+    // Skip if already loaded - use displayName as key
+    if (riskRecommendations[displayName]) return;
     
-    setRiskLoading(prev => ({ ...prev, [riskName]: true }));
+    setRiskLoading(prev => ({ ...prev, [displayName]: true }));
     try {
-      console.log('Fetching risk recommendation for:', riskName, 'level:', riskLevel);
-      const data = await getRiskRecommendation(accessToken, riskName, riskLevel);
+      console.log('Fetching risk recommendation for:', apiRiskName, 'level:', riskLevel);
+      const data = await getRiskRecommendation(accessToken, apiRiskName, riskLevel);
       console.log('Risk recommendation response:', data);
-      setRiskRecommendations(prev => ({ ...prev, [riskName]: data }));
+      setRiskRecommendations(prev => ({ ...prev, [displayName]: data }));
     } catch (error) {
       console.error('Failed to fetch risk recommendation:', error);
       // Set empty object so we don't keep retrying
-      setRiskRecommendations(prev => ({ ...prev, [riskName]: { intro_section: 'Unable to load recommendations at this time.', behavioral_tag: '', risk_trigger: '', recommended_instruments: [] } as RiskRecommendation }));
+      setRiskRecommendations(prev => ({ ...prev, [displayName]: { intro_section: 'Unable to load recommendations at this time.', behavioral_tag: '', risk_trigger: '', recommended_instruments: [] } as RiskRecommendation }));
       toast({ title: 'Error', description: 'Failed to load recommendations', variant: 'destructive' });
     } finally {
-      setRiskLoading(prev => ({ ...prev, [riskName]: false }));
+      setRiskLoading(prev => ({ ...prev, [displayName]: false }));
     }
   };
 
@@ -94,7 +94,7 @@ const Dashboard = () => {
     if (category) {
       const riskLevel = uhfsData.domain_risk[category.key as keyof typeof uhfsData.domain_risk];
       if (riskLevel) {
-        fetchRiskRecommendation(value, riskLevel);
+        fetchRiskRecommendation(category.apiName, riskLevel, value);
       }
     }
   };
