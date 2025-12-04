@@ -182,7 +182,8 @@ const Auth = () => {
     
     setLoading(true);
     try {
-      await enrollFace(tempToken, imageBlob);
+      const fullPhoneNumber = `${countryCode}${phoneNumber}`;
+      await enrollFace(tempToken, imageBlob, fullPhoneNumber);
       toast({ 
         title: t('auth.success'), 
         description: t('auth.enrollSuccess')
