@@ -17,6 +17,7 @@ export const FaceCapture = ({ onCapture, onCancel, loading, buttonText }: FaceCa
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   const startCamera = useCallback(async () => {
     try {
@@ -25,6 +26,9 @@ export const FaceCapture = ({ onCapture, onCancel, loading, buttonText }: FaceCa
       });
       if (videoRef.current) {
         videoRef.current.srcObject = mediaStream;
+        videoRef.current.onloadedmetadata = () => {
+          setVideoReady(true);
+        };
       }
       setStream(mediaStream);
       setCameraActive(true);
@@ -39,23 +43,26 @@ export const FaceCapture = ({ onCapture, onCancel, loading, buttonText }: FaceCa
       setStream(null);
     }
     setCameraActive(false);
+    setVideoReady(false);
   }, [stream]);
 
   const capturePhoto = useCallback(() => {
-    if (videoRef.current && canvasRef.current) {
+    if (videoRef.current && canvasRef.current && videoReady) {
       const video = videoRef.current;
       const canvas = canvasRef.current;
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
+      const width = video.videoWidth || 640;
+      const height = video.videoHeight || 480;
+      canvas.width = width;
+      canvas.height = height;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.drawImage(video, 0, 0);
+        ctx.drawImage(video, 0, 0, width, height);
         const imageData = canvas.toDataURL('image/jpeg', 0.8);
         setCapturedImage(imageData);
         stopCamera();
       }
     }
-  }, [stopCamera]);
+  }, [stopCamera, videoReady]);
 
   const retakePhoto = useCallback(() => {
     setCapturedImage(null);
@@ -114,7 +121,7 @@ export const FaceCapture = ({ onCapture, onCancel, loading, buttonText }: FaceCa
       <div className="flex gap-2">
         {cameraActive && !capturedImage && (
           <>
-            <Button onClick={capturePhoto} className="flex-1 h-12">
+            <Button onClick={capturePhoto} className="flex-1 h-12" disabled={!videoReady}>
               <Camera className="mr-2 h-4 w-4" />
               {t('auth.capturePhoto')}
             </Button>
