@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Camera, RotateCcw, Check } from 'lucide-react';
@@ -19,17 +19,34 @@ export const FaceCapture = ({ onCapture, onCancel, loading, buttonText }: FaceCa
   const [cameraActive, setCameraActive] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
+  // Attach stream to video element when both are available
+  useEffect(() => {
+    if (stream && videoRef.current && cameraActive) {
+      const video = videoRef.current;
+      video.srcObject = stream;
+      
+      const handleCanPlay = () => {
+        setVideoReady(true);
+      };
+      
+      video.addEventListener('canplay', handleCanPlay);
+      
+      // Check if already ready
+      if (video.readyState >= 3) {
+        setVideoReady(true);
+      }
+      
+      return () => {
+        video.removeEventListener('canplay', handleCanPlay);
+      };
+    }
+  }, [stream, cameraActive]);
+
   const startCamera = useCallback(async () => {
     try {
       const mediaStream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'user', width: 640, height: 480 }
       });
-      if (videoRef.current) {
-        videoRef.current.srcObject = mediaStream;
-        videoRef.current.onloadedmetadata = () => {
-          setVideoReady(true);
-        };
-      }
       setStream(mediaStream);
       setCameraActive(true);
     } catch (error) {
@@ -47,7 +64,7 @@ export const FaceCapture = ({ onCapture, onCancel, loading, buttonText }: FaceCa
   }, [stream]);
 
   const capturePhoto = useCallback(() => {
-    if (videoRef.current && canvasRef.current && videoReady) {
+    if (videoRef.current && canvasRef.current) {
       const video = videoRef.current;
       const canvas = canvasRef.current;
       const width = video.videoWidth || 640;
@@ -62,7 +79,7 @@ export const FaceCapture = ({ onCapture, onCancel, loading, buttonText }: FaceCa
         stopCamera();
       }
     }
-  }, [stopCamera, videoReady]);
+  }, [stopCamera]);
 
   const retakePhoto = useCallback(() => {
     setCapturedImage(null);
