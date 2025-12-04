@@ -198,7 +198,7 @@ const Index = () => {
                           <img 
                             src={audience.image} 
                             alt={audience.title}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover object-top"
                           />
                           <div className={`absolute inset-0 ${audience.color}/60`} />
                         </div>
@@ -237,7 +237,7 @@ const Index = () => {
                     <img 
                       src={audience.image} 
                       alt={audience.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className={`absolute inset-0 ${audience.color}/50 group-hover:${audience.color}/40 transition-colors`} />
                   </div>

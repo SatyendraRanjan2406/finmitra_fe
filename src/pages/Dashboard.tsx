@@ -44,10 +44,10 @@ interface RiskRecommendation {
 }
 
 const RISK_CATEGORIES = [
-  { name: 'Income Stability', key: 'income' },
-  { name: 'Financial Behavior', key: 'financial_behavior' },
-  { name: 'Reliability & Tenure', key: 'reliability' },
-  { name: 'Protection Readiness', key: 'protection' },
+  { name: 'Income Stability Risk', key: 'income' },
+  { name: 'Financial Behavior Risk', key: 'financial_behavior' },
+  { name: 'Reliability & Tenure Risk', key: 'reliability' },
+  { name: 'Protection Readiness Risk', key: 'protection' },
 ] as const;
 
 const Dashboard = () => {
