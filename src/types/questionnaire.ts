@@ -44,7 +44,7 @@ export const questionnaireQuestions: QuestionnaireQuestion[] = [
   // Step 4: Financial Behavior
   { id: 'monthly_savings', field: 'monthly_savings', label: 'Monthly Savings', type: 'dropdown', options: ['No savings', 'Below ₹1,000', '₹1,000–₹3,000', '₹3,000–₹5,000', 'Above ₹5,000'], category: 'FinancialBehavior' },
   { id: 'saving_methods', field: 'saving_methods', label: 'Saving Methods', type: 'multi-select', options: ['Bank account', 'Cash at home', 'Chit fund', 'Post office', 'Digital wallet', 'Other'], category: 'FinancialBehavior' },
-  { id: 'missed_payments', field: 'missed_payments', label: 'Have you missed any payments in the last 6 months?', type: 'dropdown', options: ['No', 'Yes, once', 'Yes, multiple times'], category: 'FinancialBehavior' },
+  { id: 'missed_payments', field: 'missed_payments', label: 'Have you missed any payments in the last 3 months?', type: 'dropdown', options: ['Yes', 'No', 'Not applicable'], category: 'FinancialBehavior' },
   { id: 'bill_payment_timeliness', field: 'bill_payment_timeliness', label: 'Bill Payment Timeliness', type: 'dropdown', options: ['Always', 'Usually', 'Sometimes', 'Rarely'], category: 'FinancialBehavior' },
 
   // Step 5: Reliability & Tenure
