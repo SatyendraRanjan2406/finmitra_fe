@@ -1,6 +1,45 @@
 import { BASE_URL } from './constants';
 import { toast } from 'sonner';
 
+// Face Enrollment API
+export const enrollFace = async (token: string, faceImage: Blob) => {
+  const formData = new FormData();
+  formData.append('face_image', faceImage, 'face.jpg');
+  
+  const response = await authenticatedFetch(`${BASE_URL}auth/face/enroll/`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    },
+    body: formData,
+  });
+  
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  
+  return response.json();
+};
+
+// Face Login API
+export const loginWithFace = async (faceImage: Blob) => {
+  const formData = new FormData();
+  formData.append('face_image', faceImage, 'face.jpg');
+  
+  const response = await fetch(`${BASE_URL}auth/face/login/`, {
+    method: 'POST',
+    body: formData,
+  });
+  
+  if (!response.ok) {
+    const error = await response.json();
+    throw error;
+  }
+  
+  return response.json();
+};
+
 // Mock mode - bypass API calls for development
 const MOCK_MODE = false;
 
