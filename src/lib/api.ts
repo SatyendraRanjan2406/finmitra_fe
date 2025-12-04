@@ -2,11 +2,12 @@ import { BASE_URL } from './constants';
 import { toast } from 'sonner';
 
 // Face Enrollment API
-export const enrollFace = async (token: string, faceImage: Blob) => {
+export const enrollFace = async (token: string, faceImage: Blob, phoneNumber: string) => {
   const formData = new FormData();
   formData.append('face_image', faceImage, 'face.jpg');
+  formData.append('phone_number', phoneNumber);
   
-  const response = await authenticatedFetch(`${BASE_URL}auth/face/enroll/`, {
+  const response = await fetch(`${BASE_URL}auth/face/enroll/`, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${token}`,
