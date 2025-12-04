@@ -1,13 +1,24 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
+interface UserProfile {
+  id: string;
+  phone_number?: string;
+  full_name?: string;
+  age?: number;
+  gender?: string;
+  state?: string;
+  city_district?: string;
+}
+
 interface AuthContextType {
   accessToken: string | null;
   refreshToken: string | null;
   userId: string | null;
+  userProfile: UserProfile | null;
   isAuthenticated: boolean;
   initialized: boolean;
   needsQuestionnaire: boolean;
-  login: (access: string, refresh: string, userId: string, needsQues: boolean) => void;
+  login: (access: string, refresh: string, user: UserProfile, needsQues: boolean) => void;
   logout: () => void;
   completeQuestionnaire: () => void;
 }
@@ -18,6 +29,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [needsQuestionnaire, setNeedsQuestionnaire] = useState(false);
   const [initialized, setInitialized] = useState(false);
 
@@ -26,24 +38,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const refresh = localStorage.getItem('refresh_token');
     const uid = localStorage.getItem('user_id');
     const needsQues = localStorage.getItem('needs_questionnaire') === 'true';
+    const storedProfile = localStorage.getItem('user_profile');
     
     if (token && refresh) {
       setAccessToken(token);
       setRefreshToken(refresh);
       setUserId(uid);
       setNeedsQuestionnaire(needsQues);
+      if (storedProfile) {
+        try {
+          setUserProfile(JSON.parse(storedProfile));
+        } catch (e) {
+          console.error('Failed to parse user profile', e);
+        }
+      }
     }
     setInitialized(true);
   }, []);
 
-  const login = (access: string, refresh: string, userId: string, needsQues: boolean) => {
+  const login = (access: string, refresh: string, user: UserProfile, needsQues: boolean) => {
     localStorage.setItem('access_token', access);
     localStorage.setItem('refresh_token', refresh);
-    localStorage.setItem('user_id', userId);
+    localStorage.setItem('user_id', user.id);
     localStorage.setItem('needs_questionnaire', needsQues.toString());
+    localStorage.setItem('user_profile', JSON.stringify(user));
     setAccessToken(access);
     setRefreshToken(refresh);
-    setUserId(userId);
+    setUserId(user.id);
+    setUserProfile(user);
     setNeedsQuestionnaire(needsQues);
   };
 
@@ -52,9 +74,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.removeItem('refresh_token');
     localStorage.removeItem('user_id');
     localStorage.removeItem('needs_questionnaire');
+    localStorage.removeItem('user_profile');
     setAccessToken(null);
     setRefreshToken(null);
     setUserId(null);
+    setUserProfile(null);
     setNeedsQuestionnaire(false);
   };
 
@@ -69,6 +93,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         accessToken,
         refreshToken,
         userId,
+        userProfile,
         isAuthenticated: !!accessToken,
         initialized,
         needsQuestionnaire,

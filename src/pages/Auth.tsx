@@ -54,7 +54,7 @@ const Auth = () => {
     
     const needsQuestionnaire = !isOnboardingComplete;
     
-    login(data.access, data.refresh, data.user.id, needsQuestionnaire);
+    login(data.access, data.refresh, data.user, needsQuestionnaire);
     toast({ 
       title: t('auth.success'), 
       description: t('auth.loginSuccess')
