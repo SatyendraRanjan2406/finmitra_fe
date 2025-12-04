@@ -35,8 +35,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import UHFSLoadingScreen from '@/components/UHFSLoadingScreen';
+import ConsentForm from '@/components/ConsentForm';
 
 const Questionnaire = () => {
+  const [consentGiven, setConsentGiven] = useState(false);
   const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
@@ -336,6 +338,16 @@ const Questionnaire = () => {
 
   if (calculatingScore) {
     return <UHFSLoadingScreen />;
+  }
+
+  if (!consentGiven) {
+    return (
+      <ConsentForm
+        type="onboarding"
+        onAccept={() => setConsentGiven(true)}
+        onDecline={() => navigate('/')}
+      />
+    );
   }
 
   return (
