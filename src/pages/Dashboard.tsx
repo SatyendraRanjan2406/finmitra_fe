@@ -357,7 +357,7 @@ const Dashboard = () => {
                                     {recommendation.recommended_instruments.map((instrument, idx) => (
                                       <Card 
                                         key={idx} 
-                                        className="flex-shrink-0 w-72 border-0 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer bg-gradient-to-br from-card to-muted/20 hover:scale-[1.02] hover:-translate-y-1"
+                                        className="flex-shrink-0 w-72 border border-border/50 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer bg-gradient-to-br from-muted to-muted/80 hover:scale-[1.02] hover:-translate-y-1"
                                         onClick={() => navigate(`/product/${encodeURIComponent(instrument)}`)}
                                       >
                                         <CardContent className="p-5">
