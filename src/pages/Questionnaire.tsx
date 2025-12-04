@@ -7,23 +7,17 @@ import { questionnaireQuestions, questionnaireCategories } from '@/types/questio
 import { 
   savePersonalDemographic, 
   saveIncomeEmployment, 
-  saveBankingAccess, 
-  saveCreditLiabilities,
-  saveSavingsInsurance,
-  saveExpensesObligations,
-  saveBehavioralPsychometric,
-  saveGovernmentScheme,
-  calculateUHFSScore 
-} from '@/lib/api';
-import {
+  saveIncomeStability,
+  saveFinancialBehavior,
+  saveReliabilityTenure,
+  saveProtectionReadiness,
+  calculateUHFSScore,
   getPersonalDemographic,
   getIncomeEmployment,
-  getBankingAccess,
-  getCreditLiabilities,
-  getSavingsInsurance,
-  getExpensesObligations,
-  getBehavioralPsychometric,
-  getGovernmentScheme,
+  getIncomeStability,
+  getFinancialBehavior,
+  getReliabilityTenure,
+  getProtectionReadiness,
 } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -61,13 +55,10 @@ const Questionnaire = () => {
   const STEP_TO_CATEGORY: Record<string, string> = {
     personal_demographic: 'PersonalDemographic',
     income_employment: 'IncomeEmployment',
-    banking_financial_access: 'BankingFinancialAccess',
-    credit_liabilities: 'CreditLiabilities',
-    savings_insurance: 'SavingsInsurance',
-    expenses_obligations: 'ExpensesObligations',
-    behavioral_psychometric: 'BehavioralPsychometric',
-    government_scheme_eligibility: 'GovernmentSchemeEligibility',
-    user_financial_literacy: 'PersonalDemographic', // fallback
+    income_stability: 'IncomeStability',
+    financial_behavior: 'FinancialBehavior',
+    reliability_tenure: 'ReliabilityTenure',
+    protection_readiness: 'ProtectionReadiness',
   };
 
   // On mount: set initial step from query param if provided and prefetch saved answers
@@ -88,12 +79,10 @@ const Questionnaire = () => {
         const results = await Promise.allSettled([
           getPersonalDemographic(accessToken),
           getIncomeEmployment(accessToken),
-          getBankingAccess(accessToken),
-          getCreditLiabilities(accessToken),
-          getSavingsInsurance(accessToken),
-          getExpensesObligations(accessToken),
-          getBehavioralPsychometric(accessToken),
-          getGovernmentScheme(accessToken),
+          getIncomeStability(accessToken),
+          getFinancialBehavior(accessToken),
+          getReliabilityTenure(accessToken),
+          getProtectionReadiness(accessToken),
         ]);
 
         const merged: Record<string, any> = {};
@@ -139,23 +128,17 @@ const Questionnaire = () => {
         case 'IncomeEmployment':
           await saveIncomeEmployment(accessToken, categoryAnswers);
           break;
-        case 'BankingFinancialAccess':
-          await saveBankingAccess(accessToken, categoryAnswers);
+        case 'IncomeStability':
+          await saveIncomeStability(accessToken, categoryAnswers);
           break;
-        case 'CreditLiabilities':
-          await saveCreditLiabilities(accessToken, categoryAnswers);
+        case 'FinancialBehavior':
+          await saveFinancialBehavior(accessToken, categoryAnswers);
           break;
-        case 'SavingsInsurance':
-          await saveSavingsInsurance(accessToken, categoryAnswers);
+        case 'ReliabilityTenure':
+          await saveReliabilityTenure(accessToken, categoryAnswers);
           break;
-        case 'ExpensesObligations':
-          await saveExpensesObligations(accessToken, categoryAnswers);
-          break;
-        case 'BehavioralPsychometric':
-          await saveBehavioralPsychometric(accessToken, categoryAnswers);
-          break;
-        case 'GovernmentSchemeEligibility':
-          await saveGovernmentScheme(accessToken, categoryAnswers);
+        case 'ProtectionReadiness':
+          await saveProtectionReadiness(accessToken, categoryAnswers);
           break;
       }
 
@@ -226,35 +209,6 @@ const Questionnaire = () => {
               {question.options?.map((opt) => {
                 // Create a more flexible option key generation
                 let optionKey = opt.toLowerCase().replace(/[^a-z0-9]/g, '');
-                
-                // Handle special cases for education levels
-                if (question.id === 'education_level') {
-                  optionKey = 'education' + opt.charAt(0).toUpperCase() + opt.slice(1).toLowerCase().replace(/[^a-z0-9]/g, '');
-                }
-                
-                // Handle children options
-                if (question.id === 'children' && opt.startsWith('Yes')) {
-                  if (opt.includes('Son')) optionKey = 'childrenSons';
-                  else if (opt.includes('Daughter')) optionKey = 'childrenDaughters';
-                  else if (opt.includes('Both')) optionKey = 'childrenBoth';
-                } else if (question.id === 'children' && opt === 'No') {
-                  optionKey = 'childrenNo';
-                }
-                
-                // Handle income options
-                if (question.id === 'monthly_income_range') {
-                  if (opt === '< ₹10,000') optionKey = 'income1';
-                  else if (opt === '₹10,000 - ₹20,000') optionKey = 'income2';
-                  else if (opt === '₹20,000 - ₹30,000') optionKey = 'income3';
-                  else if (opt === '> ₹30,000') optionKey = 'income4';
-                }
-                
-                // Handle income variability
-                if (question.id === 'income_variability') {
-                  if (opt === 'Same every month') optionKey = 'incomeSame';
-                  else if (opt === 'Fluctuates') optionKey = 'incomeFluctuates';
-                }
-                
                 const translatedOpt = t(`questionnaire.options.${optionKey}`, opt);
                 return <SelectItem key={opt} value={opt} className="text-base">{translatedOpt}</SelectItem>;
               })}
