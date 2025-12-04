@@ -61,7 +61,7 @@ const Dashboard = () => {
   const [activePurchasesIndex, setActivePurchasesIndex] = useState(0);
   const [riskRecommendations, setRiskRecommendations] = useState<Record<string, RiskRecommendation | null>>({});
   const [riskLoading, setRiskLoading] = useState<Record<string, boolean>>({});
-  const { accessToken, logout } = useAuth();
+  const { accessToken, logout, userProfile } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -181,6 +181,51 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
+
+      {/* User Profile Card */}
+      {userProfile && (
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-4">
+          <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+            <CardContent className="p-4 sm:p-6">
+              <h2 className="text-lg sm:text-xl font-bold text-primary mb-3">
+                {t('dashboard.welcomeUser', { name: userProfile.full_name || 'User' })}
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                {userProfile.full_name && (
+                  <div className="bg-background/60 rounded-lg p-3">
+                    <p className="text-xs text-muted-foreground">{t('dashboard.fullName')}</p>
+                    <p className="font-semibold text-sm">{userProfile.full_name}</p>
+                  </div>
+                )}
+                {userProfile.age && (
+                  <div className="bg-background/60 rounded-lg p-3">
+                    <p className="text-xs text-muted-foreground">{t('dashboard.age')}</p>
+                    <p className="font-semibold text-sm">{userProfile.age}</p>
+                  </div>
+                )}
+                {userProfile.gender && (
+                  <div className="bg-background/60 rounded-lg p-3">
+                    <p className="text-xs text-muted-foreground">{t('dashboard.gender')}</p>
+                    <p className="font-semibold text-sm">{userProfile.gender}</p>
+                  </div>
+                )}
+                {userProfile.state && (
+                  <div className="bg-background/60 rounded-lg p-3">
+                    <p className="text-xs text-muted-foreground">{t('dashboard.state')}</p>
+                    <p className="font-semibold text-sm">{userProfile.state}</p>
+                  </div>
+                )}
+                {userProfile.city_district && (
+                  <div className="bg-background/60 rounded-lg p-3">
+                    <p className="text-xs text-muted-foreground">{t('dashboard.cityDistrict')}</p>
+                    <p className="font-semibold text-sm">{userProfile.city_district}</p>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
 
       <div className="mx-auto max-w-6xl space-y-4 sm:space-y-6 p-4 sm:p-6">
         {uhfsData && (

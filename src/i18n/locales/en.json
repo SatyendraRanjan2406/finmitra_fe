@@ -384,6 +384,12 @@
   },
   "dashboard": {
     "welcome": "Welcome",
+    "welcomeUser": "Welcome, {{name}}!",
+    "fullName": "Full Name",
+    "age": "Age",
+    "gender": "Gender",
+    "state": "State",
+    "cityDistrict": "City / District",
     "uhfsScore": "Your UHFS Score",
     "risk": "Risk",
     "improveScore": "Improve Your Score",
