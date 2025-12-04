@@ -2,15 +2,16 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { getUHFSScore, getSuggestedProducts, getUserPurchases } from '@/lib/api';
+import { getUHFSScore, getSuggestedProducts, getUserPurchases, getRiskRecommendation } from '@/lib/api';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useToast } from '@/hooks/use-toast';
 import { BottomNav } from '@/components/BottomNav';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { Wallet, TrendingUp, Shield, BookOpen, Bike, ArrowRight } from 'lucide-react';
+import { Wallet, TrendingUp, Shield, BookOpen, Bike, ArrowRight, Loader2 } from 'lucide-react';
 import heroImage from '@/assets/gig-workers-hero.jpg';
 
 interface UHFSData {
@@ -32,6 +33,23 @@ interface UHFSData {
   };
 }
 
+interface RiskRecommendation {
+  id: number;
+  risk_category: string;
+  risk_trigger: string;
+  risk_level: string;
+  recommended_instruments: string[];
+  behavioral_tag: string;
+  intro_section: string;
+}
+
+const RISK_CATEGORIES = [
+  { name: 'Income Stability', key: 'income' },
+  { name: 'Financial Behavior', key: 'financial_behavior' },
+  { name: 'Reliability & Tenure', key: 'reliability' },
+  { name: 'Protection Readiness', key: 'protection' },
+] as const;
+
 const Dashboard = () => {
   const [uhfsData, setUhfsData] = useState<UHFSData | null>(null);
   const [suggestedProducts, setSuggestedProducts] = useState<any[] | null>(null);
@@ -41,10 +59,39 @@ const Dashboard = () => {
   const [purchasesLoading, setPurchasesLoading] = useState(false);
   const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
   const [activePurchasesIndex, setActivePurchasesIndex] = useState(0);
+  const [riskRecommendations, setRiskRecommendations] = useState<Record<string, RiskRecommendation | null>>({});
+  const [riskLoading, setRiskLoading] = useState<Record<string, boolean>>({});
   const { accessToken, logout } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
   const navigate = useNavigate();
+
+  const fetchRiskRecommendation = async (riskName: string, riskLevel: string) => {
+    if (!accessToken || riskRecommendations[riskName]) return;
+    
+    setRiskLoading(prev => ({ ...prev, [riskName]: true }));
+    try {
+      const data = await getRiskRecommendation(accessToken, riskName, riskLevel);
+      setRiskRecommendations(prev => ({ ...prev, [riskName]: data }));
+    } catch (error) {
+      console.error('Failed to fetch risk recommendation:', error);
+      toast({ title: 'Error', description: 'Failed to load recommendations', variant: 'destructive' });
+    } finally {
+      setRiskLoading(prev => ({ ...prev, [riskName]: false }));
+    }
+  };
+
+  const handleAccordionChange = (value: string) => {
+    if (!value || !uhfsData) return;
+    
+    const category = RISK_CATEGORIES.find(c => c.name === value);
+    if (category) {
+      const riskLevel = uhfsData.domain_risk[category.key as keyof typeof uhfsData.domain_risk];
+      if (riskLevel) {
+        fetchRiskRecommendation(value, riskLevel);
+      }
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -218,6 +265,72 @@ const Dashboard = () => {
                       {uhfsData?.domain_risk?.literacy ?? ''}
                     </Badge>
                   </div>
+                </div>
+
+                {/* Risk Level Accordions */}
+                <div className="pt-4 border-t">
+                  <h3 className="text-lg font-semibold mb-3">Risk Categories & Recommendations</h3>
+                  <Accordion type="single" collapsible onValueChange={handleAccordionChange}>
+                    {RISK_CATEGORIES.map((category) => {
+                      const riskLevel = uhfsData?.domain_risk?.[category.key as keyof typeof uhfsData.domain_risk] ?? 'Medium';
+                      const recommendation = riskRecommendations[category.name];
+                      const isLoading = riskLoading[category.name];
+
+                      return (
+                        <AccordionItem key={category.name} value={category.name}>
+                          <AccordionTrigger className="hover:no-underline">
+                            <div className="flex items-center gap-3">
+                              <span className="font-medium">{category.name}</span>
+                              <Badge className={`${getRiskColor(riskLevel)} text-white`}>
+                                {riskLevel}
+                              </Badge>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            {isLoading ? (
+                              <div className="flex items-center justify-center py-8">
+                                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                                <span className="ml-2 text-muted-foreground">Loading recommendations...</span>
+                              </div>
+                            ) : recommendation ? (
+                              <div className="space-y-4">
+                                <p className="text-sm text-muted-foreground">{recommendation.intro_section}</p>
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <Badge variant="outline" className="text-xs">{recommendation.behavioral_tag}</Badge>
+                                  <span className="text-xs text-muted-foreground">• {recommendation.risk_trigger}</span>
+                                </div>
+                                
+                                {/* Horizontal scrollable product cards */}
+                                <div className="overflow-x-auto scrollbar-hide -mx-2">
+                                  <div className="flex gap-3 px-2 pb-2">
+                                    {recommendation.recommended_instruments.map((instrument, idx) => (
+                                      <Card 
+                                        key={idx} 
+                                        className="flex-shrink-0 w-64 hover:shadow-md transition-shadow cursor-pointer border-border/50 hover:border-primary/50"
+                                        onClick={() => navigate(`/product/${encodeURIComponent(instrument)}`)}
+                                      >
+                                        <CardContent className="p-4">
+                                          <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                                            <Shield className="h-6 w-6 text-primary" />
+                                          </div>
+                                          <h4 className="font-semibold text-sm line-clamp-2 mb-2">{instrument}</h4>
+                                          <Button size="sm" variant="outline" className="w-full text-xs">
+                                            View Details
+                                          </Button>
+                                        </CardContent>
+                                      </Card>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            ) : (
+                              <p className="text-sm text-muted-foreground py-4">Click to load recommendations</p>
+                            )}
+                          </AccordionContent>
+                        </AccordionItem>
+                      );
+                    })}
+                  </Accordion>
                 </div>
               </CardContent>
             </Card>
