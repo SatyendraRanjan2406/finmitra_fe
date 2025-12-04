@@ -31,6 +31,15 @@ interface UHFSData {
     P: number;
     L: number;
   };
+  user?: {
+    id: string;
+    phone_number: string;
+    full_name: string;
+    age: number;
+    gender: string;
+    state: string;
+    city_district: string;
+  };
 }
 
 interface RiskRecommendation {
@@ -61,7 +70,7 @@ const Dashboard = () => {
   const [activePurchasesIndex, setActivePurchasesIndex] = useState(0);
   const [riskRecommendations, setRiskRecommendations] = useState<Record<string, RiskRecommendation | null>>({});
   const [riskLoading, setRiskLoading] = useState<Record<string, boolean>>({});
-  const { accessToken, logout, userProfile } = useAuth();
+  const { accessToken, logout } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -183,42 +192,42 @@ const Dashboard = () => {
       </div>
 
       {/* User Profile Card */}
-      {userProfile && (
+      {uhfsData?.user && (
         <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-4">
           <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
             <CardContent className="p-4 sm:p-6">
               <h2 className="text-lg sm:text-xl font-bold text-primary mb-3">
-                {t('dashboard.welcomeUser', { name: userProfile.full_name || 'User' })}
+                {t('dashboard.welcomeUser', { name: uhfsData.user.full_name || 'User' })}
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                {userProfile.full_name && (
+                {uhfsData.user.full_name && (
                   <div className="bg-background/60 rounded-lg p-3">
                     <p className="text-xs text-muted-foreground">{t('dashboard.fullName')}</p>
-                    <p className="font-semibold text-sm">{userProfile.full_name}</p>
+                    <p className="font-semibold text-sm">{uhfsData.user.full_name}</p>
                   </div>
                 )}
-                {userProfile.age && (
+                {uhfsData.user.age && (
                   <div className="bg-background/60 rounded-lg p-3">
                     <p className="text-xs text-muted-foreground">{t('dashboard.age')}</p>
-                    <p className="font-semibold text-sm">{userProfile.age}</p>
+                    <p className="font-semibold text-sm">{uhfsData.user.age}</p>
                   </div>
                 )}
-                {userProfile.gender && (
+                {uhfsData.user.gender && (
                   <div className="bg-background/60 rounded-lg p-3">
                     <p className="text-xs text-muted-foreground">{t('dashboard.gender')}</p>
-                    <p className="font-semibold text-sm">{userProfile.gender}</p>
+                    <p className="font-semibold text-sm">{uhfsData.user.gender}</p>
                   </div>
                 )}
-                {userProfile.state && (
+                {uhfsData.user.state && (
                   <div className="bg-background/60 rounded-lg p-3">
                     <p className="text-xs text-muted-foreground">{t('dashboard.state')}</p>
-                    <p className="font-semibold text-sm">{userProfile.state}</p>
+                    <p className="font-semibold text-sm">{uhfsData.user.state}</p>
                   </div>
                 )}
-                {userProfile.city_district && (
+                {uhfsData.user.city_district && (
                   <div className="bg-background/60 rounded-lg p-3">
                     <p className="text-xs text-muted-foreground">{t('dashboard.cityDistrict')}</p>
-                    <p className="font-semibold text-sm">{userProfile.city_district}</p>
+                    <p className="font-semibold text-sm">{uhfsData.user.city_district}</p>
                   </div>
                 )}
               </div>
