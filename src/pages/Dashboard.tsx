@@ -310,27 +310,29 @@ const Dashboard = () => {
                               </div>
                               
                               {/* Horizontal scrollable product cards */}
-                              <div className="overflow-x-auto scrollbar-hide -mx-2">
-                                <div className="flex gap-3 px-2 pb-2">
-                                  {recommendation.recommended_instruments.map((instrument, idx) => (
-                                    <Card 
-                                      key={idx} 
-                                      className="flex-shrink-0 w-64 hover:shadow-md transition-shadow cursor-pointer border-border/50 hover:border-primary/50"
-                                      onClick={() => navigate(`/product/${encodeURIComponent(instrument)}`)}
-                                    >
-                                      <CardContent className="p-4">
-                                        <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                                          <Shield className="h-6 w-6 text-primary" />
-                                        </div>
-                                        <h4 className="font-semibold text-sm line-clamp-2 mb-2">{instrument}</h4>
-                                        <Button size="sm" variant="outline" className="w-full text-xs">
-                                          View Details
-                                        </Button>
-                                      </CardContent>
-                                    </Card>
-                                  ))}
+                              {recommendation.recommended_instruments && recommendation.recommended_instruments.length > 0 && (
+                                <div className="overflow-x-auto scrollbar-hide -mx-2">
+                                  <div className="flex gap-3 px-2 pb-2">
+                                    {recommendation.recommended_instruments.map((instrument, idx) => (
+                                      <Card 
+                                        key={idx} 
+                                        className="flex-shrink-0 w-64 hover:shadow-md transition-shadow cursor-pointer border-border/50 hover:border-primary/50"
+                                        onClick={() => navigate(`/product/${encodeURIComponent(instrument)}`)}
+                                      >
+                                        <CardContent className="p-4">
+                                          <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                                            <Shield className="h-6 w-6 text-primary" />
+                                          </div>
+                                          <h4 className="font-semibold text-sm line-clamp-2 mb-2">{instrument}</h4>
+                                          <Button size="sm" variant="outline" className="w-full text-xs">
+                                            View Details
+                                          </Button>
+                                        </CardContent>
+                                      </Card>
+                                    ))}
+                                  </div>
                                 </div>
-                              </div>
+                              )}
                             </div>
                           ) : (
                             <p className="text-sm text-muted-foreground py-4">Click to load recommendations</p>
