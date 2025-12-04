@@ -159,8 +159,9 @@ export const saveIncomeEmployment = async (token: string, data: Record<string, a
   return response.json();
 };
 
-export const saveBankingAccess = async (token: string, data: Record<string, any>) => {
-  const response = await authenticatedFetch(`${BASE_URL}finance/banking-access/`, {
+// Step 3: Income Stability
+export const saveIncomeStability = async (token: string, data: Record<string, any>) => {
+  const response = await authenticatedFetch(`${BASE_URL}finance/income-stability/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -175,8 +176,9 @@ export const saveBankingAccess = async (token: string, data: Record<string, any>
   return response.json();
 };
 
-export const saveCreditLiabilities = async (token: string, data: Record<string, any>) => {
-  const response = await authenticatedFetch(`${BASE_URL}finance/credit-liabilities/`, {
+// Step 4: Financial Behavior
+export const saveFinancialBehavior = async (token: string, data: Record<string, any>) => {
+  const response = await authenticatedFetch(`${BASE_URL}finance/financial-behavior/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -191,8 +193,9 @@ export const saveCreditLiabilities = async (token: string, data: Record<string, 
   return response.json();
 };
 
-export const saveSavingsInsurance = async (token: string, data: Record<string, any>) => {
-  const response = await authenticatedFetch(`${BASE_URL}finance/savings-insurance/`, {
+// Step 5: Reliability & Tenure
+export const saveReliabilityTenure = async (token: string, data: Record<string, any>) => {
+  const response = await authenticatedFetch(`${BASE_URL}finance/reliability-tenure/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -207,40 +210,9 @@ export const saveSavingsInsurance = async (token: string, data: Record<string, a
   return response.json();
 };
 
-export const saveExpensesObligations = async (token: string, data: Record<string, any>) => {
-  const response = await authenticatedFetch(`${BASE_URL}finance/expenses-obligations/`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  });
-  if (!response.ok) {
-    const error = await response.json();
-    throw error;
-  }
-  return response.json();
-};
-
-export const saveBehavioralPsychometric = async (token: string, data: Record<string, any>) => {
-  const response = await authenticatedFetch(`${BASE_URL}finance/behavioral-psychometric/`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  });
-  if (!response.ok) {
-    const error = await response.json();
-    throw error;
-  }
-  return response.json();
-};
-
-export const saveGovernmentScheme = async (token: string, data: Record<string, any>) => {
-  const response = await authenticatedFetch(`${BASE_URL}finance/government-scheme/`, {
+// Step 6: Protection Readiness
+export const saveProtectionReadiness = async (token: string, data: Record<string, any>) => {
+  const response = await authenticatedFetch(`${BASE_URL}finance/protection-readiness/`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -438,12 +410,10 @@ const safeGet = async (url: string, token: string) => {
 
 export const getPersonalDemographic = async (token: string) => safeGet(`${BASE_URL}finance/personal-demographic/`, token);
 export const getIncomeEmployment = async (token: string) => safeGet(`${BASE_URL}finance/income-employment/`, token);
-export const getBankingAccess = async (token: string) => safeGet(`${BASE_URL}finance/banking-access/`, token);
-export const getCreditLiabilities = async (token: string) => safeGet(`${BASE_URL}finance/credit-liabilities/`, token);
-export const getSavingsInsurance = async (token: string) => safeGet(`${BASE_URL}finance/savings-insurance/`, token);
-export const getExpensesObligations = async (token: string) => safeGet(`${BASE_URL}finance/expenses-obligations/`, token);
-export const getBehavioralPsychometric = async (token: string) => safeGet(`${BASE_URL}finance/behavioral-psychometric/`, token);
-export const getGovernmentScheme = async (token: string) => safeGet(`${BASE_URL}finance/government-scheme/`, token);
+export const getIncomeStability = async (token: string) => safeGet(`${BASE_URL}finance/income-stability/`, token);
+export const getFinancialBehavior = async (token: string) => safeGet(`${BASE_URL}finance/financial-behavior/`, token);
+export const getReliabilityTenure = async (token: string) => safeGet(`${BASE_URL}finance/reliability-tenure/`, token);
+export const getProtectionReadiness = async (token: string) => safeGet(`${BASE_URL}finance/protection-readiness/`, token);
 
 // AI Chatbot APIs
 export const initAIChatSession = async (token: string) => {
