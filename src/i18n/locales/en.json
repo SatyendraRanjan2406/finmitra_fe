@@ -3,6 +3,18 @@
     "onboardingTitle": "Before We Begin",
     "onboardingSubtitle": "Please review and accept the following terms to continue with your financial health assessment",
     "purchaseTitle": "Purchase Consent",
+    "purchaseSubtitle": "Please review and accept the terms to proceed with your purchase of {{productName}}",
+    "agreementTitle": "Terms & Privacy Agreement",
+    "agreementDescOnboarding": "I acknowledge that I have read and understood the Privacy Policy, Terms & Conditions, and consent to the collection and processing of my personal data as described for the purpose of financial health assessment.",
+    "agreementDescPurchase": "I acknowledge that I have read and understood the Privacy Policy, Terms & Conditions, and consent to the collection of my KYC documents and personal data for this product purchase.",
+    "requiredNote": "Fields marked with * are required to proceed",
+    "decline": "Decline",
+    "accept": "I Accept & Continue"
+  },
+  "consent": {
+    "onboardingTitle": "Before We Begin",
+    "onboardingSubtitle": "Please review and accept the following terms to continue with your financial health assessment",
+    "purchaseTitle": "Purchase Consent",
     "purchaseSubtitle": "Please review and accept the following terms to proceed with purchasing {{productName}}",
     "dataCollectionTitle": "Data Collection & Usage",
     "dataCollectionDesc": "I consent to the collection and processing of my personal and financial information for assessing my financial health and providing personalized recommendations.",
