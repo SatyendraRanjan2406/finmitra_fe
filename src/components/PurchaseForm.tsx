@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,8 +12,10 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { initiatePurchase } from '@/lib/api';
 import { compressImage, compressVideo, compressPDF } from '@/lib/fileCompression';
-import { Loader2, Upload, CheckCircle, Video, StopCircle } from 'lucide-react';
+import { Loader2, Upload, CheckCircle, Video, StopCircle, Shield, FileText, Lock } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Checkbox } from '@/components/ui/checkbox';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
@@ -52,6 +55,7 @@ interface PurchaseFormProps {
 }
 
 export const PurchaseForm = ({ open, onClose, productId, productName, accessToken }: PurchaseFormProps) => {
+  const [consentGiven, setConsentGiven] = useState(false);
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [idProof, setIdProof] = useState<File | null>(null);
@@ -509,66 +513,172 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
     }
   };
 
+  const { t } = useTranslation();
+  const [purchaseConsents, setPurchaseConsents] = useState({
+    dataCollection: false,
+    termsConditions: false,
+    privacyPolicy: false,
+  });
+
+  const allConsentRequired = purchaseConsents.dataCollection && purchaseConsents.termsConditions && purchaseConsents.privacyPolicy;
+
+  const handleConsentChange = (key: keyof typeof purchaseConsents, checked: boolean) => {
+    setPurchaseConsents(prev => ({ ...prev, [key]: checked }));
+  };
+
+  const consentItems = [
+    {
+      key: 'dataCollection',
+      icon: <FileText className="h-5 w-5 text-primary" />,
+      title: t('consent.purchaseDataTitle'),
+      description: t('consent.purchaseDataDesc'),
+    },
+    {
+      key: 'termsConditions',
+      icon: <Shield className="h-5 w-5 text-primary" />,
+      title: t('consent.purchaseTermsTitle'),
+      description: t('consent.purchaseTermsDesc'),
+    },
+    {
+      key: 'privacyPolicy',
+      icon: <Lock className="h-5 w-5 text-primary" />,
+      title: t('consent.kycConsentTitle'),
+      description: t('consent.kycConsentDesc'),
+    },
+  ];
+
+  const renderConsentForm = () => (
+    <div className="space-y-4">
+      <div className="text-center space-y-2 mb-4">
+        <div className="mx-auto w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+          <Shield className="h-6 w-6 text-primary" />
+        </div>
+        <p className="text-sm text-muted-foreground">
+          {t('consent.purchaseSubtitle', { productName })}
+        </p>
+      </div>
+      <ScrollArea className="h-[250px] pr-4">
+        <div className="space-y-3">
+          {consentItems.map((item) => (
+            <div
+              key={item.key}
+              className="flex items-start space-x-3 p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
+            >
+              <Checkbox
+                id={`purchase-${item.key}`}
+                checked={purchaseConsents[item.key as keyof typeof purchaseConsents]}
+                onCheckedChange={(checked) => 
+                  handleConsentChange(item.key as keyof typeof purchaseConsents, checked as boolean)
+                }
+                className="mt-1 h-5 w-5"
+              />
+              <div className="flex-1 space-y-1">
+                <div className="flex items-center gap-2">
+                  {item.icon}
+                  <label
+                    htmlFor={`purchase-${item.key}`}
+                    className="text-sm font-medium cursor-pointer"
+                  >
+                    {item.title}
+                    <span className="text-destructive ml-1">*</span>
+                  </label>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
+      <p className="text-xs text-muted-foreground text-center">
+        {t('consent.requiredNote')}
+      </p>
+    </div>
+  );
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold">
-            Purchase {productName}
+            {!consentGiven ? t('consent.purchaseTitle') : `Purchase ${productName}`}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm text-muted-foreground">
-              <span>Step {step} of {totalSteps}</span>
-              <span>{Math.round(progress)}%</span>
+        {!consentGiven ? (
+          <div className="space-y-4">
+            {renderConsentForm()}
+            <div className="flex gap-3 pt-2">
+              <Button
+                variant="outline"
+                onClick={onClose}
+                className="flex-1"
+              >
+                {t('consent.decline')}
+              </Button>
+              <Button
+                onClick={() => setConsentGiven(true)}
+                disabled={!allConsentRequired}
+                className="flex-1"
+              >
+                {t('consent.accept')}
+              </Button>
             </div>
-            <Progress value={progress} className="h-2" />
           </div>
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            {renderStep()}
-
-            <div className="flex gap-3 pt-4">
-              {step > 1 && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setStep(step - 1)}
-                  className="flex-1"
-                >
-                  Back
-                </Button>
-              )}
-              
-              {step < totalSteps ? (
-                <Button
-                  type="button"
-                  onClick={handleNext}
-                  className="flex-1"
-                >
-                  Next
-                </Button>
-              ) : (
-                <Button
-                  type="submit"
-                  disabled={loading}
-                  className="flex-1"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Processing...
-                    </>
-                  ) : (
-                    'Submit Purchase'
-                  )}
-                </Button>
-              )}
+        ) : (
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm text-muted-foreground">
+                <span>Step {step} of {totalSteps}</span>
+                <span>{Math.round(progress)}%</span>
+              </div>
+              <Progress value={progress} className="h-2" />
             </div>
-          </form>
-        </div>
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              {renderStep()}
+
+              <div className="flex gap-3 pt-4">
+                {step > 1 && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setStep(step - 1)}
+                    className="flex-1"
+                  >
+                    Back
+                  </Button>
+                )}
+                
+                {step < totalSteps ? (
+                  <Button
+                    type="button"
+                    onClick={handleNext}
+                    className="flex-1"
+                  >
+                    Next
+                  </Button>
+                ) : (
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    className="flex-1"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      'Submit Purchase'
+                    )}
+                  </Button>
+                )}
+              </div>
+            </form>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );
