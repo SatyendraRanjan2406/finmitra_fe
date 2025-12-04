@@ -56,6 +56,6 @@ export const questionnaireQuestions: QuestionnaireQuestion[] = [
   // Step 6: Protection Readiness
   { id: 'has_health_insurance', field: 'has_health_insurance', label: 'Do you have health insurance?', type: 'dropdown', options: ['Yes', 'No', 'Not sure'], category: 'ProtectionReadiness' },
   { id: 'has_accident_life_insurance', field: 'has_accident_life_insurance', label: 'Do you have accident/life insurance?', type: 'dropdown', options: ['Yes', 'No', 'Not sure'], category: 'ProtectionReadiness' },
-  { id: 'emergency_expense_handling', field: 'emergency_expense_handling', label: 'How quickly can you handle an emergency expense?', type: 'dropdown', options: ['Immediately', 'Within 1 week', 'Within 1 month', 'Cannot handle'], category: 'ProtectionReadiness' },
-  { id: 'current_savings_fund', field: 'current_savings_fund', label: 'Current Emergency Savings', type: 'dropdown', options: ['None', 'Below ₹1,000', '₹1,001–5,000', '₹5,001–10,000', 'Above ₹10,000'], category: 'ProtectionReadiness' },
+  { id: 'emergency_expense_handling', field: 'emergency_expense_handling', label: 'How quickly can you handle ₹10,000 emergency expense?', type: 'dropdown', options: ['Immediately', 'Within 1 week', 'Within 1 month', 'Cannot manage'], category: 'ProtectionReadiness' },
+  { id: 'current_savings_fund', field: 'current_savings_fund', label: 'Current Emergency Savings', type: 'dropdown', options: ['₹0–500', '₹501–1,000', '₹1,001–5,000', '₹5,000+'], category: 'ProtectionReadiness' },
 ];
