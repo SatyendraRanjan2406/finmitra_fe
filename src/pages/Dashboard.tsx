@@ -67,14 +67,20 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   const fetchRiskRecommendation = async (riskName: string, riskLevel: string) => {
-    if (!accessToken || riskRecommendations[riskName]) return;
+    if (!accessToken) return;
+    // Skip if already loaded
+    if (riskRecommendations[riskName]) return;
     
     setRiskLoading(prev => ({ ...prev, [riskName]: true }));
     try {
+      console.log('Fetching risk recommendation for:', riskName, 'level:', riskLevel);
       const data = await getRiskRecommendation(accessToken, riskName, riskLevel);
+      console.log('Risk recommendation response:', data);
       setRiskRecommendations(prev => ({ ...prev, [riskName]: data }));
     } catch (error) {
       console.error('Failed to fetch risk recommendation:', error);
+      // Set empty object so we don't keep retrying
+      setRiskRecommendations(prev => ({ ...prev, [riskName]: { intro_section: 'Unable to load recommendations at this time.', behavioral_tag: '', risk_trigger: '', recommended_instruments: [] } as RiskRecommendation }));
       toast({ title: 'Error', description: 'Failed to load recommendations', variant: 'destructive' });
     } finally {
       setRiskLoading(prev => ({ ...prev, [riskName]: false }));
@@ -265,14 +271,20 @@ const Dashboard = () => {
                             </div>
                           ) : recommendation ? (
                             <div className="space-y-4">
-                              <p className="text-sm text-muted-foreground">{recommendation.intro_section}</p>
+                              {recommendation.intro_section && (
+                                <p className="text-sm text-muted-foreground">{recommendation.intro_section}</p>
+                              )}
                               <div className="flex items-center gap-2 flex-wrap">
-                                <Badge variant="outline" className="text-xs">{recommendation.behavioral_tag}</Badge>
-                                <span className="text-xs text-muted-foreground">• {recommendation.risk_trigger}</span>
+                                {recommendation.behavioral_tag && (
+                                  <Badge variant="outline" className="text-xs">{recommendation.behavioral_tag}</Badge>
+                                )}
+                                {recommendation.risk_trigger && (
+                                  <span className="text-xs text-muted-foreground">• {recommendation.risk_trigger}</span>
+                                )}
                               </div>
                               
                               {/* Horizontal scrollable product cards */}
-                              {recommendation.recommended_instruments && recommendation.recommended_instruments.length > 0 && (
+                              {recommendation.recommended_instruments && recommendation.recommended_instruments.length > 0 ? (
                                 <div className="overflow-x-auto scrollbar-hide -mx-2">
                                   <div className="flex gap-3 px-2 pb-2">
                                     {recommendation.recommended_instruments.map((instrument, idx) => (
@@ -294,6 +306,8 @@ const Dashboard = () => {
                                     ))}
                                   </div>
                                 </div>
+                              ) : (
+                                <p className="text-sm text-muted-foreground">No specific products recommended for this category.</p>
                               )}
                             </div>
                           ) : (
