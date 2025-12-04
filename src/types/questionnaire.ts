@@ -37,7 +37,7 @@ export const questionnaireQuestions: QuestionnaireQuestion[] = [
 
   // Step 3: Income Stability
   { id: 'monthly_income', field: 'monthly_income', label: 'Monthly Income Range', type: 'dropdown', options: ['₹5,000–10,000', '₹10,001–20,000', '₹20,001–30,000', '₹30,001–50,000', '₹50,000+'], category: 'IncomeStability' },
-  { id: 'income_drop_frequency', field: 'income_drop_frequency', label: 'How often does your income drop significantly?', type: 'dropdown', options: ['Never', 'Once', 'A few times', 'Often'], category: 'IncomeStability' },
+  { id: 'income_drop_frequency', field: 'income_drop_frequency', label: 'Income drop frequency in last 3 months', type: 'dropdown', options: ['Never', 'Once', 'Often', 'Almost every month'], category: 'IncomeStability' },
   { id: 'working_days_per_week', field: 'working_days_per_week', label: 'Working Days per Week', type: 'dropdown', options: ['1–2 days', '3–4 days', '5–6 days', '7 days'], category: 'IncomeStability' },
   { id: 'income_trend', field: 'income_trend', label: 'Income Trend over past 6 months', type: 'dropdown', options: ['Increased', 'Stable', 'Decreased'], category: 'IncomeStability' },
 
