@@ -12,10 +12,9 @@ import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
 import { initiatePurchase } from '@/lib/api';
 import { compressImage, compressVideo, compressPDF } from '@/lib/fileCompression';
-import { Loader2, Upload, CheckCircle, Video, StopCircle, Shield, FileText, Lock } from 'lucide-react';
+import { Loader2, Upload, CheckCircle, Video, StopCircle, Shield } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
@@ -514,38 +513,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
   };
 
   const { t } = useTranslation();
-  const [purchaseConsents, setPurchaseConsents] = useState({
-    dataCollection: false,
-    termsConditions: false,
-    privacyPolicy: false,
-  });
-
-  const allConsentRequired = purchaseConsents.dataCollection && purchaseConsents.termsConditions && purchaseConsents.privacyPolicy;
-
-  const handleConsentChange = (key: keyof typeof purchaseConsents, checked: boolean) => {
-    setPurchaseConsents(prev => ({ ...prev, [key]: checked }));
-  };
-
-  const consentItems = [
-    {
-      key: 'dataCollection',
-      icon: <FileText className="h-5 w-5 text-primary" />,
-      title: t('consent.purchaseDataTitle'),
-      description: t('consent.purchaseDataDesc'),
-    },
-    {
-      key: 'termsConditions',
-      icon: <Shield className="h-5 w-5 text-primary" />,
-      title: t('consent.purchaseTermsTitle'),
-      description: t('consent.purchaseTermsDesc'),
-    },
-    {
-      key: 'privacyPolicy',
-      icon: <Lock className="h-5 w-5 text-primary" />,
-      title: t('consent.kycConsentTitle'),
-      description: t('consent.kycConsentDesc'),
-    },
-  ];
+  const [purchaseConsent, setPurchaseConsent] = useState(false);
 
   const renderConsentForm = () => (
     <div className="space-y-4">
@@ -557,40 +525,25 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
           {t('consent.purchaseSubtitle', { productName })}
         </p>
       </div>
-      <ScrollArea className="h-[250px] pr-4">
-        <div className="space-y-3">
-          {consentItems.map((item) => (
-            <div
-              key={item.key}
-              className="flex items-start space-x-3 p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
-            >
-              <Checkbox
-                id={`purchase-${item.key}`}
-                checked={purchaseConsents[item.key as keyof typeof purchaseConsents]}
-                onCheckedChange={(checked) => 
-                  handleConsentChange(item.key as keyof typeof purchaseConsents, checked as boolean)
-                }
-                className="mt-1 h-5 w-5"
-              />
-              <div className="flex-1 space-y-1">
-                <div className="flex items-center gap-2">
-                  {item.icon}
-                  <label
-                    htmlFor={`purchase-${item.key}`}
-                    className="text-sm font-medium cursor-pointer"
-                  >
-                    {item.title}
-                    <span className="text-destructive ml-1">*</span>
-                  </label>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
+      <div className="flex items-start space-x-3 p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors">
+        <Checkbox
+          id="purchase-consent"
+          checked={purchaseConsent}
+          onCheckedChange={(checked) => setPurchaseConsent(checked as boolean)}
+          className="mt-1 h-5 w-5"
+        />
+        <div className="flex-1 space-y-1">
+          <label
+            htmlFor="purchase-consent"
+            className="text-sm font-medium cursor-pointer"
+          >
+            {t('consent.agreementTitle')} <span className="text-destructive">*</span>
+          </label>
+          <p className="text-xs text-muted-foreground">
+            {t('consent.agreementDescPurchase')}
+          </p>
         </div>
-      </ScrollArea>
+      </div>
       <p className="text-xs text-muted-foreground text-center">
         {t('consent.requiredNote')}
       </p>
@@ -619,7 +572,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
               </Button>
               <Button
                 onClick={() => setConsentGiven(true)}
-                disabled={!allConsentRequired}
+                disabled={!purchaseConsent}
                 className="flex-1"
               >
                 {t('consent.accept')}
