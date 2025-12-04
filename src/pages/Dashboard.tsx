@@ -239,67 +239,81 @@ const Dashboard = () => {
             </Card>
 
             {/* Risk Level Accordions - Separate Section */}
-            <Card>
+            <Card className="border-0 shadow-lg bg-gradient-to-br from-card to-muted/30">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base sm:text-lg flex items-center gap-2">
-                  <Shield className="h-5 w-5 text-primary" />
-                  Your score indication of your financial health - Know how you can improve it
+                  <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Shield className="h-5 w-5 text-primary" />
+                  </div>
+                  <span>Your score indication of your financial health - Know how you can improve it</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Accordion type="single" collapsible onValueChange={handleAccordionChange}>
+                <Accordion type="single" collapsible onValueChange={handleAccordionChange} className="space-y-3">
                   {RISK_CATEGORIES.map((category) => {
                     const riskLevel = uhfsData?.domain_risk?.[category.key as keyof typeof uhfsData.domain_risk] ?? 'Medium';
                     const recommendation = riskRecommendations[category.name];
                     const isLoading = riskLoading[category.name];
 
                     return (
-                      <AccordionItem key={category.name} value={category.name}>
-                        <AccordionTrigger className="hover:no-underline">
+                      <AccordionItem 
+                        key={category.name} 
+                        value={category.name}
+                        className="border border-border/40 rounded-xl px-4 bg-background/60 backdrop-blur-sm shadow-sm data-[state=open]:shadow-md data-[state=open]:border-primary/30 transition-all duration-200"
+                      >
+                        <AccordionTrigger className="hover:no-underline py-4">
                           <div className="flex items-center gap-3">
-                            <span className="font-medium">{category.name}</span>
-                            <Badge className={`${getRiskColor(riskLevel)} text-white`}>
+                            <div className={`h-3 w-3 rounded-full ${getRiskColor(riskLevel)}`} />
+                            <span className="font-semibold text-foreground">{category.name}</span>
+                            <Badge className={`${getRiskColor(riskLevel)} text-white shadow-sm`}>
                               {riskLevel}
                             </Badge>
                           </div>
                         </AccordionTrigger>
-                        <AccordionContent>
+                        <AccordionContent className="pb-4">
                           {isLoading ? (
-                            <div className="flex items-center justify-center py-8">
+                            <div className="flex items-center justify-center py-8 bg-muted/30 rounded-xl">
                               <Loader2 className="h-6 w-6 animate-spin text-primary" />
                               <span className="ml-2 text-muted-foreground">Loading recommendations...</span>
                             </div>
                           ) : recommendation ? (
                             <div className="space-y-4">
                               {recommendation.intro_section && (
-                                <p className="text-sm text-muted-foreground">{recommendation.intro_section}</p>
+                                <div className="bg-muted/40 rounded-xl p-4 border border-border/30">
+                                  <p className="text-sm text-muted-foreground leading-relaxed">{recommendation.intro_section}</p>
+                                </div>
                               )}
                               <div className="flex items-center gap-2 flex-wrap">
                                 {recommendation.behavioral_tag && (
-                                  <Badge variant="outline" className="text-xs">{recommendation.behavioral_tag}</Badge>
+                                  <Badge variant="secondary" className="text-xs bg-secondary/20 text-secondary-foreground border border-secondary/30">
+                                    {recommendation.behavioral_tag}
+                                  </Badge>
                                 )}
                                 {recommendation.risk_trigger && (
-                                  <span className="text-xs text-muted-foreground">• {recommendation.risk_trigger}</span>
+                                  <span className="text-xs text-muted-foreground bg-muted/50 px-3 py-1 rounded-full">
+                                    {recommendation.risk_trigger}
+                                  </span>
                                 )}
                               </div>
                               
                               {/* Horizontal scrollable product cards */}
                               {recommendation.recommended_instruments && recommendation.recommended_instruments.length > 0 ? (
-                                <div className="overflow-x-auto scrollbar-hide -mx-2">
-                                  <div className="flex gap-3 px-2 pb-2">
+                                <div className="overflow-x-auto scrollbar-hide -mx-2 pt-2">
+                                  <div className="flex gap-4 px-2 pb-2">
                                     {recommendation.recommended_instruments.map((instrument, idx) => (
                                       <Card 
                                         key={idx} 
-                                        className="flex-shrink-0 w-64 hover:shadow-md transition-shadow cursor-pointer border-border/50 hover:border-primary/50"
+                                        className="flex-shrink-0 w-72 border-0 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer bg-gradient-to-br from-card to-muted/20 hover:scale-[1.02] hover:-translate-y-1"
                                         onClick={() => navigate(`/product/${encodeURIComponent(instrument)}`)}
                                       >
-                                        <CardContent className="p-4">
-                                          <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                                            <Shield className="h-6 w-6 text-primary" />
+                                        <CardContent className="p-5">
+                                          <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4 shadow-inner">
+                                            <Shield className="h-7 w-7 text-primary" />
                                           </div>
-                                          <h4 className="font-semibold text-sm line-clamp-2 mb-2">{instrument}</h4>
-                                          <Button size="sm" variant="outline" className="w-full text-xs">
+                                          <h4 className="font-bold text-sm line-clamp-2 mb-3 text-foreground">{instrument}</h4>
+                                          <Button size="sm" className="w-full bg-primary/10 hover:bg-primary hover:text-primary-foreground text-primary border-0 font-medium transition-colors">
                                             View Details
+                                            <ArrowRight className="h-4 w-4 ml-1" />
                                           </Button>
                                         </CardContent>
                                       </Card>
@@ -307,11 +321,15 @@ const Dashboard = () => {
                                   </div>
                                 </div>
                               ) : (
-                                <p className="text-sm text-muted-foreground">No specific products recommended for this category.</p>
+                                <div className="bg-muted/30 rounded-xl p-6 text-center">
+                                  <p className="text-sm text-muted-foreground">No specific products recommended for this category.</p>
+                                </div>
                               )}
                             </div>
                           ) : (
-                            <p className="text-sm text-muted-foreground py-4">Click to load recommendations</p>
+                            <div className="bg-muted/30 rounded-xl p-6 text-center">
+                              <p className="text-sm text-muted-foreground">Click to load recommendations</p>
+                            </div>
                           )}
                         </AccordionContent>
                       </AccordionItem>
