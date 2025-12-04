@@ -228,44 +228,6 @@ const Dashboard = () => {
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </div>
-                
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-                  <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.income')} (I)</div>
-                    <Progress value={(uhfsData?.components?.I ?? 0) * 100} className="h-2" />
-                    <Badge variant="outline" className="text-xs w-full justify-center">
-                      {uhfsData?.domain_risk?.income ?? ''}
-                    </Badge>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.financial')} (F)</div>
-                    <Progress value={(uhfsData?.components?.F ?? 0) * 100} className="h-2" />
-                    <Badge variant="outline" className="text-xs w-full justify-center">
-                      {uhfsData?.domain_risk?.financial_behavior ?? ''}
-                    </Badge>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.reliability')} (R)</div>
-                    <Progress value={(uhfsData?.components?.R ?? 0) * 100} className="h-2" />
-                    <Badge variant="outline" className="text-xs w-full justify-center">
-                      {uhfsData?.domain_risk?.reliability ?? ''}
-                    </Badge>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.protection')} (P)</div>
-                    <Progress value={(uhfsData?.components?.P ?? 0) * 100} className="h-2" />
-                    <Badge variant="outline" className="text-xs w-full justify-center">
-                      {uhfsData?.domain_risk?.protection ?? ''}
-                    </Badge>
-                  </div>
-                  <div className="space-y-2 col-span-2 sm:col-span-1">
-                    <div className="text-xs sm:text-sm font-medium">{t('dashboard.literacy')} (L)</div>
-                    <Progress value={(uhfsData?.components?.L ?? 0) * 100} className="h-2" />
-                    <Badge variant="outline" className="text-xs w-full justify-center">
-                      {uhfsData?.domain_risk?.literacy ?? ''}
-                    </Badge>
-                  </div>
-                </div>
 
               </CardContent>
             </Card>
@@ -273,9 +235,9 @@ const Dashboard = () => {
             {/* Risk Level Accordions - Separate Section */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
+                <CardTitle className="text-base sm:text-lg flex items-center gap-2">
                   <Shield className="h-5 w-5 text-primary" />
-                  Risk Categories & Recommendations
+                  Your score indication of your financial health - Know how you can improve it
                 </CardTitle>
               </CardHeader>
               <CardContent>
