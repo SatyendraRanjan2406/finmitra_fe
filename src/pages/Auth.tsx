@@ -119,8 +119,8 @@ const Auth = () => {
     try {
       const data = await verifyOTP(getFullPhoneNumber(), otpCode);
       if (data.access && data.refresh && data.user) {
-        // Check if face is already enrolled
-        if (!data.face_profile?.is_enrolled) {
+        // Check if face is already enrolled using has_face_enrollment flag
+        if (data.has_face_enrollment === false) {
           // Show face enrollment option
           setTempToken(data.access);
           setShowEnrollment(true);
