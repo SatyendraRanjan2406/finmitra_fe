@@ -26,7 +26,7 @@ export const questionnaireQuestions: QuestionnaireQuestion[] = [
   { id: 'gender', field: 'gender', label: 'Gender', type: 'dropdown', options: ['Male', 'Female', 'Other'], category: 'PersonalDemographic' },
   { id: 'state', field: 'state', label: 'State', type: 'text', category: 'PersonalDemographic' },
   { id: 'city_district', field: 'city_district', label: 'City / District', type: 'text', category: 'PersonalDemographic' },
-  { id: 'occupation_type', field: 'occupation_type', label: 'Occupation Type', type: 'dropdown', options: ['Gig worker', 'Delivery Worker', 'Auto Driver', 'Small Retailer', 'Farmer', 'Other'], category: 'PersonalDemographic' },
+  { id: 'occupation_type', field: 'occupation_type', label: 'Occupation Type', type: 'dropdown', options: ['Gig worker', 'Small retailer', 'Farmer', 'Other'], category: 'PersonalDemographic' },
   { id: 'marital_status', field: 'marital_status', label: 'Marital Status', type: 'dropdown', options: ['Married', 'Single', 'Other'], category: 'PersonalDemographic' },
   { id: 'children', field: 'children', label: 'Do you have children?', type: 'dropdown', options: ['Yes', 'No'], category: 'PersonalDemographic' },
   { id: 'dependents', field: 'dependents', label: 'Number of dependents', type: 'number', category: 'PersonalDemographic', min: 0, max: 20 },
