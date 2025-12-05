@@ -30,7 +30,7 @@ export const questionnaireQuestions: QuestionnaireQuestion[] = [
   { id: 'marital_status', field: 'marital_status', label: 'Marital Status', type: 'dropdown', options: ['Married', 'Single', 'Other'], category: 'PersonalDemographic' },
   { id: 'children', field: 'children', label: 'Do you have children?', type: 'dropdown', options: ['Yes', 'No'], category: 'PersonalDemographic' },
   { id: 'dependents', field: 'dependents', label: 'Number of dependents', type: 'number', category: 'PersonalDemographic', min: 0, max: 20 },
-  { id: 'education_level', field: 'education_level', label: 'Education Level', type: 'dropdown', options: ['None', 'School', 'Graduate', 'Post-Graduate', 'Other'], category: 'PersonalDemographic' },
+  { id: 'education_level', field: 'education_level', label: 'Education Level', type: 'dropdown', options: ['None', 'School', 'College', 'Graduate', 'Other'], category: 'PersonalDemographic' },
 
   // Step 2: Income & Employment
   { id: 'primary_income_source', field: 'primary_income_source', label: 'Primary Source of Income', type: 'dropdown', options: ['Swiggy', 'Zomato', 'Uber', 'Ola', 'Rapido', 'Amazon Flex', 'Dunzo', 'BigBasket', 'Other'], category: 'IncomeEmployment' },
