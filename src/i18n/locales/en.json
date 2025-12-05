@@ -1,4 +1,94 @@
 {
+  "indexPage": {
+    "hero": {
+      "title": "Your money. Your life.",
+      "titleHighlight": "Made simple.",
+      "subtitle": "No matter how you earn — on the road, on the farm, or after retirement — FinMitra is your friendly partner to manage money, grow savings, and stay secure.",
+      "tagline": "Simple tools. Real choices. A secure tomorrow.",
+      "getStartedFree": "Get Started — It's Free",
+      "seeHowItWorks": "See How It Works"
+    },
+    "whoIsFor": {
+      "title": "Who This Is For"
+    },
+    "audiences": {
+      "gigWorkers": {
+        "title": "For Gig Workers & Daily Earners",
+        "description": "If you're a driver, delivery partner, daily-wage worker or freelance service provider — track what you earn, save for rainy days, and access small loans when you need a little extra."
+      },
+      "farmers": {
+        "title": "For Farmers & Rural Earners",
+        "description": "No formal salary, unstable income, seasonal work? FinMitra adapts — help with savings even in lean months, crop-cycle–friendly loans, and financial tools that speak your language and match your rhythm."
+      },
+      "retirees": {
+        "title": "For Retired Folks & Seniors",
+        "description": "Pension, savings, health needs — FinMitra helps you manage expenses, build a safety net for yourself and your family, and plan for unexpected times — without complexity or jargon."
+      }
+    },
+    "whatYouGet": {
+      "title": "What You Get — Everyday Tools That Work"
+    },
+    "features": {
+      "savings": {
+        "title": "Goal-based saving and micro-investments",
+        "description": "Even small contributions add up over time."
+      },
+      "loans": {
+        "title": "Micro-loans & flexible credit",
+        "description": "Get support when you need it, without heavy paperwork."
+      },
+      "tracking": {
+        "title": "Expense & income tracking made simple",
+        "description": "See what's coming in and going out, so you stay in control."
+      },
+      "insurance": {
+        "title": "Family security & basic insurance options",
+        "description": "Peace of mind for you and those you care about."
+      }
+    },
+    "whyChoose": {
+      "title": "Why Choose FinMitra"
+    },
+    "reasons": {
+      "everyday": "Built for everyday people — not just high-net-worth investors.",
+      "noMoney": "No big money needed — start with what you can spare.",
+      "language": "Language-friendly & easy to use — even if you're new to digital finance.",
+      "transparent": "Transparent, honest and trustworthy — no hidden fees or fine print.",
+      "flexible": "Works around your life — for irregular incomes, seasonal earnings, or fixed pension."
+    },
+    "howItWorks": {
+      "title": "How It Works — In 3 Simple Steps",
+      "tagline": "One app. Your money. Your future."
+    },
+    "steps": {
+      "step1": {
+        "title": "Install the app & sign up",
+        "description": "Quick, digital and easy."
+      },
+      "step2": {
+        "title": "Tell us what you earn and what you need",
+        "description": "Savings, loan, security or growth."
+      },
+      "step3": {
+        "title": "Start saving, borrowing, tracking or investing",
+        "description": "Manage everything from one app."
+      }
+    },
+    "promise": {
+      "title": "Our Promise",
+      "text": "At FinMitra, we believe financial tools should be for everyone — not just the rich. Whether you earn daily wages, harvest crops, or depend on a pension — we're here to help you build security, grow savings, and plan for tomorrow — with",
+      "highlight": "clarity, honesty, and ease."
+    },
+    "cta": {
+      "title": "Ready to take control of your finances?"
+    },
+    "footer": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "contact": "Contact",
+      "copyright": "© 2024 FinMitra. All rights reserved."
+    }
+  },
   "consent": {
     "onboardingTitle": "Before We Begin",
     "onboardingSubtitle": "Please review and accept the following terms to continue with your financial health assessment",
