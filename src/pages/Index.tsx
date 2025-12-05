@@ -14,8 +14,11 @@ import farmersImg from '@/assets/farmers.png';
 import retireesImg from '@/assets/retirees.png';
 import { Carousel, CarouselContent, CarouselItem, CarouselApi } from '@/components/ui/carousel';
 import { useEffect, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import { VideoModal } from '@/components/VideoModal';
 
 const Index = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { isAuthenticated, needsQuestionnaire } = useAuth();
 
@@ -33,24 +36,25 @@ const Index = () => {
 
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [showVideoModal, setShowVideoModal] = useState(false);
 
   const audiences = [
     {
       image: gigWorkerImg,
-      title: "For Gig Workers & Daily Earners",
-      description: "If you're a driver, delivery partner, daily-wage worker or freelance service provider — track what you earn, save for rainy days, and access small loans when you need a little extra.",
+      title: t('indexPage.audiences.gigWorkers.title'),
+      description: t('indexPage.audiences.gigWorkers.description'),
       color: "bg-accent"
     },
     {
       image: farmersImg,
-      title: "For Farmers & Rural Earners",
-      description: "No formal salary, unstable income, seasonal work? FinMitra adapts — help with savings even in lean months, crop-cycle–friendly loans, and financial tools that speak your language and match your rhythm.",
+      title: t('indexPage.audiences.farmers.title'),
+      description: t('indexPage.audiences.farmers.description'),
       color: "bg-secondary"
     },
     {
       image: retireesImg,
-      title: "For Retired Folks & Seniors",
-      description: "Pension, savings, health needs — FinMitra helps you manage expenses, build a safety net for yourself and your family, and plan for unexpected times — without complexity or jargon.",
+      title: t('indexPage.audiences.retirees.title'),
+      description: t('indexPage.audiences.retirees.description'),
       color: "bg-primary"
     }
   ];
@@ -83,38 +87,38 @@ const Index = () => {
   const features = [
     {
       icon: Target,
-      title: "Goal-based saving and micro-investments",
-      description: "Even small contributions add up over time."
+      title: t('indexPage.features.savings.title'),
+      description: t('indexPage.features.savings.description')
     },
     {
       icon: CreditCard,
-      title: "Micro-loans & flexible credit",
-      description: "Get support when you need it, without heavy paperwork."
+      title: t('indexPage.features.loans.title'),
+      description: t('indexPage.features.loans.description')
     },
     {
       icon: BarChart3,
-      title: "Expense & income tracking made simple",
-      description: "See what's coming in and going out, so you stay in control."
+      title: t('indexPage.features.tracking.title'),
+      description: t('indexPage.features.tracking.description')
     },
     {
       icon: Shield,
-      title: "Family security & basic insurance options",
-      description: "Peace of mind for you and those you care about."
+      title: t('indexPage.features.insurance.title'),
+      description: t('indexPage.features.insurance.description')
     }
   ];
 
   const reasons = [
-    { icon: Users, text: "Built for everyday people — not just high-net-worth investors." },
-    { icon: Sparkles, text: "No big money needed — start with what you can spare." },
-    { icon: Globe, text: "Language-friendly & easy to use — even if you're new to digital finance." },
-    { icon: Eye, text: "Transparent, honest and trustworthy — no hidden fees or fine print." },
-    { icon: Lock, text: "Works around your life — for irregular incomes, seasonal earnings, or fixed pension." }
+    { icon: Users, text: t('indexPage.reasons.everyday') },
+    { icon: Sparkles, text: t('indexPage.reasons.noMoney') },
+    { icon: Globe, text: t('indexPage.reasons.language') },
+    { icon: Eye, text: t('indexPage.reasons.transparent') },
+    { icon: Lock, text: t('indexPage.reasons.flexible') }
   ];
 
   const steps = [
-    { number: "1", title: "Install the app & sign up", description: "Quick, digital and easy." },
-    { number: "2", title: "Tell us what you earn and what you need", description: "Savings, loan, security or growth." },
-    { number: "3", title: "Start saving, borrowing, tracking or investing", description: "Manage everything from one app." }
+    { number: "1", title: t('indexPage.steps.step1.title'), description: t('indexPage.steps.step1.description') },
+    { number: "2", title: t('indexPage.steps.step2.title'), description: t('indexPage.steps.step2.description') },
+    { number: "3", title: t('indexPage.steps.step3.title'), description: t('indexPage.steps.step3.description') }
   ];
 
   return (
@@ -127,7 +131,7 @@ const Index = () => {
             <div className="flex items-center gap-3 sm:gap-4">
               <LanguageSelector />
               <Button onClick={handleGetStarted} className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                Get Started
+                {t('common.getStarted')}
               </Button>
             </div>
           </div>
@@ -139,14 +143,14 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
             <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight text-foreground">
-              Your money. Your life.{' '}
-              <span className="text-accent">Made simple.</span>
+              {t('indexPage.hero.title')}{' '}
+              <span className="text-accent">{t('indexPage.hero.titleHighlight')}</span>
             </h1>
             <p className="text-lg sm:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              No matter how you earn — on the road, on the farm, or after retirement — FinMitra is your friendly partner to manage money, grow savings, and stay secure.
+              {t('indexPage.hero.subtitle')}
             </p>
             <p className="text-base sm:text-lg text-support font-medium">
-              Simple tools. Real choices. A secure tomorrow.
+              {t('indexPage.hero.tagline')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Button 
@@ -154,16 +158,17 @@ const Index = () => {
                 size="lg" 
                 className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg h-14 px-8 shadow-lg"
               >
-                Get Started — It's Free
+                {t('indexPage.hero.getStartedFree')}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button 
                 variant="outline" 
                 size="lg" 
                 className="text-lg h-14 px-8 border-border text-foreground hover:bg-muted"
+                onClick={() => setShowVideoModal(true)}
               >
                 <Play className="mr-2 h-5 w-5" />
-                See How It Works
+                {t('indexPage.hero.seeHowItWorks')}
               </Button>
             </div>
           </div>
@@ -175,7 +180,7 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
-              Who This Is For
+              {t('indexPage.whoIsFor.title')}
             </h2>
           </div>
           
@@ -257,7 +262,7 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
-              What You Get — Everyday Tools That Work
+              {t('indexPage.whatYouGet.title')}
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
@@ -284,7 +289,7 @@ const Index = () => {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-4">
-                Why Choose FinMitra
+                {t('indexPage.whyChoose.title')}
               </h2>
             </div>
             <div className="space-y-4">
@@ -308,7 +313,7 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">
-              How It Works — In 3 Simple Steps
+              {t('indexPage.howItWorks.title')}
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
@@ -324,14 +329,14 @@ const Index = () => {
           </div>
           <div className="text-center mt-12 sm:mt-16">
             <p className="text-xl sm:text-2xl font-medium mb-8 text-primary-foreground/90">
-              "One app. Your money. Your future."
+              "{t('indexPage.howItWorks.tagline')}"
             </p>
             <Button 
               onClick={handleGetStarted} 
               size="lg" 
               className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg h-14 px-10 shadow-xl"
             >
-              Get Started
+              {t('common.getStarted')}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
@@ -343,13 +348,12 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-8">
-              Our Promise
+              {t('indexPage.promise.title')}
             </h2>
             <div className="bg-warm rounded-3xl p-8 sm:p-12 border border-border">
               <p className="text-lg sm:text-xl text-foreground leading-relaxed">
-                At FinMitra, we believe financial tools should be for everyone — not just the rich.
-                Whether you earn daily wages, harvest crops, or depend on a pension — we're here to help you build security, grow savings, and plan for tomorrow — with{' '}
-                <span className="font-semibold text-secondary">clarity, honesty, and ease.</span>
+                {t('indexPage.promise.text')}{' '}
+                <span className="font-semibold text-secondary">{t('indexPage.promise.highlight')}</span>
               </p>
             </div>
           </div>
@@ -361,14 +365,14 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-background mb-6">
-              Ready to take control of your finances?
+              {t('indexPage.cta.title')}
             </h2>
             <Button 
               onClick={handleGetStarted} 
               size="lg" 
               className="bg-accent hover:bg-accent/90 text-accent-foreground text-lg h-14 px-10"
             >
-              Get Started — It's Free
+              {t('indexPage.hero.getStartedFree')}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
@@ -381,14 +385,16 @@ const Index = () => {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <img src={finmitraLogo} alt="FinMitra" className="h-10 w-auto brightness-0 invert opacity-90" />
             <div className="flex items-center gap-6 text-sm">
-              <a href="#" className="hover:text-accent transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-accent transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-accent transition-colors">Contact</a>
+              <a href="#" className="hover:text-accent transition-colors">{t('indexPage.footer.privacy')}</a>
+              <a href="#" className="hover:text-accent transition-colors">{t('indexPage.footer.terms')}</a>
+              <a href="#" className="hover:text-accent transition-colors">{t('indexPage.footer.contact')}</a>
             </div>
-            <p className="text-sm text-primary-foreground/70">© 2024 FinMitra. All rights reserved.</p>
+            <p className="text-sm text-primary-foreground/70">{t('indexPage.footer.copyright')}</p>
           </div>
         </div>
       </footer>
+
+      <VideoModal open={showVideoModal} onOpenChange={setShowVideoModal} />
     </div>
   );
 };
