@@ -311,5 +311,43 @@
     "reliability": "વિશ્વસનીયતા",
     "protection": "રક્ષણ",
     "literacy": "સાક્ષરતા"
+  },
+  "purchase": {
+    "title": "{{productName}} ખરીદો",
+    "stepOf": "પગલું {{current}} / {{total}}",
+    "step1Title": "ઉત્પાદન વિગતો",
+    "step2Title": "વ્યક્તિગત માહિતી",
+    "step3Title": "KYC દસ્તાવેજો",
+    "premiumAmount": "અપેક્ષિત પ્રીમિયમ રકમ (₹)",
+    "premiumFrequency": "અપેક્ષિત પ્રીમિયમ ફ્રીક્વન્સી",
+    "tenureYears": "અપેક્ષિત મુદત (વર્ષો)",
+    "policyNumber": "પૉલિસી નંબર (વૈકલ્પિક - જારી થયા પછી ભરો)",
+    "policyPlaceholder": "જો હજુ જારી નથી થયું તો ખાલી છોડો",
+    "fullName": "પૂરું નામ",
+    "email": "ઇમેઇલ",
+    "phone": "ફોન નંબર",
+    "idProof": "ID પ્રૂફ (આધાર/પાન)",
+    "addressProof": "સરનામાનું પ્રમાણ",
+    "videoVerification": "વિડીયો વેરિફિકેશન (સેલ્ફી વિડીયો)",
+    "uploadVideo": "વિડીયો અપલોડ કરો",
+    "recordVideo": "વિડીયો રેકોર્ડ કરો",
+    "startRecording": "રેકોર્ડિંગ શરૂ કરો",
+    "stopRecording": "રેકોર્ડિંગ બંધ કરો",
+    "recordAgain": "ફરીથી રેકોર્ડ કરો",
+    "videoHint": "તમારું ID પ્રૂફ સ્પષ્ટ રીતે બતાવતો ટૂંકો વિડીયો રેકોર્ડ કરો",
+    "frequency": {
+      "monthly": "માસિક",
+      "quarterly": "ત્રિમાસિક",
+      "halfYearly": "અર્ધ-વાર્ષિક",
+      "yearly": "વાર્ષિક",
+      "oneTime": "એક વખત"
+    },
+    "selectFrequency": "ફ્રીક્વન્સી પસંદ કરો",
+    "missingDocs": "દસ્તાવેજો નથી",
+    "missingDocsDesc": "બધા જરૂરી દસ્તાવેજો અપલોડ કરો",
+    "processing": "પ્રોસેસ થઈ રહ્યું છે...",
+    "submitPurchase": "ખરીદી સબમિટ કરો",
+    "back": "પાછળ",
+    "next": "આગળ"
   }
 }

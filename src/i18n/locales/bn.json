@@ -311,5 +311,43 @@
     "reliability": "নির্ভরযোগ্যতা",
     "protection": "সুরক্ষা",
     "literacy": "সাক্ষরতা"
+  },
+  "purchase": {
+    "title": "{{productName}} ক্রয়",
+    "stepOf": "ধাপ {{current}} / {{total}}",
+    "step1Title": "পণ্যের বিবরণ",
+    "step2Title": "ব্যক্তিগত তথ্য",
+    "step3Title": "KYC নথি",
+    "premiumAmount": "প্রত্যাশিত প্রিমিয়াম পরিমাণ (₹)",
+    "premiumFrequency": "প্রত্যাশিত প্রিমিয়াম ফ্রিকোয়েন্সি",
+    "tenureYears": "প্রত্যাশিত মেয়াদ (বছর)",
+    "policyNumber": "পলিসি নম্বর (ঐচ্ছিক - ইস্যু হওয়ার পর পূরণ করুন)",
+    "policyPlaceholder": "এখনও ইস্যু না হলে খালি রাখুন",
+    "fullName": "পূর্ণ নাম",
+    "email": "ইমেইল",
+    "phone": "ফোন নম্বর",
+    "idProof": "আইডি প্রমাণ (আধার/প্যান)",
+    "addressProof": "ঠিকানার প্রমাণ",
+    "videoVerification": "ভিডিও যাচাইকরণ (সেলফি ভিডিও)",
+    "uploadVideo": "ভিডিও আপলোড করুন",
+    "recordVideo": "ভিডিও রেকর্ড করুন",
+    "startRecording": "রেকর্ডিং শুরু করুন",
+    "stopRecording": "রেকর্ডিং বন্ধ করুন",
+    "recordAgain": "আবার রেকর্ড করুন",
+    "videoHint": "আপনার আইডি প্রমাণ স্পষ্টভাবে দেখিয়ে একটি ছোট ভিডিও রেকর্ড করুন",
+    "frequency": {
+      "monthly": "মাসিক",
+      "quarterly": "ত্রৈমাসিক",
+      "halfYearly": "অর্ধ-বার্ষিক",
+      "yearly": "বার্ষিক",
+      "oneTime": "একবার"
+    },
+    "selectFrequency": "ফ্রিকোয়েন্সি নির্বাচন করুন",
+    "missingDocs": "নথি নেই",
+    "missingDocsDesc": "সমস্ত প্রয়োজনীয় নথি আপলোড করুন",
+    "processing": "প্রক্রিয়াকরণ হচ্ছে...",
+    "submitPurchase": "ক্রয় জমা দিন",
+    "back": "পিছনে",
+    "next": "পরবর্তী"
   }
 }

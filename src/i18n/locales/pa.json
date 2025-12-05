@@ -311,5 +311,43 @@
     "reliability": "ਭਰੋਸੇਯੋਗਤਾ",
     "protection": "ਸੁਰੱਖਿਆ",
     "literacy": "ਸਾਖਰਤਾ"
+  },
+  "purchase": {
+    "title": "{{productName}} ਖਰੀਦੋ",
+    "stepOf": "ਕਦਮ {{current}} / {{total}}",
+    "step1Title": "ਉਤਪਾਦ ਵੇਰਵੇ",
+    "step2Title": "ਨਿੱਜੀ ਜਾਣਕਾਰੀ",
+    "step3Title": "KYC ਦਸਤਾਵੇਜ਼",
+    "premiumAmount": "ਉਮੀਦ ਕੀਤੀ ਪ੍ਰੀਮੀਅਮ ਰਕਮ (₹)",
+    "premiumFrequency": "ਉਮੀਦ ਕੀਤੀ ਪ੍ਰੀਮੀਅਮ ਫ੍ਰੀਕੁਐਂਸੀ",
+    "tenureYears": "ਉਮੀਦ ਕੀਤੀ ਮਿਆਦ (ਸਾਲ)",
+    "policyNumber": "ਪਾਲਿਸੀ ਨੰਬਰ (ਵਿਕਲਪਿਕ - ਜਾਰੀ ਹੋਣ ਤੋਂ ਬਾਅਦ ਭਰੋ)",
+    "policyPlaceholder": "ਜੇ ਅਜੇ ਜਾਰੀ ਨਹੀਂ ਹੋਇਆ ਤਾਂ ਖਾਲੀ ਛੱਡੋ",
+    "fullName": "ਪੂਰਾ ਨਾਂ",
+    "email": "ਈਮੇਲ",
+    "phone": "ਫ਼ੋਨ ਨੰਬਰ",
+    "idProof": "ਪਛਾਣ ਪ੍ਰਮਾਣ (ਆਧਾਰ/ਪੈਨ)",
+    "addressProof": "ਪਤਾ ਪ੍ਰਮਾਣ",
+    "videoVerification": "ਵੀਡੀਓ ਤਸਦੀਕ (ਸੈਲਫੀ ਵੀਡੀਓ)",
+    "uploadVideo": "ਵੀਡੀਓ ਅੱਪਲੋਡ ਕਰੋ",
+    "recordVideo": "ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰੋ",
+    "startRecording": "ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰੋ",
+    "stopRecording": "ਰਿਕਾਰਡਿੰਗ ਬੰਦ ਕਰੋ",
+    "recordAgain": "ਦੁਬਾਰਾ ਰਿਕਾਰਡ ਕਰੋ",
+    "videoHint": "ਆਪਣਾ ਪਛਾਣ ਪ੍ਰਮਾਣ ਸਪੱਸ਼ਟ ਤੌਰ 'ਤੇ ਦਿਖਾਉਂਦੇ ਹੋਏ ਇੱਕ ਛੋਟੀ ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰੋ",
+    "frequency": {
+      "monthly": "ਮਾਸਿਕ",
+      "quarterly": "ਤਿਮਾਹੀ",
+      "halfYearly": "ਅਰਧ-ਸਾਲਾਨਾ",
+      "yearly": "ਸਾਲਾਨਾ",
+      "oneTime": "ਇੱਕ ਵਾਰ"
+    },
+    "selectFrequency": "ਫ੍ਰੀਕੁਐਂਸੀ ਚੁਣੋ",
+    "missingDocs": "ਦਸਤਾਵੇਜ਼ ਨਹੀਂ ਹਨ",
+    "missingDocsDesc": "ਸਾਰੇ ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼ ਅੱਪਲੋਡ ਕਰੋ",
+    "processing": "ਪ੍ਰੋਸੈਸ ਹੋ ਰਿਹਾ ਹੈ...",
+    "submitPurchase": "ਖਰੀਦ ਜਮ੍ਹਾਂ ਕਰੋ",
+    "back": "ਪਿੱਛੇ",
+    "next": "ਅੱਗੇ"
   }
 }
