@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -385,7 +385,7 @@ const Index = () => {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <img src={finmitraLogo} alt="FinMitra" className="h-10 w-auto brightness-0 invert opacity-90" />
             <div className="flex items-center gap-6 text-sm">
-              <a href="#" className="hover:text-accent transition-colors">{t('indexPage.footer.privacy')}</a>
+              <Link to="/privacy-policy" className="hover:text-accent transition-colors">{t('indexPage.footer.privacy')}</Link>
               <a href="#" className="hover:text-accent transition-colors">{t('indexPage.footer.terms')}</a>
               <a href="#" className="hover:text-accent transition-colors">{t('indexPage.footer.contact')}</a>
             </div>
