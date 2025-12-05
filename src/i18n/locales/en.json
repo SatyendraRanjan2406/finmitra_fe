@@ -283,12 +283,10 @@
     "categories": {
       "PersonalDemographic": "Personal & Demographic Information",
       "IncomeEmployment": "Income & Employment Details",
-      "BankingFinancialAccess": "Banking & Financial Access",
-      "CreditLiabilities": "Credit & Liabilities",
-      "SavingsInsurance": "Savings & Insurance",
-      "ExpensesObligations": "Expenses & Obligations",
-      "BehavioralPsychometric": "Behavioral & Financial Habits",
-      "GovernmentSchemeEligibility": "Government Scheme Eligibility"
+      "IncomeStability": "Income Stability",
+      "FinancialBehavior": "Financial Behavior",
+      "ReliabilityTenure": "Reliability & Tenure",
+      "ProtectionReadiness": "Protection Readiness"
     },
     "progressSaved": "Progress saved",
     "calculating": "Calculating your score...",
