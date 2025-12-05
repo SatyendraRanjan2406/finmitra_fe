@@ -311,5 +311,43 @@
     "reliability": "విశ్వసనీయత",
     "protection": "రక్షణ",
     "literacy": "అక్షరాస్యత"
+  },
+  "purchase": {
+    "title": "{{productName}} కొనుగోలు",
+    "stepOf": "దశ {{current}} / {{total}}",
+    "step1Title": "ఉత్పత్తి వివరాలు",
+    "step2Title": "వ్యక్తిగత సమాచారం",
+    "step3Title": "KYC పత్రాలు",
+    "premiumAmount": "ఆశించిన ప్రీమియం మొత్తం (₹)",
+    "premiumFrequency": "ఆశించిన ప్రీమియం ఫ్రీక్వెన్సీ",
+    "tenureYears": "ఆశించిన వ్యవధి (సంవత్సరాలు)",
+    "policyNumber": "పాలసీ నంబర్ (ఐచ్ఛిక - జారీ అయిన తర్వాత నింపండి)",
+    "policyPlaceholder": "ఇంకా జారీ కాకపోతే ఖాళీగా ఉంచండి",
+    "fullName": "పూర్తి పేరు",
+    "email": "ఇమెయిల్",
+    "phone": "ఫోన్ నంబర్",
+    "idProof": "ID ప్రూఫ్ (ఆధార్/పాన్)",
+    "addressProof": "అడ్రస్ ప్రూఫ్",
+    "videoVerification": "వీడియో వెరిఫికేషన్ (సెల్ఫీ వీడియో)",
+    "uploadVideo": "వీడియో అప్‌లోడ్ చేయండి",
+    "recordVideo": "వీడియో రికార్డ్ చేయండి",
+    "startRecording": "రికార్డింగ్ ప్రారంభించు",
+    "stopRecording": "రికార్డింగ్ ఆపు",
+    "recordAgain": "మళ్ళీ రికార్డ్ చేయండి",
+    "videoHint": "మీ ID ప్రూఫ్ స్పష్టంగా చూపిస్తూ చిన్న వీడియో రికార్డ్ చేయండి",
+    "frequency": {
+      "monthly": "నెలవారీ",
+      "quarterly": "త్రైమాసికం",
+      "halfYearly": "అర్ధ సంవత్సరం",
+      "yearly": "సంవత్సరం",
+      "oneTime": "ఒక్కసారి"
+    },
+    "selectFrequency": "ఫ్రీక్వెన్సీ ఎంచుకోండి",
+    "missingDocs": "పత్రాలు లేవు",
+    "missingDocsDesc": "అన్ని అవసరమైన పత్రాలను అప్‌లోడ్ చేయండి",
+    "processing": "ప్రాసెస్ అవుతోంది...",
+    "submitPurchase": "కొనుగోలు సమర్పించండి",
+    "back": "వెనక్కి",
+    "next": "తదుపరి"
   }
 }

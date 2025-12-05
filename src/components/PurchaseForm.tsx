@@ -285,7 +285,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
         return (
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="premium_amount">Expected Premium Amount (₹)</Label>
+              <Label htmlFor="premium_amount">{t('purchase.premiumAmount')}</Label>
               <Input
                 id="premium_amount"
                 type="number"
@@ -299,17 +299,17 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="premium_frequency">Expected Premium Frequency</Label>
+              <Label htmlFor="premium_frequency">{t('purchase.premiumFrequency')}</Label>
               <Select onValueChange={(value) => setValue('premium_frequency', value)}>
                 <SelectTrigger className="border-primary/30">
-                  <SelectValue placeholder="Select frequency" />
+                  <SelectValue placeholder={t('purchase.selectFrequency')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="MONTHLY">Monthly</SelectItem>
-                  <SelectItem value="QUARTERLY">Quarterly</SelectItem>
-                  <SelectItem value="HALF_YEARLY">Half Yearly</SelectItem>
-                  <SelectItem value="YEARLY">Yearly</SelectItem>
-                  <SelectItem value="ONE_TIME">One Time</SelectItem>
+                  <SelectItem value="MONTHLY">{t('purchase.frequency.monthly')}</SelectItem>
+                  <SelectItem value="QUARTERLY">{t('purchase.frequency.quarterly')}</SelectItem>
+                  <SelectItem value="HALF_YEARLY">{t('purchase.frequency.halfYearly')}</SelectItem>
+                  <SelectItem value="YEARLY">{t('purchase.frequency.yearly')}</SelectItem>
+                  <SelectItem value="ONE_TIME">{t('purchase.frequency.oneTime')}</SelectItem>
                 </SelectContent>
               </Select>
               {errors.premium_frequency && (
@@ -318,7 +318,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="tenure_years">Expected Tenure (Years)</Label>
+              <Label htmlFor="tenure_years">{t('purchase.tenureYears')}</Label>
               <Input
                 id="tenure_years"
                 type="number"
@@ -331,12 +331,12 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="policy_number">Policy Number (Optional - filled after issuance)</Label>
+              <Label htmlFor="policy_number">{t('purchase.policyNumber')}</Label>
               <Input
                 id="policy_number"
                 {...register('policy_number')}
                 className="border-primary/30"
-                placeholder="Leave blank if not yet issued"
+                placeholder={t('purchase.policyPlaceholder')}
               />
             </div>
           </div>
@@ -346,7 +346,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
         return (
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="full_name">Full Name</Label>
+              <Label htmlFor="full_name">{t('purchase.fullName')}</Label>
               <Input
                 id="full_name"
                 {...register('full_name')}
@@ -358,7 +358,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('purchase.email')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -371,7 +371,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone Number</Label>
+              <Label htmlFor="phone">{t('purchase.phone')}</Label>
               <Input
                 id="phone"
                 type="tel"
@@ -389,7 +389,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
         return (
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="id_proof">ID Proof (Aadhaar/PAN)</Label>
+              <Label htmlFor="id_proof">{t('purchase.idProof')}</Label>
               <div className="flex items-center gap-2">
                 <Input
                   id="id_proof"
@@ -403,7 +403,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="address_proof">Address Proof</Label>
+              <Label htmlFor="address_proof">{t('purchase.addressProof')}</Label>
               <div className="flex items-center gap-2">
                 <Input
                   id="address_proof"
@@ -417,11 +417,11 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
             </div>
 
             <div className="space-y-2">
-              <Label>Video Verification (Selfie Video)</Label>
+              <Label>{t('purchase.videoVerification')}</Label>
               <Tabs defaultValue="upload" className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="upload">Upload Video</TabsTrigger>
-                  <TabsTrigger value="record">Record Video</TabsTrigger>
+                  <TabsTrigger value="upload">{t('purchase.uploadVideo')}</TabsTrigger>
+                  <TabsTrigger value="record">{t('purchase.recordVideo')}</TabsTrigger>
                 </TabsList>
                 
                 <TabsContent value="upload" className="space-y-2">
@@ -453,7 +453,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
                       variant="outline"
                     >
                       <Video className="mr-2 h-4 w-4" />
-                      Start Recording
+                      {t('purchase.startRecording')}
                     </Button>
                   )}
                   
@@ -472,7 +472,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
                         variant="destructive"
                       >
                         <StopCircle className="mr-2 h-4 w-4" />
-                        Stop Recording
+                        {t('purchase.stopRecording')}
                       </Button>
                     </>
                   )}
@@ -493,7 +493,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
                         variant="outline"
                         className="w-full"
                       >
-                        Record Again
+                        {t('purchase.recordAgain')}
                       </Button>
                     </div>
                   )}
@@ -501,7 +501,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
               </Tabs>
               
               <p className="text-xs text-muted-foreground">
-                Record a short video holding your ID proof clearly visible
+                {t('purchase.videoHint')}
               </p>
             </div>
           </div>
@@ -555,7 +555,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold">
-            {!consentGiven ? t('consent.purchaseTitle') : `Purchase ${productName}`}
+            {!consentGiven ? t('consent.purchaseTitle') : t('purchase.title', { productName })}
           </DialogTitle>
         </DialogHeader>
 
@@ -583,7 +583,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
           <div className="space-y-6">
             <div className="space-y-2">
               <div className="flex justify-between text-sm text-muted-foreground">
-                <span>Step {step} of {totalSteps}</span>
+                <span>{t('purchase.stepOf', { current: step, total: totalSteps })}</span>
                 <span>{Math.round(progress)}%</span>
               </div>
               <Progress value={progress} className="h-2" />
@@ -600,7 +600,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
                     onClick={() => setStep(step - 1)}
                     className="flex-1"
                   >
-                    Back
+                    {t('purchase.back')}
                   </Button>
                 )}
                 
@@ -610,7 +610,7 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
                     onClick={handleNext}
                     className="flex-1"
                   >
-                    Next
+                    {t('purchase.next')}
                   </Button>
                 ) : (
                   <Button
@@ -621,10 +621,10 @@ export const PurchaseForm = ({ open, onClose, productId, productName, accessToke
                     {loading ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Processing...
+                        {t('purchase.processing')}
                       </>
                     ) : (
-                      'Submit Purchase'
+                      t('purchase.submitPurchase')
                     )}
                   </Button>
                 )}

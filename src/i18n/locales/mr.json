@@ -311,5 +311,43 @@
     "reliability": "विश्वासार्हता",
     "protection": "संरक्षण",
     "literacy": "साक्षरता"
+  },
+  "purchase": {
+    "title": "{{productName}} खरेदी",
+    "stepOf": "चरण {{current}} / {{total}}",
+    "step1Title": "उत्पादन तपशील",
+    "step2Title": "वैयक्तिक माहिती",
+    "step3Title": "KYC कागदपत्रे",
+    "premiumAmount": "अपेक्षित प्रीमियम रक्कम (₹)",
+    "premiumFrequency": "अपेक्षित प्रीमियम वारंवारता",
+    "tenureYears": "अपेक्षित कालावधी (वर्षे)",
+    "policyNumber": "पॉलिसी क्रमांक (पर्यायी - जारी झाल्यानंतर भरा)",
+    "policyPlaceholder": "अद्याप जारी झाले नसल्यास रिक्त ठेवा",
+    "fullName": "पूर्ण नाव",
+    "email": "ईमेल",
+    "phone": "फोन नंबर",
+    "idProof": "ओळखपत्र (आधार/पॅन)",
+    "addressProof": "पत्ता पुरावा",
+    "videoVerification": "व्हिडिओ पडताळणी (सेल्फी व्हिडिओ)",
+    "uploadVideo": "व्हिडिओ अपलोड करा",
+    "recordVideo": "व्हिडिओ रेकॉर्ड करा",
+    "startRecording": "रेकॉर्डिंग सुरू करा",
+    "stopRecording": "रेकॉर्डिंग थांबवा",
+    "recordAgain": "पुन्हा रेकॉर्ड करा",
+    "videoHint": "तुमचे ओळखपत्र स्पष्टपणे दाखवत एक छोटा व्हिडिओ रेकॉर्ड करा",
+    "frequency": {
+      "monthly": "मासिक",
+      "quarterly": "तिमाही",
+      "halfYearly": "सहामाही",
+      "yearly": "वार्षिक",
+      "oneTime": "एकदाच"
+    },
+    "selectFrequency": "वारंवारता निवडा",
+    "missingDocs": "कागदपत्रे नाहीत",
+    "missingDocsDesc": "सर्व आवश्यक कागदपत्रे अपलोड करा",
+    "processing": "प्रक्रिया सुरू...",
+    "submitPurchase": "खरेदी सादर करा",
+    "back": "मागे",
+    "next": "पुढे"
   }
 }
